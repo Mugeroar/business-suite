@@ -354,30 +354,39 @@ window.doSignIn=async e=>{
 };
 window.doSignOut=async()=>{if(!confirm('Sign out?'))return;detach();await auth.signOut();toast('Signed out','inf')};
 
-/* ACCESS GATE + LOAD */
 async function gateAndLoad(){
   const load=document.getElementById('loading'),ct=document.getElementById('content'),bl=document.getElementById('blocked');
   load.style.display='block';ct.style.display='none';bl.style.display='none';
   try{
-    // check brandinn permission or admin
+    const myEmail=(user.email||'').toLowerCase();
+
+    // 1. Load all businesses first
+    const snap=await db.ref('brandinn_subdomains').once('value');
+    const data=snap.val()||{};
+    businesses=Object.entries(data).map(([slug,r])=>({slug,...r}));
+
+    // 2. Check if this email owns a business
+    const mine=businesses.filter(b=>(b.email||b.userEmail||'').toLowerCase()===myEmail);
+
+    // 3. Check staff/admin access
     const [perm,adm]=await Promise.all([
       db.ref('workspacePermissions/'+user.uid+'/brandinn').once('value').catch(()=>null),
       db.ref('admins/'+user.uid).once('value').catch(()=>null)
     ]);
-    const allowed=(perm&&perm.val()===true)||(adm&&adm.val()===true);
-    if(!allowed){showBlocked('no-access','Access Denied','Your account does not have BrandInn Suite access. Contact business.brandinn@gmail.com to request access.');return}
-    // load businesses
-    const snap=await db.ref('brandinn_subdomains').once('value');
-    const data=snap.val()||{};
-    businesses=Object.entries(data).map(([slug,r])=>({slug,...r}));
-    // resolve my business by email
-    const myEmail=(user.email||'').toLowerCase();
-    const mine=businesses.filter(b=>(b.email||b.userEmail||'').toLowerCase()===myEmail);
-    // pick active: localStorage > mine > first active
-    let active=lastSlug&&businesses.find(b=>b.slug===lastSlug);
+    const isStaff=(perm&&perm.val()===true)||(adm&&adm.val()===true);
+
+    // 4. Decision
+    if(!isStaff&&mine.length===0){
+      showBlocked('no-access','Access Denied',
+        'Your account is not linked to a business on BrandInn Suite. If you own a business, contact business.brandinn@gmail.com to link your email.');
+      return;
+    }
+
+    // 5. Pick active business
+    let active=lastSlug&&businesses.find(b=>b.slug===lastSlug&&(isStaff||mine.some(m=>m.slug===b.slug)));
     if(!active&&mine.length>0)active=mine[0];
     if(!active)active=businesses.find(b=>(b.status||'').toLowerCase()==='active')||businesses[0];
-    if(!active){showBlocked('empty','No Businesses Yet','There are no businesses in the system. Add one from the admin portal to get started.');return}
+    if(!active){showBlocked('empty','No Businesses Yet','There are no businesses in the system yet.');return}
     selectedSlug=active.slug;localStorage.setItem('brandinn_suite_slug',selectedSlug);
     renderSwitcher();
     load.style.display='none';ct.style.display='block';
