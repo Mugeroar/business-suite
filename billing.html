@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7c3aed">
+<title>Billing · BrandInn Suite</title>
+<link rel="icon" href="https://i.postimg.cc/rFfXDj3L/kazinni-removebg-preview-1.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@400;500;600;700;800;900&family=General+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--brand:#7c3aed;--brand-d:#5b21b6;--brand-s:#ede9fe;--grad:linear-gradient(135deg,#7c3aed,#a855f7,#c084fc);--ink:#0f0f1e;--t1:#1a1a2e;--t2:#4a5568;--t3:#718096;--bl:#e9ecef;--suc:#10b981;--warn:#f59e0b;--dan:#ef4444;--gold:#ca8a04;--gold-s:#fef3c7;--sh:0 4px 6px -1px rgba(0,0,0,.05);--shb:0 12px 36px rgba(124,58,237,.25);--H:76px;--S:240px}
+body{font-family:'General Sans',sans-serif;background:linear-gradient(180deg,#faf5ff,#fff 15%,#faf9f7);color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* SIGN-IN */
+#signin{position:fixed;inset:0;z-index:5e3;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:linear-gradient(135deg,#1e1b4b,#4c1d95 50%,#7c3aed);overflow:hidden}
+#signin::before{content:'';position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(192,132,252,.35),transparent 65%);top:-250px;left:-200px}
+.sc{position:relative;z-index:2;background:#fff;border-radius:32px;padding:2.6rem 2.3rem;max-width:400px;width:100%;box-shadow:0 40px 100px rgba(0,0,0,.4);animation:up .5s ease}
+.sc .b-icon{width:68px;height:68px;border-radius:20px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1rem;box-shadow:var(--shb)}
+.sc h1{font-family:'Clash Display',sans-serif;font-size:1.5rem;font-weight:700;text-align:center;letter-spacing:-.03em;margin-bottom:.2rem}
+.sc .sub{font-size:.82rem;color:var(--t3);text-align:center;margin-bottom:1.8rem}
+.sc label{display:block;font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.3px}
+.sc input{width:100%;padding:.8rem 1rem;border:1.5px solid var(--bl);border-radius:12px;font-size:.9rem;font-family:inherit;background:#faf9f7;margin-bottom:.9rem;transition:all .2s}
+.sc input:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.1)}
+.sc button{width:100%;padding:.9rem;background:var(--grad);color:#fff;border:none;border-radius:100px;font-weight:700;font-size:.9rem;font-family:'Satoshi',sans-serif;cursor:pointer;box-shadow:var(--shb);transition:all .25s;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.sc button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 18px 48px rgba(124,58,237,.35)}
+.sc button:disabled{opacity:.6;cursor:not-allowed}
+.sc .foot{text-align:center;font-size:.72rem;color:var(--t3);margin-top:1.3rem;padding-top:1.3rem;border-top:1px solid var(--bl)}
+.sc .foot strong{color:var(--brand-d)}
+
+/* APP */
+#app{display:none;min-height:100vh}
+#app.on{display:block}
+header{position:fixed;top:0;left:0;right:0;height:var(--H);background:rgba(255,255,255,.98);backdrop-filter:blur(25px);border-bottom:1px solid rgba(124,58,237,.08);z-index:9;display:flex;align-items:center;padding:0 2rem}
+.hi{width:100%;max-width:1600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.hl{display:flex;align-items:center;gap:.7rem;text-decoration:none;flex-shrink:0}
+.hl .li{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 6px 18px rgba(124,58,237,.3)}
+.hl .lt{display:flex;flex-direction:column;line-height:1}
+.hl .lt .m{font-family:'Clash Display',sans-serif;font-size:1.15rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.4px}
+.hl .lt .s{font-size:.55rem;font-weight:700;color:var(--brand-d);letter-spacing:1.6px;text-transform:uppercase;margin-top:3px;font-family:'Satoshi',sans-serif}
+.hr{display:flex;align-items:center;gap:.7rem}
+
+/* BIZ CHIP */
+.biz-chip{display:flex;align-items:center;gap:.55rem;padding:.35rem .8rem .35rem .4rem;background:#faf9f7;border:1px solid var(--bl);border-radius:100px;font-family:'Satoshi',sans-serif;font-size:.78rem;max-width:280px}
+.biz-chip .av{width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;overflow:hidden}
+.biz-chip .av img{width:100%;height:100%;object-fit:cover}
+.biz-chip .nm{font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.biz-chip .pl{font-size:.58rem;padding:.1rem .5rem;border-radius:20px;background:var(--brand-s);color:var(--brand-d);font-weight:700;text-transform:uppercase;letter-spacing:.3px;flex-shrink:0}
+
+/* SIDEBAR */
+aside{position:fixed;top:var(--H);left:0;bottom:0;width:var(--S);background:#fff;border-right:1px solid var(--bl);padding:1.4rem .8rem;overflow-y:auto;z-index:8}
+.sec{margin-bottom:1.4rem}
+.lbl{font-size:.6rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1.2px;padding:0 .8rem;margin-bottom:.45rem;font-family:'Satoshi',sans-serif}
+.sl{display:flex;align-items:center;gap:.7rem;padding:.55rem .8rem;border-radius:11px;text-decoration:none;color:var(--t2);font-family:'Satoshi',sans-serif;font-size:.8rem;font-weight:600;transition:all .15s;margin-bottom:2px}
+.sl i{font-size:.82rem;width:18px;text-align:center;color:var(--t3);transition:color .15s}
+.sl:hover{background:var(--brand-s);color:var(--brand-d)}
+.sl:hover i{color:var(--brand)}
+.sl.on{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.3)}
+.sl.on i{color:#fff}
+
+/* MAIN */
+main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:100vh}
+.mi{max-width:1300px;margin:0 auto}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.4rem;gap:1rem;flex-wrap:wrap}
+.ph h1{font-family:'Clash Display',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-bottom:.15rem}
+.ph p{font-size:.85rem;color:var(--t3)}
+.ph-a{display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* BTNS */
+.b{padding:.65rem 1.4rem;border:none;border-radius:100px;font-weight:600;font-size:.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;transition:all .25s;font-family:'Satoshi',sans-serif;text-decoration:none}
+.b-pr{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.3)}
+.b-pr:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(124,58,237,.4)}
+.b-gh{background:transparent;border:1.5px solid var(--bl);color:var(--t2)}
+.b-gh:hover{border-color:var(--brand);color:var(--brand)}
+.b-dn{background:transparent;border:1.5px solid var(--dan);color:var(--dan)}
+.b-dn:hover{background:var(--dan);color:#fff}
+.b-sm{padding:.4rem .9rem;font-size:.7rem}
+.b:disabled{opacity:.6;cursor:not-allowed}
+
+/* CURRENT PLAN */
+.current{background:linear-gradient(135deg,#1e1b4b,#4c1d95 50%,#7c3aed);border-radius:24px;padding:1.8rem 2rem;color:#fff;margin-bottom:1.4rem;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center}
+.current::before{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(192,132,252,.4),transparent 65%);top:-180px;right:-120px}
+.current .cc{position:relative;z-index:2}
+.current .tag{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .8rem;border-radius:100px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-family:'Satoshi',sans-serif;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);margin-bottom:.7rem}
+.current h2{font-family:'Clash Display',sans-serif;font-size:1.7rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:.4rem}
+.current h2 .plan{color:#fbbf24}
+.current .desc{color:rgba(255,255,255,.75);font-size:.85rem;margin-bottom:1rem;max-width:520px;line-height:1.55}
+.current .meta{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.78rem}
+.current .meta .m{display:flex;flex-direction:column;gap:.15rem}
+.current .meta .m .k{color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.4px;font-size:.6rem;font-weight:700}
+.current .meta .m .v{color:#fff;font-weight:700;font-size:.85rem}
+.current .acts{position:relative;z-index:2;display:flex;flex-direction:column;gap:.5rem;align-items:flex-end}
+.current .price{font-family:'Clash Display',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-.03em;line-height:1;text-align:right}
+.current .price .cur{font-size:.7rem;color:rgba(255,255,255,.6);font-weight:600;display:block;margin-top:.15rem;letter-spacing:.5px}
+
+/* STATUS BANNER */
+.status-banner{display:flex;gap:.8rem;padding:1rem 1.2rem;border-radius:16px;margin-bottom:1.4rem;font-size:.85rem;line-height:1.5;align-items:flex-start}
+.status-banner i{font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
+.status-banner.warn{background:var(--gold-s);color:#78350f;border-left:3px solid var(--gold)}
+.status-banner.warn i{color:var(--gold)}
+.status-banner.dan{background:#fee2e2;color:#7f1d1d;border-left:3px solid var(--dan)}
+.status-banner.dan i{color:var(--dan)}
+.status-banner.ok{background:#ecfdf5;color:#064e3b;border-left:3px solid var(--suc)}
+.status-banner.ok i{color:var(--suc)}
+
+/* SECTIONS */
+.pcard{background:#fff;border:1px solid var(--bl);border-radius:20px;padding:1.5rem 1.6rem;box-shadow:var(--sh);margin-bottom:1.4rem}
+.pcard .ch{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:1.1rem;flex-wrap:wrap}
+.pcard .ch h3{font-family:'Satoshi',sans-serif;font-size:.95rem;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:.5rem}
+.pcard .ch h3 i{color:var(--brand)}
+.pcard .ch .hint{font-size:.72rem;color:var(--t3)}
+
+/* PLANS GRID */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.plan{background:#fff;border:1.5px solid var(--bl);border-radius:20px;padding:1.5rem 1.4rem;box-shadow:var(--sh);transition:all .25s;position:relative;display:flex;flex-direction:column}
+.plan:hover{border-color:rgba(124,58,237,.3);transform:translateY(-3px);box-shadow:var(--shb)}
+.plan.current{border-color:var(--brand);border-width:2px}
+.plan.current::after{content:'YOUR PLAN';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;padding:.2rem .75rem;border-radius:100px;font-size:.58rem;font-weight:800;letter-spacing:.5px;font-family:'Satoshi',sans-serif}
+.plan .pname{font-family:'Clash Display',sans-serif;font-size:1.15rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:.2rem}
+.plan .psub{font-size:.72rem;color:var(--t3);margin-bottom:1rem;min-height:2.2em}
+.plan .pprice{font-family:'Clash Display',sans-serif;font-size:1.9rem;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1;margin-bottom:.3rem}
+.plan .pprice .cur{font-size:.72rem;color:var(--t3);font-weight:600;letter-spacing:.4px;margin-left:.25rem}
+.plan .pperiod{font-size:.7rem;color:var(--t3);margin-bottom:1.1rem}
+.plan .pfeatures{list-style:none;padding:0;margin:0 0 1.2rem;flex:1}
+.plan .pfeatures li{font-size:.78rem;color:var(--t2);padding:.35rem 0;display:flex;gap:.5rem;align-items:flex-start;line-height:1.5}
+.plan .pfeatures li i{color:var(--suc);font-size:.7rem;margin-top:.25rem;flex-shrink:0}
+.plan .btn{width:100%;justify-content:center}
+
+/* HISTORY TABLE */
+.hist{overflow-x:auto;border-radius:14px;border:1px solid var(--bl);background:#fff}
+.hist table{width:100%;border-collapse:collapse;min-width:720px}
+.hist th{text-align:left;padding:.75rem 1rem;font-size:.65rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;background:#faf9f7;border-bottom:1px solid var(--bl);font-family:'Satoshi',sans-serif;white-space:nowrap}
+.hist td{padding:.85rem 1rem;border-bottom:1px solid var(--bl);font-size:.82rem;vertical-align:middle}
+.hist tr:last-child td{border-bottom:none}
+.hist tr:hover td{background:#faf5ff}
+.hist .inv-ref{font-family:monospace;font-size:.75rem;color:var(--brand-d);font-weight:700}
+.hist .amount{font-family:'Clash Display',sans-serif;font-weight:800;font-size:.92rem;color:var(--ink)}
+.hist .method{font-size:.68rem;text-transform:uppercase;letter-spacing:.4px;color:var(--t3);font-family:'Satoshi',sans-serif;font-weight:600}
+.hist .paid-at{font-size:.75rem;color:var(--t2)}
+
+.badge{display:inline-flex;align-items:center;gap:.35rem;padding:.22rem .65rem;border-radius:100px;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;font-family:'Satoshi',sans-serif}
+.badge.paid{background:#d1fae5;color:#065f46}
+.badge.pending{background:var(--gold-s);color:var(--gold)}
+.badge.pending_manual{background:var(--gold-s);color:var(--gold)}
+.badge.pending_verification{background:#dbeafe;color:#1d4ed8}
+.badge.failed{background:#fee2e2;color:#991b1b}
+
+/* PAYMENT INSTRUCTIONS */
+.pay-methods{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.pmethod{background:#faf9f7;border:1px solid var(--bl);border-radius:16px;padding:1.1rem 1.2rem;display:flex;gap:.9rem;align-items:flex-start}
+.pmethod .ic{width:42px;height:42px;border-radius:12px;background:var(--brand-s);color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+.pmethod .info{flex:1;min-width:0}
+.pmethod .name{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.85rem;color:var(--ink);margin-bottom:.25rem}
+.pmethod .value{font-family:monospace;font-size:.95rem;font-weight:700;color:var(--brand-d);margin-bottom:.35rem;letter-spacing:.5px}
+.pmethod .desc{font-size:.72rem;color:var(--t3);line-height:1.5;margin-bottom:.6rem}
+.pmethod .copy{background:#fff;border:1px solid var(--bl);border-radius:9px;padding:.35rem .7rem;font-family:'Satoshi',sans-serif;font-size:.68rem;font-weight:600;color:var(--t2);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.35rem}
+.pmethod .copy:hover{border-color:var(--brand);color:var(--brand)}
+
+/* TOGGLE */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px dashed var(--bl)}
+.toggle-row:last-child{border-bottom:none;padding-bottom:0}
+.toggle-row .tr-info{flex:1}
+.toggle-row .tr-title{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.85rem;color:var(--ink);margin-bottom:.15rem}
+.toggle-row .tr-desc{font-size:.72rem;color:var(--t3);line-height:1.5}
+.switch{display:flex;align-items:center;gap:.6rem;cursor:pointer;user-select:none;flex-shrink:0}
+.switch input{display:none}
+.switch .t{width:42px;height:24px;border-radius:100px;background:#cbd5e1;position:relative;transition:all .25s}
+.switch .t::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:all .25s;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.switch input:checked + .t{background:var(--brand)}
+.switch input:checked + .t::after{left:21px}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(15,15,30,.55);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;padding:2rem 1rem;overflow-y:auto}
+.overlay.on{display:flex}
+.modal{background:#fff;border-radius:22px;max-width:520px;width:100%;box-shadow:0 40px 100px rgba(0,0,0,.35);animation:up .25s ease;margin:auto;max-height:calc(100vh - 4rem);overflow-y:auto}
+.modal .mh{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.5rem;border-bottom:1px solid var(--bl);position:sticky;top:0;background:#fff;z-index:2;border-radius:22px 22px 0 0}
+.modal .mh h3{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem}
+.modal .mh h3 i{color:var(--brand)}
+.modal .mh .x{width:32px;height:32px;border-radius:10px;background:#faf9f7;border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);transition:all .2s}
+.modal .mh .x:hover{background:var(--dan);color:#fff;border-color:var(--dan)}
+.modal .mb{padding:1.3rem 1.5rem}
+.modal .mf{display:flex;gap:.6rem;justify-content:flex-end;padding:1rem 1.5rem;border-top:1px solid var(--bl);position:sticky;bottom:0;background:#fff;border-radius:0 0 22px 22px}
+
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.3px}
+.fg input,.fg textarea,.fg select{width:100%;padding:.7rem .9rem;border:1.5px solid var(--bl);border-radius:12px;font-size:.85rem;font-family:inherit;background:#faf9f7;transition:all .2s}
+.fg input:focus,.fg textarea:focus,.fg select:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.1)}
+.fg textarea{min-height:80px;resize:vertical}
+
+.summary-box{background:#faf9f7;border-radius:14px;padding:1rem 1.1rem;margin-bottom:1.2rem}
+.summary-box .row{display:flex;justify-content:space-between;padding:.35rem 0;font-size:.85rem;gap:1rem}
+.summary-box .row.grand{padding-top:.7rem;margin-top:.5rem;border-top:1px solid var(--bl);font-family:'Clash Display',sans-serif;font-weight:800;font-size:1.05rem;color:var(--ink)}
+.summary-box .row .k{color:var(--t3)}
+.summary-box .row.grand .k{color:var(--ink)}
+
+/* EMPTY */
+.eb{text-align:center;padding:2.5rem 1.5rem;color:var(--t3);border:1px dashed var(--bl);border-radius:14px;background:#faf9f7}
+.eb i{font-size:2rem;opacity:.35;display:block;margin-bottom:.6rem;color:var(--brand)}
+.eb p{font-size:.82rem}
+
+/* TOAST */
+#toasts{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:.5rem}
+.tst{background:#fff;border-radius:12px;padding:.8rem 1.1rem;box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;align-items:center;gap:.6rem;font-size:.8rem;font-family:'Satoshi',sans-serif;font-weight:500;max-width:380px;border:1px solid var(--bl);animation:up .25s ease}
+.tst.suc{border-left:3px solid var(--suc)}.tst.suc i{color:var(--suc)}
+.tst.err{border-left:3px solid var(--dan)}.tst.err i{color:var(--dan)}
+.tst.inf{border-left:3px solid var(--brand)}.tst.inf i{color:var(--brand)}
+
+/* BLOCKED */
+.blocked{max-width:560px;margin:5rem auto;text-align:center;padding:2.8rem 2rem;background:#fff;border:1px solid var(--bl);border-radius:26px;box-shadow:var(--sh);animation:up .4s ease}
+.blocked i.big{font-size:2.8rem;color:var(--warn);display:block;margin-bottom:.9rem}
+.blocked i.big.dan{color:var(--dan)}
+.blocked h2{font-family:'Clash Display',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:-.025em;margin-bottom:.5rem}
+.blocked p{color:var(--t3);font-size:.88rem;margin-bottom:1.3rem;line-height:1.6}
+
+/* PRINT VIEW */
+@media print{
+    header,aside,.savebar,.ph-a,.toast,.modal,.overlay{display:none!important}
+    main{margin:0;padding:0}
+    body{background:#fff}
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+    .current{grid-template-columns:1fr;padding:1.5rem 1.4rem}
+    .current .acts{align-items:flex-start;flex-direction:row;flex-wrap:wrap}
+    .current .price{text-align:left}
+    .pay-methods{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+    :root{--S:0}
+    aside{transform:translateX(-100%);transition:transform .3s;box-shadow:20px 0 60px rgba(0,0,0,.15);z-index:9}
+    aside.open{transform:translateX(0)}
+    main{margin-left:0;padding:calc(var(--H) + 1rem) 1rem 3rem}
+    .ph h1{font-size:1.4rem}
+    .plans{grid-template-columns:1fr}
+    .biz-chip .nm{max-width:80px}
+    .menu-toggle{display:flex!important}
+    .current h2{font-size:1.4rem}
+    .current .price{font-size:1.7rem}
+}
+@media(min-width:769px){.menu-toggle{display:none!important}}
+.menu-toggle{width:40px;height:40px;border-radius:11px;background:#faf9f7;border:1px solid var(--bl);display:none;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);font-size:.95rem}
+</style>
+</head>
+<body>
+<div id="toasts"></div>
+
+<div id="signin">
+  <div class="sc">
+    <div class="b-icon"><i class="fas fa-store"></i></div>
+    <h1>BrandInn Suite</h1>
+    <p class="sub">Manage your business from one place</p>
+    <form id="sform" onsubmit="doSignIn(event)">
+      <label>Email</label>
+      <input type="email" id="sEmail" placeholder="you@business.com" required autocomplete="email">
+      <label>Password</label>
+      <input type="password" id="sPass" placeholder="••••••••" required autocomplete="current-password">
+      <button type="submit" id="sBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+    </form>
+    <div class="foot">
+      <i class="fas fa-shield-alt" style="color:var(--brand)"></i>
+      Contact <strong>business.brandinn@gmail.com</strong> for access
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <header>
+    <div class="hi">
+      <div style="display:flex;align-items:center;gap:.7rem;">
+        <button class="menu-toggle" onclick="toggleSb()"><i class="fas fa-bars"></i></button>
+        <a href="/" class="hl">
+          <div class="li"><i class="fas fa-store"></i></div>
+          <div class="lt">
+            <span class="m">BrandInn</span>
+            <span class="s">Suite</span>
+          </div>
+        </a>
+      </div>
+      <div class="hr">
+        <div class="biz-chip" id="bizChip">
+          <div class="av" id="bizAv">B</div>
+          <span class="nm" id="bizNm">Loading…</span>
+          <span class="pl" id="bizPl" style="display:none;">—</span>
+        </div>
+        <button class="b b-gh b-sm" onclick="doSignOut()"><i class="fas fa-sign-out-alt"></i> Out</button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="sidebar">
+    <div class="sec">
+      <div class="lbl">Overview</div>
+      <a href="/" class="sl"><i class="fas fa-chart-pie"></i>Dashboard</a>
+      <a href="/orders.html" class="sl"><i class="fas fa-receipt"></i>Orders</a>
+      <a href="/inquiries.html" class="sl"><i class="fas fa-envelope"></i>Inquiries</a>
+    </div>
+    <div class="sec">
+      <div class="lbl">Shop</div>
+      <a href="/shop.html" class="sl"><i class="fas fa-box"></i>Shop Manager</a>
+      <a href="/inventory.html" class="sl"><i class="fas fa-warehouse"></i>Inventory</a>
+      <a href="/reviews.html" class="sl"><i class="fas fa-star"></i>Reviews</a>
+      <a href="/profile.html" class="sl"><i class="fas fa-store"></i>Business Profile</a>
+    </div>
+    <div class="sec">
+      <div class="lbl">Account</div>
+      <a href="/billing.html" class="sl on"><i class="fas fa-credit-card"></i>Billing</a>
+      <a href="/team.html" class="sl"><i class="fas fa-users"></i>Team</a>
+      <a href="mailto:business.brandinn@gmail.com" class="sl"><i class="fas fa-headset"></i>Support</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="mi" id="mainInner">
+      <div id="loading" style="padding:3rem 0;text-align:center;">
+        <i class="fas fa-circle-notch" style="animation:spin 1s linear infinite;font-size:2.2rem;color:var(--brand)"></i>
+        <p style="margin-top:.9rem;color:var(--t3);font-size:.85rem;">Loading billing…</p>
+      </div>
+      <div id="content" style="display:none"></div>
+      <div id="blocked" style="display:none"></div>
+    </div>
+  </main>
+</div>
+
+<!-- CHANGE PLAN MODAL -->
+<div class="overlay" id="changePlanOverlay">
+  <div class="modal">
+    <div class="mh">
+      <h3 id="changePlanTitle"><i class="fas fa-exchange-alt"></i> Change plan</h3>
+      <button class="x" onclick="closeChangePlan()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mb">
+      <input type="hidden" id="cpPlanId">
+      <div class="summary-box" id="cpSummary"></div>
+      <div class="fg">
+        <label>Phone number for payment (M-Pesa)</label>
+        <input type="tel" id="cpPhone" placeholder="e.g. 0727211191">
+      </div>
+      <div class="fg">
+        <label>Notes (optional)</label>
+        <textarea id="cpNotes" placeholder="Anything we should know about this change?"></textarea>
+      </div>
+      <p style="font-size:.75rem;color:var(--t3);line-height:1.6">
+        Once submitted, our team will reach out to confirm the change and process payment.
+        You'll receive a payment request on your phone within 24 hours.
+      </p>
+    </div>
+    <div class="mf">
+      <button class="b b-gh" onclick="closeChangePlan()">Cancel</button>
+      <button class="b b-pr" id="cpSubmitBtn" onclick="submitPlanChange()"><i class="fas fa-paper-plane"></i> Submit request</button>
+    </div>
+  </div>
+</div>
+
+<!-- CANCEL MODAL -->
+<div class="overlay" id="cancelOverlay">
+  <div class="modal">
+    <div class="mh">
+      <h3><i class="fas fa-exclamation-triangle" style="color:var(--dan)"></i> Cancel subscription</h3>
+      <button class="x" onclick="closeCancel()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mb">
+      <p style="font-size:.85rem;color:var(--t2);line-height:1.6;margin-bottom:1rem">
+        We're sorry to see you go. Your business page and shop will remain accessible until
+        <strong id="cancelEndDate">—</strong>, after which everything will be paused.
+      </p>
+      <div class="fg">
+        <label>Reason (optional but helpful)</label>
+        <select id="cancelReason">
+          <option value="">Select a reason…</option>
+          <option value="too_expensive">Too expensive</option>
+          <option value="not_using">Not using it enough</option>
+          <option value="missing_features">Missing features I need</option>
+          <option value="switching">Switching to another service</option>
+          <option value="closing_business">Closing my business</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Additional feedback</label>
+        <textarea id="cancelNotes" placeholder="Tell us what we could have done better…"></textarea>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="b b-gh" onclick="closeCancel()">Keep my plan</button>
+      <button class="b b-dn" id="cancelSubmitBtn" onclick="submitCancel()"><i class="fas fa-ban"></i> Cancel subscription</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const firebaseConfig={apiKey:"AIzaSyC7kppUyHUaPzeLBV62NEZWuHiuz1Kz0mA",authDomain:"mugera-e51cc.firebaseapp.com",databaseURL:"https://mugera-e51cc-default-rtdb.europe-west1.firebasedatabase.app",projectId:"mugera-e51cc"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.database();
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
+/* PLANS — mirrors your DB catalogue */
+const PLANS={
+  basic:{
+    id:'basic',
+    name:'Basic',
+    tagline:'Get online with a simple business page',
+    price:800,
+    period:'per month',
+    features:[
+      'Public business page',
+      'Contact & social links',
+      'Up to 10 products',
+      'Basic analytics'
+    ]
+  },
+  standard:{
+    id:'standard',
+    name:'Standard',
+    tagline:'For growing businesses that sell online',
+    price:2500,
+    period:'per month',
+    features:[
+      'Everything in Basic',
+      'Featured listing',
+      'Unlimited products',
+      'Order management',
+      'Customer reviews',
+      'Inventory tracking'
+    ],
+    popular:true
+  },
+  complete_branding:{
+    id:'complete_branding',
+    name:'Complete Branding',
+    tagline:'Full-service brand identity & setup',
+    price:2500,
+    period:'per month',
+    features:[
+      'Everything in Standard',
+      'Logo & visual identity',
+      'Social media setup',
+      'Brand guidelines',
+      'Priority support'
+    ]
+  },
+  premium:{
+    id:'premium',
+    name:'Premium',
+    tagline:'Everything we offer, done for you',
+    price:5000,
+    period:'per month',
+    features:[
+      'Everything in Complete Branding',
+      'Ad campaign management',
+      'Monthly performance reports',
+      'Dedicated account manager',
+      'Custom integrations'
+    ]
+  }
+};
+
+/* STATE */
+let user=null;
+let currentBusiness=null;
+let currentSlug=null;
+let subRec=null;            // brandinn_subdomains/{slug} snapshot
+let payments=[];            // brandinn_subscription_payments filtered for this slug
+let paymentsRef=null, paymentsListener=null;
+
+/* HELPERS */
+const esc=t=>{if(t==null)return'';const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
+const toKES=v=>{if(v==null)return 0;if(typeof v==='number')return isFinite(v)?v:0;const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
+const money=n=>'KES '+(toKES(n)).toLocaleString();
+const planName=p=>{if(!p)return'Basic';const m={basic:'Basic',standard:'Standard',complete_branding:'Complete Branding',complete_branding_800:'Complete Branding',premium:'Premium'};return m[String(p).toLowerCase()]||p.charAt(0).toUpperCase()+p.slice(1)};
+const normalizePlan=p=>{
+  const x=String(p||'basic').toLowerCase();
+  if(x==='complete_branding_800')return 'complete_branding';
+  return PLANS[x]?x:'basic';
+};
+const fmtDate=ts=>{
+  if(!ts)return'—';
+  const d=new Date(typeof ts==='number'?ts:Date.parse(ts));
+  if(isNaN(d))return'—';
+  return d.toLocaleDateString('en-KE',{day:'2-digit',month:'short',year:'numeric'});
+};
+const fmtDateTime=ts=>{
+  if(!ts)return'—';
+  const d=new Date(typeof ts==='number'?ts:Date.parse(ts));
+  if(isNaN(d))return'—';
+  return d.toLocaleString('en-KE',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+};
+const daysUntil=ts=>{
+  if(!ts)return null;
+  const diff=Math.ceil((new Date(ts).getTime()-Date.now())/864e5);
+  return diff;
+};
+const toast=(msg,type='inf')=>{const ic={suc:'check-circle',err:'exclamation-circle',inf:'info-circle'};const el=document.createElement('div');el.className='tst '+type;el.innerHTML=`<i class="fas fa-${ic[type]}"></i><span>${esc(msg)}</span>`;document.getElementById('toasts').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},3500)};
+
+/* AUTH */
+auth.onAuthStateChanged(async u=>{
+  if(!u){user=null;document.getElementById('signin').style.display='flex';document.getElementById('app').classList.remove('on');return}
+  user=u;
+  document.getElementById('signin').style.display='none';
+  document.getElementById('app').classList.add('on');
+  await gateAndLoad();
+});
+
+window.doSignIn=async e=>{
+  e.preventDefault();
+  const btn=document.getElementById('sBtn'),em=document.getElementById('sEmail').value.trim(),pw=document.getElementById('sPass').value;
+  if(!em||!pw){toast('Enter email and password','err');return}
+  btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Signing in...';
+  try{await auth.signInWithEmailAndPassword(em,pw);toast('Welcome back!','suc')}
+  catch(err){let m=err.message.replace('Firebase: ','').replace(/\(auth\/.*\)\.?/,'').trim();
+    if(err.code==='auth/user-not-found')m='No account found';
+    else if(err.code==='auth/wrong-password')m='Incorrect password';
+    else if(err.code==='auth/invalid-credential')m='Invalid email or password';
+    else if(err.code==='auth/too-many-requests')m='Too many attempts. Try later.';
+    toast(m,'err')}
+  finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-sign-in-alt"></i> Sign In'}
+};
+window.doSignOut=async()=>{if(!confirm('Sign out?'))return;detach();await auth.signOut();toast('Signed out','inf')};
+
+/* GATE */
+async function gateAndLoad(){
+  const load=document.getElementById('loading'),ct=document.getElementById('content'),bl=document.getElementById('blocked');
+  load.style.display='block';ct.style.display='none';bl.style.display='none';
+  try{
+    const myUid=user.uid,myEmail=(user.email||'').toLowerCase();
+    const userSnap=await db.ref('brandinn_users/'+myUid).once('value');
+    const userRec=userSnap.val();
+
+    if(userRec && (userRec.subdomain || userRec.businessName)){
+      currentSlug=userRec.subdomain||myUid;
+      currentBusiness={
+        slug: currentSlug, uid: myUid,
+        businessName: userRec.businessName||'My Business',
+        email: userRec.email||myEmail
+      };
+    } else {
+      const data=(await db.ref('brandinn_subdomains').once('value')).val()||{};
+      let mine=null;
+      for(const [slug,b] of Object.entries(data)){
+        if(!b||typeof b!=='object')continue;
+        const ownerUid=b.uid||b.userId||'';
+        const ownerEmail=(b.email||b.userEmail||'').toLowerCase();
+        if(ownerUid===myUid||(ownerEmail&&ownerEmail===myEmail)){mine={slug,...b};break}
+      }
+      if(!mine){showBlocked('no-access','No Business Found','Your account isn\'t linked to a business yet.');return}
+      currentSlug=mine.slug;
+      currentBusiness={
+        slug: mine.slug, uid: mine.uid||myUid,
+        businessName: mine.businessName||mine.name||mine.slug,
+        email: mine.email||myEmail
+      };
+    }
+
+    // Load subdomain record for subscription fields
+    const subSnap=await db.ref('brandinn_subdomains/'+currentSlug).once('value');
+    subRec=subSnap.val()||{};
+
+    if((subRec.status||'').toLowerCase()==='suspended'){
+      showBlocked('suspended','Business Suspended',subRec.suspensionReason||'Your business is currently suspended.');
+      return;
+    }
+
+    renderBizChip();
+    load.style.display='none';ct.style.display='block';
+    renderPage();
+    attachPayments();
+  }catch(e){console.error(e);showBlocked('error','Connection Error','Could not load billing. Please refresh.')}
+}
+
+function showBlocked(kind,title,msg){
+  document.getElementById('loading').style.display='none';
+  document.getElementById('content').style.display='none';
+  const bl=document.getElementById('blocked');bl.style.display='block';
+  const icons={'no-access':'fa-lock big dan','suspended':'fa-pause-circle big','error':'fa-exclamation-triangle big dan'};
+  bl.innerHTML=`<div class="blocked"><i class="fas ${icons[kind]||'fa-store big'}"></i><h2>${esc(title)}</h2><p>${esc(msg)}</p><a href="mailto:business.brandinn@gmail.com" class="b b-pr"><i class="fas fa-envelope"></i> Contact Support</a></div>`;
+}
+
+function renderBizChip(){
+  const b=currentBusiness;if(!b)return;
+  const name=b.businessName||b.slug;
+  const logo=subRec&&subRec.logo||'';
+  const av=document.getElementById('bizAv');
+  if(logo){av.innerHTML=`<img src="${esc(logo)}" onerror="this.parentNode.textContent='${name.charAt(0).toUpperCase()}'">`}
+  else av.textContent=name.charAt(0).toUpperCase();
+  document.getElementById('bizNm').textContent=name;
+  const pl=document.getElementById('bizPl');pl.style.display='inline-block';
+  pl.textContent=planName(subRec&&subRec.plan).toUpperCase();
+}
+
+/* PAGE */
+function renderPage(){
+  const ct=document.getElementById('content');
+  ct.innerHTML=`
+    <div class="ph">
+      <div><h1>Billing</h1><p>Manage your plan, payments & subscription</p></div>
+      <div class="ph-a">
+        <button class="b b-gh" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+        <a href="mailto:business.brandinn@gmail.com" class="b b-pr"><i class="fas fa-headset"></i> Contact billing</a>
+      </div>
+    </div>
+
+    <div id="statusBanner"></div>
+    <div id="currentPlanCard"></div>
+
+    <div class="pcard">
+      <div class="ch"><h3><i class="fas fa-layer-group"></i> Available plans</h3><span class="hint">Change anytime — billed monthly</span></div>
+      <div class="plans" id="plansGrid"></div>
+    </div>
+
+    <div class="pcard">
+      <div class="ch"><h3><i class="fas fa-history"></i> Payment history</h3><span class="hint" id="payCount"></span></div>
+      <div id="paymentHistory"></div>
+    </div>
+
+    <div class="pcard">
+      <div class="ch"><h3><i class="fas fa-mobile-alt"></i> How to pay</h3></div>
+      <div class="pay-methods">
+        <div class="pmethod">
+          <div class="ic"><i class="fas fa-mobile-alt"></i></div>
+          <div class="info">
+            <div class="name">M-Pesa Send Money</div>
+            <div class="value" id="paySend">0727211191</div>
+            <div class="desc">Open M-Pesa → Send Money → enter number → enter amount → enter PIN.</div>
+            <button class="copy" onclick="copyText(document.getElementById('paySend').textContent,this)"><i class="fas fa-copy"></i> Copy number</button>
+          </div>
+        </div>
+        <div class="pmethod">
+          <div class="ic"><i class="fas fa-store"></i></div>
+          <div class="info">
+            <div class="name">Lipa na M-Pesa (Till)</div>
+            <div class="value" id="payTill">9442155</div>
+            <div class="desc">Open M-Pesa → Lipa na M-Pesa → Buy Goods → enter till → enter amount → enter PIN.</div>
+            <button class="copy" onclick="copyText(document.getElementById('payTill').textContent,this)"><i class="fas fa-copy"></i> Copy till</button>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:.75rem;color:var(--t3);line-height:1.6;margin-top:1rem">
+        After paying, send the M-Pesa confirmation code to <strong>business.brandinn@gmail.com</strong> or share it with your account manager.
+        Payments are typically verified within 1 business day.
+      </p>
+    </div>
+
+    <div class="pcard">
+      <div class="ch"><h3><i class="fas fa-cog"></i> Subscription settings</h3></div>
+      <div class="toggle-row">
+        <div class="tr-info">
+          <div class="tr-title">Auto-renew</div>
+          <div class="tr-desc">Automatically renew your plan at the end of each billing cycle. Recommended to avoid service interruptions.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoRenewToggle" onchange="toggleAutoRenew()">
+          <span class="t"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <div class="tr-info">
+          <div class="tr-title" style="color:var(--dan)">Cancel subscription</div>
+          <div class="tr-desc">Cancel your plan. Access continues until the current billing period ends.</div>
+        </div>
+        <button class="b b-dn b-sm" onclick="openCancel()"><i class="fas fa-ban"></i> Cancel</button>
+      </div>
+    </div>
+  `;
+
+  renderStatusBanner();
+  renderCurrentPlan();
+  renderPlansGrid();
+  renderSettings();
+}
+
+/* STATUS BANNER */
+function renderStatusBanner(){
+  const el=document.getElementById('statusBanner');if(!el)return;
+  const end=subRec&&subRec.subscriptionEnd;
+  const auto=subRec&&subRec.autoRenew!==false;
+  const days=daysUntil(end);
+
+  let html='';
+
+  if((subRec.status||'').toLowerCase()==='suspended'){
+    html=`<div class="status-banner dan"><i class="fas fa-ban"></i><div><strong>Account suspended.</strong> Your business page is not visible to customers. Contact support to reactivate.</div></div>`;
+  } else if(days!==null && days<0){
+    html=`<div class="status-banner dan"><i class="fas fa-exclamation-circle"></i><div><strong>Subscription expired</strong> on ${fmtDate(end)}. Renew to keep your page live.</div></div>`;
+  } else if(days!==null && days<=7){
+    html=`<div class="status-banner warn"><i class="fas fa-clock"></i><div><strong>Renewal due in ${days} day${days===1?'':'s'}.</strong> Your plan renews on ${fmtDate(end)}. ${auto?'Auto-renew is on.':'Please pay manually to avoid interruption.'}</div></div>`;
+  } else if(days!==null && auto){
+    html=`<div class="status-banner ok"><i class="fas fa-check-circle"></i><div>Subscription active · renews ${fmtDate(end)} (${days} days).</div></div>`;
+  } else if(days!==null){
+    html=`<div class="status-banner warn"><i class="fas fa-info-circle"></i><div>Subscription active until ${fmtDate(end)}. Auto-renew is off — remember to renew manually.</div></div>`;
+  }
+
+  el.innerHTML=html;
+}
+
+/* CURRENT PLAN */
+function renderCurrentPlan(){
+  const el=document.getElementById('currentPlanCard');if(!el)return;
+  const planId=normalizePlan(subRec&&subRec.plan);
+  const plan=PLANS[planId]||PLANS.basic;
+  const status=(subRec.status||'active').toLowerCase();
+  const end=subRec&&subRec.subscriptionEnd;
+  const days=daysUntil(end);
+  const auto=subRec&&subRec.autoRenew!==false;
+
+  el.innerHTML=`
+    <div class="current">
+      <div class="cc">
+        <span class="tag"><i class="fas fa-star" style="font-size:.55rem"></i> Current plan</span>
+        <h2>${esc(plan.name)}</h2>
+        <div class="desc">${esc(plan.tagline)}</div>
+        <div class="meta">
+          <div class="m"><span class="k">Status</span><span class="v" style="color:${status==='active'?'#34d399':'#fca5a5'}">${esc(status)}</span></div>
+          <div class="m"><span class="k">${end&&days>=0?'Renews':'Started'}</span><span class="v">${fmtDate(end)||'—'}</span></div>
+          ${days!==null?`<div class="m"><span class="k">${days>=0?'Days left':'Overdue'}</span><span class="v">${days>=0?days:'—'}</span></div>`:''}
+          <div class="m"><span class="k">Auto-renew</span><span class="v">${auto?'On':'Off'}</span></div>
+        </div>
+      </div>
+      <div class="acts">
+        <div class="price">${money(plan.price)}<span class="cur">${esc(plan.period.toUpperCase())}</span></div>
+        <button class="b bh-pr" style="background:#fff;color:var(--brand)" onclick="scrollToPlans()"><i class="fas fa-arrow-up"></i> Change plan</button>
+      </div>
+    </div>
+  `;
+}
+
+window.scrollToPlans=()=>{
+  const el=document.querySelector('.plans');
+  if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+};
+
+/* PLANS GRID */
+function renderPlansGrid(){
+  const el=document.getElementById('plansGrid');if(!el)return;
+  const currentId=normalizePlan(subRec&&subRec.plan);
+
+  el.innerHTML=Object.values(PLANS).map(p=>{
+    const isCurrent=p.id===currentId;
+    const btnLabel=isCurrent?'Current plan':'Choose plan';
+    const btnClass=isCurrent?'b-gh':'b-pr';
+    return `<div class="plan ${isCurrent?'current':''}">
+      <div class="pname">${esc(p.name)}</div>
+      <div class="psub">${esc(p.tagline)}</div>
+      <div class="pprice">${money(p.price).replace('KES ','')}<span class="cur">KES</span></div>
+      <div class="pperiod">${esc(p.period)}</div>
+      <ul class="pfeatures">
+        ${p.features.map(f=>`<li><i class="fas fa-check"></i>${esc(f)}</li>`).join('')}
+      </ul>
+      <button class="b ${btnClass}" ${isCurrent?'disabled':''} onclick="openChangePlan('${esc(p.id)}')">
+        ${isCurrent?'<i class="fas fa-check"></i> '+btnLabel:'<i class="fas fa-arrow-up"></i> '+btnLabel}
+      </button>
+    </div>`;
+  }).join('');
+}
+
+/* PAYMENTS — read from brandinn_subscription_payments, filter by businessSlug */
+function attachPayments(){
+  detach();
+  paymentsRef=db.ref('brandinn_subscription_payments');
+  paymentsListener=snap=>{
+    const data=snap.val()||{};
+    payments=Object.entries(data)
+      .map(([id,p])=>({id,...p}))
+      .filter(p=>p&&p.businessSlug===currentSlug)
+      .sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    renderPaymentHistory();
+    renderSettings();
+    renderStatusBanner();
+  };
+  paymentsRef.on('value',paymentsListener,err=>{
+    console.error('[Billing] payments listener error:',err);
+  });
+}
+function detach(){
+  if(paymentsRef&&paymentsListener){try{paymentsRef.off('value',paymentsListener)}catch(e){}}
+  paymentsRef=null;paymentsListener=null;
+}
+
+function renderPaymentHistory(){
+  const el=document.getElementById('paymentHistory');if(!el)return;
+  const cnt=document.getElementById('payCount');
+
+  if(cnt)cnt.textContent=payments.length?`${payments.length} record${payments.length===1?'':'s'}`:'';
+
+  if(!payments.length){
+    el.innerHTML=`<div class="eb"><i class="fas fa-receipt"></i><p>No payments yet. Once you subscribe or renew, they'll show up here.</p></div>`;
+    return;
+  }
+
+  el.innerHTML=`
+    <div class="hist">
+      <table>
+        <thead>
+          <tr>
+            <th>Invoice</th>
+            <th>Date</th>
+            <th>Plan</th>
+            <th>Amount</th>
+            <th>Method</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          ${payments.map(p=>{
+            const statusClass=(p.status||'').toLowerCase();
+            const amount=money(p.amount||0);
+            const method=(p.paymentMethod||p.method||'—').toString();
+            const dateStr=fmtDate(p.createdAt);
+            const planLabel=planName(p.tier||p.plan);
+            const invNum=p.invoiceNumber||p.subscriptionId||p.id;
+            return `<tr>
+              <td><span class="inv-ref">${esc(invNum)}</span></td>
+              <td><span class="paid-at">${esc(dateStr)}</span></td>
+              <td>${esc(planLabel)}</td>
+              <td><span class="amount">${esc(amount)}</span></td>
+              <td><span class="method">${esc(method)}</span></td>
+              <td><span class="badge ${esc(statusClass)}">${esc(p.status||'pending')}</span></td>
+              <td><button class="b b-gh b-sm" onclick="viewInvoice('${esc(p.id)}')"><i class="fas fa-eye"></i></button></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+window.viewInvoice=id=>{
+  const p=payments.find(x=>x.id===id);if(!p)return;
+  const amount=money(p.amount||0);
+  const method=(p.paymentMethod||p.method||'—').toString();
+  const msg=[
+    `Invoice: ${p.invoiceNumber||p.subscriptionId||p.id}`,
+    `Date: ${fmtDateTime(p.createdAt)}`,
+    `Business: ${currentBusiness.businessName} (${currentSlug})`,
+    `Plan: ${planName(p.tier||p.plan)}`,
+    `Amount: ${amount}`,
+    `Method: ${method}`,
+    `Status: ${p.status||'pending'}`,
+    p.mpesaReference?`M-Pesa ref: ${p.mpesaReference}`:'',
+    p.mpesaCode?`M-Pesa code: ${p.mpesaCode}`:''
+  ].filter(Boolean).join('\n');
+  alert(msg);
+};
+
+/* SETTINGS */
+function renderSettings(){
+  const t=document.getElementById('autoRenewToggle');
+  if(t)t.checked=subRec&&subRec.autoRenew!==false;
+}
+
+window.toggleAutoRenew=async()=>{
+  const t=document.getElementById('autoRenewToggle');
+  const newVal=t.checked;
+  try{
+    await db.ref('brandinn_subdomains/'+currentSlug).update({
+      autoRenew:newVal,
+      updatedAt:Date.now(),
+      updatedBy:user.email||user.uid
+    });
+    if(subRec)subRec.autoRenew=newVal;
+    toast(newVal?'Auto-renew enabled':'Auto-renew disabled',newVal?'suc':'inf');
+    renderStatusBanner();
+    renderCurrentPlan();
+  }catch(err){
+    console.error(err);
+    t.checked=!newVal;
+    toast('Failed to update auto-renew','err');
+  }
+};
+
+/* CHANGE PLAN */
+window.openChangePlan=planId=>{
+  if(planId===normalizePlan(subRec&&subRec.plan)){toast('You are already on this plan','inf');return}
+  const plan=PLANS[planId];
+  if(!plan)return;
+  document.getElementById('cpPlanId').value=planId;
+  document.getElementById('changePlanTitle').innerHTML=`<i class="fas fa-exchange-alt"></i> Switch to ${esc(plan.name)}`;
+  document.getElementById('cpSummary').innerHTML=`
+    <div class="row"><span class="k">Current plan</span><span>${esc(planName(subRec&&subRec.plan))}</span></div>
+    <div class="row"><span class="k">New plan</span><span>${esc(plan.name)}</span></div>
+    <div class="row grand"><span class="k">Monthly price</span><span>${money(plan.price)}</span></div>
+  `;
+  document.getElementById('cpPhone').value='';
+  document.getElementById('cpNotes').value='';
+  document.getElementById('changePlanOverlay').classList.add('on');
+};
+window.closeChangePlan=()=>document.getElementById('changePlanOverlay').classList.remove('on');
+
+window.submitPlanChange=async()=>{
+  const planId=document.getElementById('cpPlanId').value;
+  const plan=PLANS[planId];if(!plan)return;
+  const phone=document.getElementById('cpPhone').value.trim();
+  const notes=document.getElementById('cpNotes').value.trim();
+  if(!phone){toast('Enter your M-Pesa phone number','err');return}
+
+  const btn=document.getElementById('cpSubmitBtn');
+  btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Submitting…';
+
+  const recordId='req_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
+  const payload={
+    action:'change_plan',
+    businessName:currentBusiness.businessName,
+    businessSlug:currentSlug,
+    createdAt:Date.now(),
+    currency:'KSh',
+    email:currentBusiness.email||'',
+    interval:'monthly',
+    notes,
+    phone,
+    previousTier:normalizePlan(subRec&&subRec.plan),
+    reason:`Client requested switch to ${plan.name}`,
+    source:'client',
+    status:'pending_manual',
+    tier:planId,
+    amount:plan.price,
+    subscriptionId:recordId
+  };
+
+  try{
+    await db.ref('brandinn_subscription_payments/'+recordId).set(payload);
+    toast('Request submitted — we\'ll contact you shortly','suc');
+    closeChangePlan();
+  }catch(err){
+    console.error(err);
+    toast('Failed: '+(err.message||'unknown'),'err');
+  }finally{
+    btn.disabled=false;btn.innerHTML='<i class="fas fa-paper-plane"></i> Submit request';
+  }
+};
+
+/* CANCEL */
+window.openCancel=()=>{
+  const end=subRec&&subRec.subscriptionEnd;
+  const d=document.getElementById('cancelEndDate');
+  if(d)d.textContent=fmtDate(end)||'the end of your current period';
+  document.getElementById('cancelReason').value='';
+  document.getElementById('cancelNotes').value='';
+  document.getElementById('cancelOverlay').classList.add('on');
+};
+window.closeCancel=()=>document.getElementById('cancelOverlay').classList.remove('on');
+
+window.submitCancel=async()=>{
+  const reason=document.getElementById('cancelReason').value;
+  const notes=document.getElementById('cancelNotes').value.trim();
+  if(!confirm('Are you sure you want to cancel? Your business page will be paused at the end of the billing period.'))return;
+
+  const btn=document.getElementById('cancelSubmitBtn');
+  btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Cancelling…';
+
+  const recordId='cancel_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
+  const payload={
+    action:'cancel',
+    businessName:currentBusiness.businessName,
+    businessSlug:currentSlug,
+    createdAt:Date.now(),
+    currency:'KSh',
+    email:currentBusiness.email||'',
+    reason:reason||'unspecified',
+    notes,
+    previousTier:normalizePlan(subRec&&subRec.plan),
+    source:'client',
+    status:'pending_manual',
+    tier:normalizePlan(subRec&&subRec.plan),
+    subscriptionId:recordId
+  };
+
+  try{
+    await db.ref('brandinn_subscription_payments/'+recordId).set(payload);
+    await db.ref('brandinn_subdomains/'+currentSlug).update({
+      autoRenew:false,
+      cancelAtPeriodEnd:true,
+      updatedAt:Date.now(),
+      updatedBy:user.email||user.uid
+    });
+    subRec.autoRenew=false;
+    subRec.cancelAtPeriodEnd=true;
+    toast('Cancellation submitted','suc');
+    closeCancel();
+    renderStatusBanner();
+    renderCurrentPlan();
+    renderSettings();
+  }catch(err){
+    console.error(err);
+    toast('Failed: '+(err.message||'unknown'),'err');
+  }finally{
+    btn.disabled=false;btn.innerHTML='<i class="fas fa-ban"></i> Cancel subscription';
+  }
+};
+
+/* COPY */
+window.copyText=(text,btn)=>{
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig=btn.innerHTML;
+    btn.innerHTML='<i class="fas fa-check"></i> Copied!';
+    setTimeout(()=>{btn.innerHTML=orig},1500);
+  }).catch(()=>toast('Copy failed','err'));
+};
+
+/* SIDEBAR / KEYS */
+window.toggleSb=()=>document.getElementById('sidebar').classList.toggle('open');
+document.addEventListener('click',e=>{
+  const sb=document.getElementById('sidebar');
+  const mt=document.querySelector('.menu-toggle');
+  if(window.innerWidth<=768&&sb.classList.contains('open')&&!sb.contains(e.target)&&!mt.contains(e.target)){
+    sb.classList.remove('open');
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(document.getElementById('changePlanOverlay').classList.contains('on'))closeChangePlan();
+    else if(document.getElementById('cancelOverlay').classList.contains('on'))closeCancel();
+  }
+});
+window.addEventListener('beforeunload',detach);
+</script>
+</body>
+</html>
