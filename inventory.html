@@ -465,46 +465,65 @@ async function gateAndLoad(){
   const load=document.getElementById('loading'),ct=document.getElementById('content'),bl=document.getElementById('blocked');
   load.style.display='block';ct.style.display='none';bl.style.display='none';
   try{
-    const myUid=user.uid, myEmail=(user.email||'').toLowerCase();
-    const userSnap=await db.ref('brandinn_users/'+myUid).once('value');
-    const userRec=userSnap.val();
+    const myUid=user.uid,myEmail=(user.email||'').toLowerCase();
+    let resolved=null;
 
-    if(userRec && (userRec.subdomain || userRec.businessName)){
-      const slug=userRec.subdomain;
-      let subRec=null;
-      if(slug){subRec=(await db.ref('brandinn_subdomains/'+slug).once('value')).val();}
-      currentSlug=slug||myUid;
-      currentBusiness={
-        slug: currentSlug, uid: myUid,
-        businessName: userRec.businessName || (subRec && (subRec.businessName||subRec.name)) || 'My Business',
-        plan: (subRec && subRec.plan) || userRec.plan || 'basic',
-        status: (subRec && subRec.status) || userRec.status || 'active',
-        logo: (subRec && subRec.logo) || (userRec.pageData && userRec.pageData.business && userRec.pageData.business.logo) || '',
-        suspensionReason: (subRec && subRec.suspensionReason) || ''
-      };
-    } else {
-      const data=(await db.ref('brandinn_subdomains').once('value')).val()||{};
-      let mine=null;
-      for(const [slug,b] of Object.entries(data)){
-        if(!b||typeof b!=='object')continue;
-        const ownerUid=b.uid||b.userId||'';
-        const ownerEmail=(b.email||b.userEmail||'').toLowerCase();
-        if(ownerUid===myUid||(ownerEmail&&ownerEmail===myEmail)){mine={slug,...b};break}
+    let isAdmin=false;
+    try{isAdmin=((await db.ref('admins/'+myUid).once('value')).val()===true)}catch(e){}
+
+    const [subsSnap,myUserSnap,assignSnap]=await Promise.all([
+      db.ref('brandinn_subdomains').once('value').catch(()=>null),
+      db.ref('brandinn_users/'+myUid).once('value').catch(()=>null),
+      db.ref('user_assignments/'+myUid).once('value').catch(()=>null)
+    ]);
+    const subsData=(subsSnap&&subsSnap.val())||{};
+    const myUserRec=(myUserSnap&&myUserSnap.val())||null;
+    const assignments=(assignSnap&&assignSnap.val())||{};
+    const urlSlug=new URLSearchParams(location.search).get('slug');
+    const savedSlug=localStorage.getItem('brandinn_current_slug');
+
+    // Owned
+    for(const [slug,b] of Object.entries(subsData)){
+      if(!b||typeof b!=='object')continue;
+      const ownerUid=b.uid||b.userId||'';
+      const ownerEmail=(b.email||b.userEmail||'').toLowerCase();
+      const mUid=ownerUid&&ownerUid===myUid;
+      const mEmail=ownerEmail&&ownerEmail===myEmail;
+      const mUser=myUserRec&&(myUserRec.subdomain===slug||(myUserRec.businessName&&(myUserRec.businessName===b.businessName||myUserRec.businessName===b.name)));
+      if(mUid||mEmail||mUser){
+        resolved={slug,uid:b.uid||myUid,businessName:b.businessName||b.name||slug,plan:b.plan||'basic',status:b.status||'active',logo:b.logo||'',suspensionReason:b.suspensionReason||'',role:'owner'};
+        break;
       }
-      if(!mine){showBlocked('no-access','No Business Found','Your account isn\'t linked to a business yet.');return}
-      currentSlug=mine.slug;
-      currentBusiness={
-        slug: mine.slug, uid: mine.uid||myUid,
-        businessName: mine.businessName||mine.name||mine.slug,
-        plan: mine.plan||'basic', status: mine.status||'active',
-        logo: mine.logo||'', suspensionReason: mine.suspensionReason||''
-      };
     }
 
-    if((currentBusiness.status||'').toLowerCase()==='suspended'){
-      showBlocked('suspended','Business Suspended',currentBusiness.suspensionReason||'Your business is currently suspended.');
-      return;
+    // Assigned
+    if(!resolved){
+      const active=Object.entries(assignments).filter(([,a])=>a&&a.active!==false);
+      if(active.length){
+        const pick=active.find(([s])=>s===urlSlug)||active.find(([s])=>s===savedSlug)||active[0];
+        const [slug,a]=pick;
+        const b=subsData[slug]||{};
+        resolved={slug,uid:b.uid||'',businessName:b.businessName||b.name||slug,plan:b.plan||'basic',status:b.status||'active',logo:b.logo||'',suspensionReason:b.suspensionReason||'',role:a.role||'operator'};
+      }
     }
+
+    // Admin
+    if(!resolved&&isAdmin){
+      const first=(urlSlug&&subsData[urlSlug])?urlSlug:Object.keys(subsData)[0];
+      if(first){
+        const b=subsData[first]||{};
+        resolved={slug:first,uid:b.uid||myUid,businessName:b.businessName||b.name||first,plan:b.plan||'basic',status:b.status||'active',logo:b.logo||'',suspensionReason:b.suspensionReason||'',role:'owner',isAdmin:true};
+      }
+    }
+
+    if(!resolved){showBlocked('no-access','No Business Found','Your account isn\'t linked to a business yet.');return}
+    if(!resolved.isAdmin&&(resolved.status||'').toLowerCase()==='suspended'){
+      showBlocked('suspended','Business Suspended',resolved.suspensionReason||'This business is currently suspended.');return;
+    }
+
+    currentBusiness=resolved;
+    currentSlug=resolved.slug;
+    localStorage.setItem('brandinn_current_slug',currentSlug);
 
     renderBizChip();
     load.style.display='none';ct.style.display='block';
@@ -606,10 +625,9 @@ window.setStatusFilter=s=>{filter.status=s;renderStatusTabs();renderList()};
 /* PRODUCTS — read from brandinn_users/{uid}/pageData/products (same node as shop) */
 function attachProducts(){
   detach();
-  if(!currentSlug){console.warn('[Inventory] no slug');return}
-  productRef=db.ref('brandinn_users/'+user.uid+'/pageData/products');
-  console.log('[Inventory] listening to:',productRef.toString());
-
+  const ownerUid=currentBusiness&&currentBusiness.uid;
+  if(!ownerUid){console.warn('[Inventory] no owner uid');return}
+  productRef=db.ref('brandinn_users/'+ownerUid+'/pageData/products');
   productListener=snap=>{
     const raw=snap.val();
     if(!raw)products=[];
@@ -624,10 +642,7 @@ function attachProducts(){
     updateSidebarBadge();
     if(openProductId)refreshDrawer();
   };
-  productRef.on('value',productListener,err=>{
-    console.error('[Inventory] listener error:',err);
-    toast('Failed to load inventory','err');
-  });
+  productRef.on('value',productListener,err=>console.error('[Inventory] listener error:',err));
 }
 function detach(){
   if(productRef&&productListener){try{productRef.off('value',productListener)}catch(e){}}
@@ -827,6 +842,9 @@ window.applyAdjust=async()=>{
 
 /* CORE: apply stock change to product in the shared products array */
 async function applyStockChange(product,delta,reason,note,supplier,reorderLevel){
+  const ownerUid=currentBusiness&&currentBusiness.uid;
+  if(!ownerUid)throw new Error('No business resolved');
+
   const list=products.slice();
   const idx=list.findIndex(x=>x.id===product.id);
   if(idx<0)throw new Error('Product not found');
@@ -835,11 +853,10 @@ async function applyStockChange(product,delta,reason,note,supplier,reorderLevel)
   const before=Number(current.stock)||0;
   const after=Math.max(0,before+Number(delta||0));
 
-  // Build the movement record
   const movement={
     at:Date.now(),
     by:user.uid,
-    byName:currentBusiness.businessName||'Owner',
+    byName:user.displayName||user.email||'User',
     delta:Number(delta||0),
     before,
     after,
@@ -862,7 +879,7 @@ async function applyStockChange(product,delta,reason,note,supplier,reorderLevel)
 
   list[idx]=updated;
 
-  await db.ref('brandinn_users/'+user.uid+'/pageData/products').set(list);
+  await db.ref('brandinn_users/'+ownerUid+'/pageData/products').set(list);
 
   const dir=delta>0?'+':delta<0?'':'±';
   if(delta!==0)toast(`Stock ${dir}${Math.abs(delta)} · now ${after}`,'suc');
