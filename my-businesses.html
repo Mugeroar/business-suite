@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7c3aed">
+<title>My Businesses · BrandInn Suite</title>
+<link rel="icon" href="https://i.postimg.cc/rFfXDj3L/kazinni-removebg-preview-1.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@400;500;600;700;800;900&family=General+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--brand:#7c3aed;--brand-d:#5b21b6;--brand-s:#ede9fe;--grad:linear-gradient(135deg,#7c3aed,#a855f7,#c084fc);--ink:#0f0f1e;--t1:#1a1a2e;--t2:#4a5568;--t3:#718096;--bl:#e9ecef;--suc:#10b981;--warn:#f59e0b;--dan:#ef4444;--gold:#ca8a04;--gold-s:#fef3c7;--sh:0 4px 6px -1px rgba(0,0,0,.05);--shb:0 12px 36px rgba(124,58,237,.25);--H:76px;--S:240px}
+body{font-family:'General Sans',sans-serif;background:linear-gradient(180deg,#faf5ff,#fff 15%,#faf9f7);color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* SIGN-IN */
+#signin{position:fixed;inset:0;z-index:5e3;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:linear-gradient(135deg,#1e1b4b,#4c1d95 50%,#7c3aed);overflow:hidden}
+#signin::before{content:'';position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(192,132,252,.35),transparent 65%);top:-250px;left:-200px}
+.sc{position:relative;z-index:2;background:#fff;border-radius:32px;padding:2.6rem 2.3rem;max-width:400px;width:100%;box-shadow:0 40px 100px rgba(0,0,0,.4);animation:up .5s ease}
+.sc .b-icon{width:68px;height:68px;border-radius:20px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1rem;box-shadow:var(--shb)}
+.sc h1{font-family:'Clash Display',sans-serif;font-size:1.5rem;font-weight:700;text-align:center;letter-spacing:-.03em;margin-bottom:.2rem}
+.sc .sub{font-size:.82rem;color:var(--t3);text-align:center;margin-bottom:1.8rem}
+.sc label{display:block;font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.3px}
+.sc input{width:100%;padding:.8rem 1rem;border:1.5px solid var(--bl);border-radius:12px;font-size:.9rem;font-family:inherit;background:#faf9f7;margin-bottom:.9rem;transition:all .2s}
+.sc input:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.1)}
+.sc button{width:100%;padding:.9rem;background:var(--grad);color:#fff;border:none;border-radius:100px;font-weight:700;font-size:.9rem;font-family:'Satoshi',sans-serif;cursor:pointer;box-shadow:var(--shb);transition:all .25s;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.sc button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 18px 48px rgba(124,58,237,.35)}
+.sc button:disabled{opacity:.6;cursor:not-allowed}
+.sc .foot{text-align:center;font-size:.72rem;color:var(--t3);margin-top:1.3rem;padding-top:1.3rem;border-top:1px solid var(--bl)}
+.sc .foot strong{color:var(--brand-d)}
+
+/* APP */
+#app{display:none;min-height:100vh}
+#app.on{display:block}
+header{position:fixed;top:0;left:0;right:0;height:var(--H);background:rgba(255,255,255,.98);backdrop-filter:blur(25px);border-bottom:1px solid rgba(124,58,237,.08);z-index:9;display:flex;align-items:center;padding:0 2rem}
+.hi{width:100%;max-width:1600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.hl{display:flex;align-items:center;gap:.7rem;text-decoration:none;flex-shrink:0}
+.hl .li{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 6px 18px rgba(124,58,237,.3)}
+.hl .lt{display:flex;flex-direction:column;line-height:1}
+.hl .lt .m{font-family:'Clash Display',sans-serif;font-size:1.15rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.4px}
+.hl .lt .s{font-size:.55rem;font-weight:700;color:var(--brand-d);letter-spacing:1.6px;text-transform:uppercase;margin-top:3px;font-family:'Satoshi',sans-serif}
+.hr{display:flex;align-items:center;gap:.7rem}
+
+/* BIZ CHIP */
+.biz-chip{display:flex;align-items:center;gap:.55rem;padding:.35rem .8rem .35rem .4rem;background:#faf9f7;border:1px solid var(--bl);border-radius:100px;font-family:'Satoshi',sans-serif;font-size:.78rem;max-width:280px}
+.biz-chip .av{width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;overflow:hidden}
+.biz-chip .av img{width:100%;height:100%;object-fit:cover}
+.biz-chip .nm{font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.biz-chip .pl{font-size:.58rem;padding:.1rem .5rem;border-radius:20px;background:var(--brand-s);color:var(--brand-d);font-weight:700;text-transform:uppercase;letter-spacing:.3px;flex-shrink:0}
+
+/* SIDEBAR */
+aside{position:fixed;top:var(--H);left:0;bottom:0;width:var(--S);background:#fff;border-right:1px solid var(--bl);padding:1.4rem .8rem;overflow-y:auto;z-index:8}
+.sec{margin-bottom:1.4rem}
+.lbl{font-size:.6rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1.2px;padding:0 .8rem;margin-bottom:.45rem;font-family:'Satoshi',sans-serif}
+.sl{display:flex;align-items:center;gap:.7rem;padding:.55rem .8rem;border-radius:11px;text-decoration:none;color:var(--t2);font-family:'Satoshi',sans-serif;font-size:.8rem;font-weight:600;transition:all .15s;margin-bottom:2px}
+.sl i{font-size:.82rem;width:18px;text-align:center;color:var(--t3);transition:color .15s}
+.sl:hover{background:var(--brand-s);color:var(--brand-d)}
+.sl:hover i{color:var(--brand)}
+.sl.on{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.3)}
+.sl.on i{color:#fff}
+.sl .bdg{margin-left:auto;font-size:.58rem;font-weight:700;padding:.1rem .45rem;border-radius:20px;background:rgba(0,0,0,.06);color:var(--t3);font-family:'Satoshi',sans-serif}
+.sl.on .bdg{background:rgba(255,255,255,.25);color:#fff}
+.sl .bdg.al{background:var(--dan);color:#fff}
+
+/* MAIN */
+main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:100vh}
+.mi{max-width:1200px;margin:0 auto}
+.ph{margin-bottom:1.4rem}
+.ph h1{font-family:'Clash Display',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-bottom:.15rem}
+.ph p{font-size:.85rem;color:var(--t3)}
+
+/* BTNS */
+.b{padding:.65rem 1.4rem;border:none;border-radius:100px;font-weight:600;font-size:.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;transition:all .25s;font-family:'Satoshi',sans-serif;text-decoration:none}
+.b-pr{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.3)}
+.b-pr:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(124,58,237,.4)}
+.b-gh{background:transparent;border:1.5px solid var(--bl);color:var(--t2)}
+.b-gh:hover{border-color:var(--brand);color:var(--brand)}
+.b-sm{padding:.4rem .9rem;font-size:.7rem}
+.b:disabled{opacity:.6;cursor:not-allowed}
+
+/* SECTION */
+.section{margin-bottom:2rem}
+.section-h{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
+.section-h h2{font-family:'Satoshi',sans-serif;font-size:.95rem;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:.5rem}
+.section-h h2 i{color:var(--brand)}
+.section-h .count{font-size:.65rem;font-weight:700;padding:.15rem .55rem;border-radius:20px;background:var(--brand-s);color:var(--brand-d);font-family:'Satoshi',sans-serif}
+
+/* BIZ CARDS */
+.biz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.biz-card{background:#fff;border:1px solid var(--bl);border-radius:18px;padding:1.2rem 1.3rem;box-shadow:var(--sh);transition:all .25s;display:flex;gap:1rem;align-items:flex-start;cursor:pointer;text-decoration:none;color:inherit;position:relative}
+.biz-card:hover{transform:translateY(-3px);box-shadow:var(--shb);border-color:rgba(124,58,237,.3)}
+.biz-card.active{border-color:var(--brand);border-width:2px;background:linear-gradient(135deg,#faf5ff,#fff)}
+.biz-card.active::after{content:'CURRENT';position:absolute;top:.7rem;right:.7rem;background:var(--brand);color:#fff;font-size:.55rem;font-weight:800;padding:.2rem .55rem;border-radius:20px;letter-spacing:.4px;font-family:'Satoshi',sans-serif}
+
+.biz-card .av{width:52px;height:52px;border-radius:14px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Clash Display',sans-serif;font-size:1.3rem;font-weight:800;flex-shrink:0;overflow:hidden}
+.biz-card .av img{width:100%;height:100%;object-fit:cover}
+.biz-card .info{flex:1;min-width:0}
+.biz-card .nm{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.98rem;color:var(--ink);margin-bottom:.25rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.biz-card .slug{font-size:.68rem;color:var(--t3);font-family:monospace;margin-bottom:.6rem}
+.biz-card .meta{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.biz-card .meta span{font-size:.62rem;font-weight:700;padding:.2rem .6rem;border-radius:20px;text-transform:uppercase;letter-spacing:.3px;font-family:'Satoshi',sans-serif}
+.biz-card .role-owner{background:var(--gold-s);color:var(--gold)}
+.biz-card .role-manager{background:var(--brand-s);color:var(--brand-d)}
+.biz-card .role-operator{background:#fef3c7;color:#b45309}
+.biz-card .role-staff{background:#dbeafe;color:#1d4ed8}
+.biz-card .role-accountant{background:#f1f5f9;color:var(--t2)}
+.biz-card .status-active{background:#d1fae5;color:#065f46}
+.biz-card .status-suspended{background:#fee2e2;color:#991b1b}
+.biz-card .open-arrow{position:absolute;bottom:.9rem;right:1rem;color:var(--t3);font-size:.75rem;transition:all .2s}
+.biz-card:hover .open-arrow{color:var(--brand);transform:translateX(3px)}
+
+/* INVITE CARDS */
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.inv-card{background:linear-gradient(135deg,#fffbeb,#fff);border:1.5px solid #fde68a;border-radius:18px;padding:1.3rem 1.4rem;box-shadow:0 6px 20px rgba(202,138,4,.08);display:flex;flex-direction:column;gap:.9rem}
+.inv-card .inv-top{display:flex;gap:.9rem;align-items:flex-start}
+.inv-card .av{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#ca8a04);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Clash Display',sans-serif;font-size:1.2rem;font-weight:800;flex-shrink:0}
+.inv-card .inv-info{flex:1;min-width:0}
+.inv-card .inv-nm{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.98rem;color:#78350f;margin-bottom:.2rem}
+.inv-card .inv-meta{font-size:.72rem;color:#92400e;line-height:1.5}
+.inv-card .inv-role{font-size:.65rem;font-weight:800;padding:.22rem .6rem;border-radius:20px;background:#fef3c7;color:#78350f;text-transform:uppercase;letter-spacing:.3px;font-family:'Satoshi',sans-serif;align-self:flex-start}
+.inv-card .expires{font-size:.68rem;color:#92400e;font-weight:600}
+.inv-card .acts{display:flex;gap:.5rem}
+.inv-card .acts .b{flex:1;justify-content:center}
+
+/* EMPTY */
+.eb{text-align:center;padding:2.5rem 1.5rem;border:1px dashed var(--bl);border-radius:16px;background:#faf9f7;color:var(--t3)}
+.eb i{font-size:2rem;opacity:.35;display:block;margin-bottom:.6rem;color:var(--brand)}
+.eb p{font-size:.82rem}
+
+/* LOADING */
+.loading{text-align:center;padding:3rem 1rem;color:var(--t3)}
+.loading i{font-size:2rem;color:var(--brand);animation:spin 1s linear infinite;display:block;margin-bottom:.8rem}
+
+/* TOAST */
+#toasts{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:.5rem}
+.tst{background:#fff;border-radius:12px;padding:.8rem 1.1rem;box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;align-items:center;gap:.6rem;font-size:.8rem;font-family:'Satoshi',sans-serif;font-weight:500;max-width:380px;border:1px solid var(--bl);animation:up .25s ease}
+.tst.suc{border-left:3px solid var(--suc)}.tst.suc i{color:var(--suc)}
+.tst.err{border-left:3px solid var(--dan)}.tst.err i{color:var(--dan)}
+.tst.inf{border-left:3px solid var(--brand)}.tst.inf i{color:var(--brand)}
+
+/* BLOCKED */
+.blocked{max-width:560px;margin:5rem auto;text-align:center;padding:2.8rem 2rem;background:#fff;border:1px solid var(--bl);border-radius:26px;box-shadow:var(--sh);animation:up .4s ease}
+.blocked i.big{font-size:2.8rem;color:var(--warn);display:block;margin-bottom:.9rem}
+.blocked h2{font-family:'Clash Display',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:-.025em;margin-bottom:.5rem}
+.blocked p{color:var(--t3);font-size:.88rem;margin-bottom:1.3rem;line-height:1.6}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    :root{--S:0}
+    aside{transform:translateX(-100%);transition:transform .3s;box-shadow:20px 0 60px rgba(0,0,0,.15);z-index:9}
+    aside.open{transform:translateX(0)}
+    main{margin-left:0;padding:calc(var(--H) + 1rem) 1rem 3rem}
+    .ph h1{font-size:1.4rem}
+    .biz-chip .nm{max-width:80px}
+    .menu-toggle{display:flex!important}
+    .biz-grid,.inv-grid{grid-template-columns:1fr}
+}
+@media(min-width:769px){.menu-toggle{display:none!important}}
+.menu-toggle{width:40px;height:40px;border-radius:11px;background:#faf9f7;border:1px solid var(--bl);display:none;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);font-size:.95rem}
+</style>
+</head>
+<body>
+<div id="toasts"></div>
+
+<div id="signin">
+  <div class="sc">
+    <div class="b-icon"><i class="fas fa-store"></i></div>
+    <h1>BrandInn Suite</h1>
+    <p class="sub">Manage your business from one place</p>
+    <form id="sform" onsubmit="doSignIn(event)">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="you@business.com" required autocomplete="email">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password">
+      <button type="submit" id="sBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+    </form>
+    <div class="foot">
+      <i class="fas fa-shield-alt" style="color:var(--brand)"></i>
+      Contact <strong>business.brandinn@gmail.com</strong> for access
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <header>
+    <div class="hi">
+      <div style="display:flex;align-items:center;gap:.7rem;">
+        <button class="menu-toggle" onclick="toggleSb()"><i class="fas fa-bars"></i></button>
+        <a href="/" class="hl">
+          <div class="li"><i class="fas fa-store"></i></div>
+          <div class="lt">
+            <span class="m">BrandInn</span>
+            <span class="s">Suite</span>
+          </div>
+        </a>
+      </div>
+      <div class="hr">
+        <div class="biz-chip" id="bizChip">
+          <div class="av" id="bizAv">B</div>
+          <span class="nm" id="bizNm">Loading…</span>
+          <span class="pl" id="bizPl" style="display:none;">—</span>
+        </div>
+        <button class="b b-gh b-sm" onclick="doSignOut()"><i class="fas fa-sign-out-alt"></i> Out</button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="sidebar">
+    <div class="sec">
+      <div class="lbl">Overview</div>
+      <a href="/" class="sl"><i class="fas fa-chart-pie"></i>Dashboard</a>
+      <a href="/orders.html" class="sl"><i class="fas fa-receipt"></i>Orders</a>
+      <a href="/inquiries.html" class="sl"><i class="fas fa-envelope"></i>Inquiries</a>
+    </div>
+    <div class="sec">
+      <div class="lbl">Shop</div>
+      <a href="/shop.html" class="sl"><i class="fas fa-box"></i>Shop Manager</a>
+      <a href="/inventory.html" class="sl"><i class="fas fa-warehouse"></i>Inventory</a>
+      <a href="/reviews.html" class="sl"><i class="fas fa-star"></i>Reviews</a>
+      <a href="/profile.html" class="sl"><i class="fas fa-store"></i>Business Profile</a>
+    </div>
+    <div class="sec">
+      <div class="lbl">Account</div>
+      <a href="/my-businesses.html" class="sl on"><i class="fas fa-briefcase"></i>My Businesses<span class="bdg al" id="sbInvites" style="display:none">0</span></a>
+      <a href="/billing.html" class="sl"><i class="fas fa-credit-card"></i>Billing</a>
+      <a href="/team.html" class="sl"><i class="fas fa-users"></i>Team</a>
+      <a href="mailto:business.brandinn@gmail.com" class="sl"><i class="fas fa-headset"></i>Support</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="mi" id="mainInner">
+      <div id="loading" class="loading">
+        <i class="fas fa-circle-notch"></i>
+        <p>Loading your businesses…</p>
+      </div>
+      <div id="content" style="display:none"></div>
+      <div id="blocked" style="display:none"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const firebaseConfig={apiKey:"AIzaSyC7kppUyHUaPzeLBV62NEZWuHiuz1Kz0mA",authDomain:"mugera-e51cc.firebaseapp.com",databaseURL:"https://mugera-e51cc-default-rtdb.europe-west1.firebasedatabase.app",projectId:"mugera-e51cc"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.database();
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
+/* ROLES */
+const ROLES={
+  owner:{name:'Owner'},
+  manager:{name:'Manager'},
+  operator:{name:'Operator'},
+  staff:{name:'Staff'},
+  accountant:{name:'Accountant'}
+};
+
+/* STATE */
+let user=null;
+let allBusinesses=[];   // [{slug, name, logo, role, status, assignedAt, current}]
+let pendingInvites=[];  // [{id, slug, businessName, role, invitedBy, expiresAt}]
+let activeSlug=null;
+
+/* HELPERS */
+const esc=t=>{if(t==null)return'';const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
+const initials=n=>{if(!n)return'?';return String(n).trim().split(/\s+/).map(x=>x[0]).join('').toUpperCase().slice(0,2)};
+const ago=ts=>{if(!ts)return'';const s=Math.floor((Date.now()-ts)/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';const d=Math.floor(h/24);if(d<7)return d+'d ago';return new Date(ts).toLocaleDateString('en-KE',{day:'2-digit',month:'short'})};
+const fmtDate=ts=>ts?new Date(ts).toLocaleDateString('en-KE',{day:'2-digit',month:'short',year:'numeric'}):'—';
+const toast=(msg,type='inf')=>{const ic={suc:'check-circle',err:'exclamation-circle',inf:'info-circle'};const el=document.createElement('div');el.className='tst '+type;el.innerHTML=`<i class="fas fa-${ic[type]}"></i><span>${esc(msg)}</span>`;document.getElementById('toasts').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},3500)};
+
+/* AUTH */
+auth.onAuthStateChanged(async u=>{
+  if(!u){user=null;document.getElementById('signin').style.display='flex';document.getElementById('app').classList.remove('on');return}
+  user=u;
+  document.getElementById('signin').style.display='none';
+  document.getElementById('app').classList.add('on');
+  await loadAll();
+});
+
+window.doSignIn=async e=>{
+  e.preventDefault();
+  const btn=document.getElementById('sBtn');
+  const em=document.getElementById('loginEmail').value.trim();
+  const pw=document.getElementById('loginPass').value;
+  if(!em||!pw){toast('Enter email and password','err');return}
+  btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Signing in...';
+  try{await auth.signInWithEmailAndPassword(em,pw);toast('Welcome back!','suc')}
+  catch(err){let m=err.message.replace('Firebase: ','').replace(/\(auth\/.*\)\.?/,'').trim();
+    if(err.code==='auth/user-not-found')m='No account found';
+    else if(err.code==='auth/wrong-password')m='Incorrect password';
+    else if(err.code==='auth/invalid-credential')m='Invalid email or password';
+    else if(err.code==='auth/too-many-requests')m='Too many attempts. Try later.';
+    toast(m,'err')}
+  finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-sign-in-alt"></i> Sign In'}
+};
+window.doSignOut=async()=>{if(!confirm('Sign out?'))return;await auth.signOut();toast('Signed out','inf')};
+
+/* LOAD EVERYTHING */
+async function loadAll(){
+  const loading=document.getElementById('loading');
+  const ct=document.getElementById('content');
+  const bl=document.getElementById('blocked');
+  loading.style.display='block';ct.style.display='none';bl.style.display='none';
+
+  try{
+    const myUid=user.uid;
+    const myEmail=(user.email||'').toLowerCase();
+
+    // Fetch everything in parallel
+    const [subsSnap, myUserSnap, assignsSnap, invitesSnap, adminSnap] = await Promise.all([
+      db.ref('brandinn_subdomains').once('value').catch(()=>null),
+      db.ref('brandinn_users/'+myUid).once('value').catch(()=>null),
+      db.ref('user_assignments/'+myUid).once('value').catch(()=>null),
+      db.ref('staff_invites').once('value').catch(()=>null),
+      db.ref('admins/'+myUid).once('value').catch(()=>null)
+    ]);
+
+    const subsData=(subsSnap&&subsSnap.val())||{};
+    const myUserRec=(myUserSnap&&myUserSnap.val())||null;
+    const assignments=(assignsSnap&&assignsSnap.val())||{};
+    const allInvites=(invitesSnap&&invitesSnap.val())||{};
+    const isAdmin=(adminSnap&&adminSnap.val())===true;
+
+    activeSlug=localStorage.getItem('brandinn_current_slug')||null;
+
+    // Build owned list
+    const owned=[];
+    for(const [slug,b] of Object.entries(subsData)){
+      if(!b||typeof b!=='object')continue;
+      const ownerUid=b.uid||b.userId||'';
+      const ownerEmail=(b.email||b.userEmail||'').toLowerCase();
+      const matchUid=ownerUid&&ownerUid===myUid;
+      const matchEmail=ownerEmail&&ownerEmail===myEmail;
+      const matchUser=myUserRec&&(myUserRec.subdomain===slug||(myUserRec.businessName&&(myUserRec.businessName===b.businessName||myUserRec.businessName===b.name)));
+      if(matchUid||matchEmail||matchUser){
+        owned.push({
+          slug,
+          name: b.businessName||b.name||slug,
+          logo: b.logo||'',
+          role: 'owner',
+          status: b.status||'active',
+          assignedAt: null
+        });
+      }
+    }
+
+    // Build assigned list (excluding any already owned)
+    const assigned=[];
+    for(const [slug,a] of Object.entries(assignments)){
+      if(!a||a.active===false)continue;
+      if(owned.find(o=>o.slug===slug))continue;
+      const b=subsData[slug]||{};
+      assigned.push({
+        slug,
+        name: b.businessName||b.name||slug,
+        logo: b.logo||'',
+        role: a.role||'operator',
+        status: b.status||'active',
+        assignedAt: a.assignedAt||null,
+        assignedBy: a.assignedByName||null
+      });
+    }
+
+    // Build pending invites (for this email)
+    pendingInvites=[];
+    for(const [id,i] of Object.entries(allInvites)){
+      if(!i||i.status!=='pending')continue;
+      if((i.invitedEmail||'').toLowerCase()!==myEmail)continue;
+      if(i.expiresAt && i.expiresAt<Date.now())continue;
+      pendingInvites.push({id,...i});
+    }
+
+    // Set current = activeSlug if valid, else first owned, else first assigned
+    const allAccessible=[...owned,...assigned];
+    if(!activeSlug || !allAccessible.find(x=>x.slug===activeSlug)){
+      activeSlug=allAccessible[0]?.slug||null;
+      if(activeSlug)localStorage.setItem('brandinn_current_slug',activeSlug);
+    }
+
+    // Mark current
+    allBusinesses=[
+      ...owned.map(o=>({...o,current:o.slug===activeSlug})),
+      ...assigned.map(a=>({...a,current:a.slug===activeSlug}))
+    ];
+
+    // Update sidebar badge
+    const badge=document.getElementById('sbInvites');
+    if(badge){
+      if(pendingInvites.length){badge.style.display='inline-block';badge.textContent=pendingInvites.length;}
+      else badge.style.display='none';
+    }
+
+    // Render the current business chip
+    const currentBiz=allBusinesses.find(x=>x.current);
+    renderChip(currentBiz);
+
+    // If nothing at all, show blocked
+    if(!allBusinesses.length && !pendingInvites.length){
+      showBlocked();
+      return;
+    }
+
+    loading.style.display='none';
+    ct.style.display='block';
+    renderContent(owned, assigned);
+  }catch(e){
+    console.error('[MyBiz] load error:',e);
+    loading.innerHTML=`<i class="fas fa-exclamation-triangle" style="color:var(--dan)"></i><p>Could not load your businesses.</p>`;
+  }
+}
+
+function renderChip(b){
+  const av=document.getElementById('bizAv');
+  const nm=document.getElementById('bizNm');
+  const pl=document.getElementById('bizPl');
+  if(!b){
+    av.textContent='B';
+    nm.textContent='No business';
+    pl.style.display='none';
+    return;
+  }
+  if(b.logo){av.innerHTML=`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${b.name.charAt(0).toUpperCase()}'">`}
+  else av.textContent=b.name.charAt(0).toUpperCase();
+  nm.textContent=b.name;
+  pl.style.display='inline-block';
+  pl.textContent=(ROLES[b.role]?.name||b.role).toUpperCase();
+}
+
+function showBlocked(){
+  document.getElementById('loading').style.display='none';
+  document.getElementById('content').style.display='none';
+  const bl=document.getElementById('blocked');
+  bl.style.display='block';
+  bl.innerHTML=`<div class="blocked">
+    <i class="fas fa-lock big" style="color:var(--warn)"></i>
+    <h2>No businesses yet</h2>
+    <p>You don't own or have access to any business on BrandInn yet. If you were recently invited, check your email for the invite link.</p>
+    <a href="mailto:business.brandinn@gmail.com" class="b b-pr"><i class="fas fa-envelope"></i> Contact Support</a>
+  </div>`;
+}
+
+/* RENDER */
+function renderContent(owned, assigned){
+  const ct=document.getElementById('content');
+  let html='';
+
+  html+=`<div class="ph">
+    <h1>My Businesses</h1>
+    <p>Every business you can access on BrandInn Suite</p>
+  </div>`;
+
+  if(pendingInvites.length){
+    html+=`<div class="section">
+      <div class="section-h">
+        <h2><i class="fas fa-envelope-open-text"></i> Pending invites</h2>
+        <span class="count">${pendingInvites.length}</span>
+      </div>
+      <div class="inv-grid">
+        ${pendingInvites.map(i=>inviteCardHTML(i)).join('')}
+      </div>
+    </div>`;
+  }
+
+  if(owned.length){
+    html+=`<div class="section">
+      <div class="section-h">
+        <h2><i class="fas fa-crown"></i> Businesses you own</h2>
+        <span class="count">${owned.length}</span>
+      </div>
+      <div class="biz-grid">
+        ${owned.map(b=>bizCardHTML(b)).join('')}
+      </div>
+    </div>`;
+  }
+
+  if(assigned.length){
+    html+=`<div class="section">
+      <div class="section-h">
+        <h2><i class="fas fa-user-tie"></i> Businesses you manage</h2>
+        <span class="count">${assigned.length}</span>
+      </div>
+      <div class="biz-grid">
+        ${assigned.map(b=>bizCardHTML(b)).join('')}
+      </div>
+    </div>`;
+  }
+
+  if(!owned.length && !assigned.length && !pendingInvites.length){
+    html+=`<div class="eb"><i class="fas fa-briefcase"></i><p>No businesses available yet.</p></div>`;
+  }
+
+  ct.innerHTML=html;
+}
+
+function bizCardHTML(b){
+  const roleLabel=ROLES[b.role]?.name||b.role;
+  const statusClass=(b.status||'active').toLowerCase()==='active'?'status-active':'status-suspended';
+  const assignedLine=b.assignedAt?`Added ${ago(b.assignedAt)}`:'';
+  return `<a class="biz-card ${b.current?'active':''}" href="/?slug=${encodeURIComponent(b.slug)}" onclick="pickBusiness(event,'${esc(b.slug)}')">
+    <div class="av">${b.logo?`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${esc(initials(b.name))}'">`:esc(initials(b.name))}</div>
+    <div class="info">
+      <div class="nm">${esc(b.name)}</div>
+      <div class="slug">${esc(b.slug)}</div>
+      <div class="meta">
+        <span class="role-${esc(b.role)}">${esc(roleLabel)}</span>
+        <span class="${statusClass}">${esc(b.status||'active')}</span>
+        ${assignedLine?`<span style="background:#f1f5f9;color:var(--t2)">${esc(assignedLine)}</span>`:''}
+      </div>
+      <div class="open-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+  </a>`;
+}
+
+function inviteCardHTML(i){
+  const days=Math.ceil(((i.expiresAt||0)-Date.now())/864e5);
+  const expiryLine=days>0?`Expires in ${days} day${days===1?'':'s'}`:'Expires soon';
+  const roleLabel=ROLES[i.role]?.name||i.role;
+  return `<div class="inv-card">
+    <div class="inv-top">
+      <div class="av">${esc(initials(i.businessName||i.slug))}</div>
+      <div class="inv-info">
+        <div class="inv-nm">${esc(i.businessName||i.slug)}</div>
+        <div class="inv-meta">
+          Invited by ${esc(i.invitedByName||'a business owner')}<br>
+          <span class="expires"><i class="fas fa-clock"></i> ${esc(expiryLine)}</span>
+        </div>
+      </div>
+    </div>
+    <span class="inv-role">${esc(roleLabel)}</span>
+    <div class="acts">
+      <button class="b b-gh" onclick="declineInvite('${esc(i.id)}')"><i class="fas fa-times"></i> Decline</button>
+      <button class="b b-pr" onclick="acceptInvite('${esc(i.id)}')"><i class="fas fa-check"></i> Accept</button>
+    </div>
+  </div>`;
+}
+
+/* ACTIONS */
+window.pickBusiness=(e,slug)=>{
+  // Let the default link navigate; just remember the choice
+  localStorage.setItem('brandinn_current_slug',slug);
+};
+
+window.acceptInvite=async id=>{
+  const inv=pendingInvites.find(x=>x.id===id);
+  if(!inv)return;
+  if(!confirm(`Accept invitation to manage "${inv.businessName||inv.slug}" as ${ROLES[inv.role]?.name||inv.role}?`))return;
+
+  try{
+    const myUid=user.uid;
+    const now=Date.now();
+
+    // 1. Create the assignment in user_assignments
+    await db.ref('user_assignments/'+myUid+'/'+inv.slug).set({
+      role: inv.role||'operator',
+      permissions: Array.isArray(inv.permissions)?inv.permissions:undefined,
+      active: true,
+      assignedAt: now,
+      assignedBy: inv.invitedBy||null,
+      assignedByName: inv.invitedByName||null
+    });
+
+    // 2. Add to business_staff (mirror)
+    try{
+      await db.ref('business_staff/'+inv.slug+'/'+myUid).set({
+        uid: myUid,
+        email: user.email||'',
+        name: user.displayName||user.email||'',
+        role: inv.role||'operator',
+        permissions: inv.permissions||undefined,
+        active: true,
+        assignedAt: now,
+        assignedBy: inv.invitedBy||null
+      });
+    }catch(e){console.warn('[MyBiz] business_staff mirror failed:',e)}
+
+    // 3. Mark the invite accepted
+    await db.ref('staff_invites/'+id).update({
+      status: 'accepted',
+      acceptedBy: myUid,
+      acceptedAt: now
+    });
+
+    // 4. Set as current business
+    localStorage.setItem('brandinn_current_slug',inv.slug);
+
+    toast('Invitation accepted','suc');
+    setTimeout(()=>{window.location.href='/?slug='+encodeURIComponent(inv.slug)},600);
+  }catch(e){
+    console.error('[MyBiz] accept error:',e);
+    toast('Could not accept: '+(e.message||'unknown'),'err');
+  }
+};
+
+window.declineInvite=async id=>{
+  const inv=pendingInvites.find(x=>x.id===id);
+  if(!inv)return;
+  if(!confirm(`Decline invitation to "${inv.businessName||inv.slug}"?`))return;
+  try{
+    await db.ref('staff_invites/'+id).update({
+      status: 'declined',
+      declinedBy: user.uid,
+      declinedAt: Date.now()
+    });
+    toast('Invitation declined','inf');
+  }catch(e){
+    console.error(e);toast('Could not decline','err');
+  }
+};
+
+/* SIDEBAR */
+window.toggleSb=()=>document.getElementById('sidebar').classList.toggle('open');
+document.addEventListener('click',e=>{
+  const sb=document.getElementById('sidebar');
+  const mt=document.querySelector('.menu-toggle');
+  if(window.innerWidth<=768&&sb.classList.contains('open')&&!sb.contains(e.target)&&!mt.contains(e.target)){
+    sb.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
