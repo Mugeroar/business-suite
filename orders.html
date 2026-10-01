@@ -100,12 +100,20 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
 
 /* TOOLBAR */
 .toolbar{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
-.toolbar .search{position:relative;flex:1;min-width:220px;max-width:380px}
+.toolbar .search{position:relative;flex:1;min-width:200px;max-width:380px}
 .toolbar .search i{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--t3);font-size:.8rem}
 .toolbar .search input{width:100%;padding:.6rem .9rem .6rem 2.2rem;border:1.5px solid var(--bl);border-radius:100px;font-size:.82rem;font-family:inherit;background:#fff;transition:all .2s}
 .toolbar .search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(124,58,237,.1)}
 .toolbar select{padding:.6rem 2.2rem .6rem .9rem;border:1.5px solid var(--bl);border-radius:100px;font-size:.82rem;font-family:inherit;background:#fff;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23718096' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;cursor:pointer}
 .toolbar select:focus{outline:none;border-color:var(--brand)}
+
+/* QUICK TABS */
+.qtabs{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap}
+.qtab{padding:.5rem 1rem;border:1.5px solid var(--bl);border-radius:100px;background:#fff;font-size:.75rem;font-family:'Satoshi',sans-serif;font-weight:600;color:var(--t2);cursor:pointer;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:.4rem}
+.qtab:hover{border-color:var(--brand);color:var(--brand-d)}
+.qtab.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(124,58,237,.25)}
+.qtab .cnt{font-size:.6rem;padding:.1rem .4rem;border-radius:20px;background:rgba(0,0,0,.08);font-weight:700}
+.qtab.on .cnt{background:rgba(255,255,255,.25)}
 
 /* STATUS TABS */
 .status-tabs{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap;overflow-x:auto;padding-bottom:.2rem}
@@ -117,7 +125,7 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
 
 /* ORDERS TABLE */
 .orders-wrap{background:#fff;border:1px solid var(--bl);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
-.orders-head,.orow2{display:grid;grid-template-columns:80px 1.5fr 1fr 120px 130px 140px 44px;gap:1rem;align-items:center;padding:.9rem 1.3rem}
+.orders-head,.orow2{display:grid;grid-template-columns:80px 1.5fr 1fr 120px 140px 130px 44px;gap:1rem;align-items:center;padding:.9rem 1.3rem}
 .orders-head{background:#faf9f7;border-bottom:1px solid var(--bl);font-size:.65rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;font-family:'Satoshi',sans-serif}
 .orow2{border-bottom:1px solid var(--bl);cursor:pointer;transition:background .15s}
 .orow2:last-child{border-bottom:none}
@@ -130,6 +138,15 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
 .o-date{font-size:.75rem;color:var(--t2)}
 .o-total{font-family:'Clash Display',sans-serif;font-weight:700;font-size:.95rem;color:var(--ink);letter-spacing:-.02em;text-align:right}
 .o-chev{text-align:right;color:var(--t3)}
+
+/* SOURCE BADGES */
+.src-badge{display:inline-flex;align-items:center;gap:.25rem;font-size:.58rem;font-weight:800;padding:.15rem .5rem;border-radius:20px;text-transform:uppercase;letter-spacing:.3px;font-family:'Satoshi',sans-serif;white-space:nowrap}
+.src-badge.web{background:#dbeafe;color:#1d4ed8}
+.src-badge.operator{background:var(--gold-s);color:var(--gold)}
+.src-badge.whatsapp{background:#d1fae5;color:#065f46}
+.src-badge.phone{background:#f1f5f9;color:var(--t2)}
+.src-badge.other{background:#f1f5f9;color:var(--t2)}
+.src-badge i{font-size:.5rem}
 
 .sp{font-size:.62rem;font-weight:700;padding:.22rem .6rem;border-radius:20px;text-transform:uppercase;letter-spacing:.3px;font-family:'Satoshi',sans-serif;white-space:nowrap;display:inline-block}
 .sp.pending{background:rgba(245,158,11,.12);color:#d97706}
@@ -188,6 +205,72 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
 
 .note{background:var(--gold-s);color:#78350f;border-left:3px solid var(--gold);padding:.7rem .9rem;border-radius:8px;font-size:.78rem;line-height:1.5;margin-top:.5rem}
 
+/* NEW ORDER MODAL */
+.overlay{position:fixed;inset:0;background:rgba(15,15,30,.55);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto}
+.overlay.on{display:flex}
+.modal{background:#fff;border-radius:22px;max-width:760px;width:100%;box-shadow:0 40px 100px rgba(0,0,0,.35);animation:up .25s ease;margin:auto;max-height:calc(100vh - 4rem);overflow-y:auto}
+.modal .mh{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.5rem;border-bottom:1px solid var(--bl);position:sticky;top:0;background:#fff;z-index:3;border-radius:22px 22px 0 0}
+.modal .mh h3{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem}
+.modal .mh h3 i{color:var(--brand)}
+.modal .mh .x{width:32px;height:32px;border-radius:10px;background:#faf9f7;border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);transition:all .2s}
+.modal .mh .x:hover{background:var(--dan);color:#fff;border-color:var(--dan)}
+.modal .mb{padding:1.3rem 1.5rem}
+.modal .mf{display:flex;gap:.6rem;justify-content:flex-end;padding:1rem 1.5rem;border-top:1px solid var(--bl);position:sticky;bottom:0;background:#fff;border-radius:0 0 22px 22px;z-index:3}
+
+.fg{margin-bottom:1rem}
+.fg.row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.fg label{display:block;font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.3px}
+.fg input,.fg textarea,.fg select{width:100%;padding:.7rem .9rem;border:1.5px solid var(--bl);border-radius:12px;font-size:.85rem;font-family:inherit;background:#faf9f7;transition:all .2s}
+.fg input:focus,.fg textarea:focus,.fg select:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.1)}
+.fg .hint{font-size:.68rem;color:var(--t3);margin-top:.35rem}
+
+/* PRODUCT PICKER */
+.picker{display:grid;grid-template-columns:1.1fr 1fr;gap:1.2rem}
+@media(max-width:700px){.picker{grid-template-columns:1fr}}
+.prod-list{max-height:400px;overflow-y:auto;border:1px solid var(--bl);border-radius:14px;padding:.5rem}
+.prod-search{position:relative;margin-bottom:.6rem}
+.prod-search i{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);color:var(--t3);font-size:.75rem}
+.prod-search input{width:100%;padding:.55rem .8rem .55rem 2rem;border:1.5px solid var(--bl);border-radius:10px;font-size:.82rem;font-family:inherit;background:#faf9f7}
+.prod-search input:focus{outline:none;border-color:var(--brand);background:#fff}
+
+.prod-item{display:flex;gap:.7rem;padding:.6rem .7rem;border-radius:10px;cursor:pointer;transition:background .15s;align-items:center}
+.prod-item:hover{background:var(--brand-s)}
+.prod-item .pi-img{width:40px;height:40px;border-radius:9px;background:#f4f2ef;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--t3)}
+.prod-item .pi-img img{width:100%;height:100%;object-fit:cover}
+.prod-item .pi-info{flex:1;min-width:0}
+.prod-item .pi-name{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.82rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.1rem}
+.prod-item .pi-price{font-size:.72rem;color:var(--brand-d);font-weight:700;font-family:'Satoshi',sans-serif}
+.prod-item .pi-add{width:28px;height:28px;border-radius:8px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0}
+
+.cart{background:#faf9f7;border:1px solid var(--bl);border-radius:14px;padding:.8rem;display:flex;flex-direction:column;min-height:400px}
+.cart-head{font-family:'Satoshi',sans-serif;font-weight:800;font-size:.75rem;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;padding:.4rem .5rem .6rem;border-bottom:1px solid var(--bl);margin-bottom:.5rem}
+.cart-items{flex:1;overflow-y:auto;max-height:280px}
+.cart-empty{text-align:center;padding:2rem 1rem;color:var(--t3);font-size:.78rem}
+.cart-empty i{font-size:1.5rem;opacity:.3;display:block;margin-bottom:.5rem;color:var(--brand)}
+
+.ci{display:flex;gap:.6rem;padding:.55rem .5rem;align-items:center;border-bottom:1px dashed var(--bl)}
+.ci:last-child{border-bottom:none}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.8rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-price{font-size:.68rem;color:var(--t3);margin-top:.1rem}
+.ci-qty{display:flex;align-items:center;gap:.3rem;flex-shrink:0}
+.ci-qty button{width:24px;height:24px;border-radius:7px;background:#fff;border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.65rem;color:var(--t2);transition:all .15s}
+.ci-qty button:hover{border-color:var(--brand);color:var(--brand-d)}
+.ci-qty .n{font-family:'Satoshi',sans-serif;font-weight:800;font-size:.82rem;min-width:20px;text-align:center;color:var(--ink)}
+.ci-total{font-family:'Clash Display',sans-serif;font-weight:800;font-size:.82rem;color:var(--ink);white-space:nowrap;min-width:60px;text-align:right}
+
+.cart-totals{margin-top:.6rem;padding-top:.7rem;border-top:1px solid var(--bl)}
+.ct-row{display:flex;justify-content:space-between;padding:.3rem 0;font-size:.82rem}
+.ct-row.grand{padding-top:.5rem;margin-top:.4rem;border-top:1px solid var(--bl);font-family:'Clash Display',sans-serif;font-weight:800;font-size:1.05rem;color:var(--ink)}
+.ct-row .k{color:var(--t3)}
+.ct-row.grand .k{color:var(--ink)}
+
+/* PAYMENT / ORDER TYPE CHIPS */
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{padding:.5rem 1rem;border:1.5px solid var(--bl);border-radius:100px;background:#fff;font-size:.78rem;font-family:'Satoshi',sans-serif;font-weight:600;color:var(--t2);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.4rem}
+.chip:hover{border-color:var(--brand)}
+.chip.on{background:var(--brand-s);border-color:var(--brand);color:var(--brand-d)}
+
 /* TOAST */
 #toasts{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:.5rem}
 .tst{background:#fff;border-radius:12px;padding:.8rem 1.1rem;box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;align-items:center;gap:.6rem;font-size:.8rem;font-family:'Satoshi',sans-serif;font-weight:500;max-width:380px;border:1px solid var(--bl);animation:up .25s ease}
@@ -222,6 +305,8 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
     .biz-chip .nm{max-width:80px}
     .menu-toggle{display:flex!important}
     .drawer{width:100%}
+    .fg.row{grid-template-columns:1fr}
+    .modal{border-radius:18px}
 }
 @media(min-width:769px){.menu-toggle{display:none!important}}
 .menu-toggle{width:40px;height:40px;border-radius:11px;background:#faf9f7;border:1px solid var(--bl);display:none;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);font-size:.95rem}
@@ -280,16 +365,17 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
       <a href="/orders.html" class="sl on"><i class="fas fa-receipt"></i>Orders<span class="bdg al" id="sbOrd" style="display:none">0</span></a>
       <a href="/inquiries.html" class="sl"><i class="fas fa-envelope"></i>Inquiries</a>
     </div>
-    <div class="sec">
+    <div class="sec" data-perm-group="shop">
       <div class="lbl">Shop</div>
-      <a href="/shop.html" class="sl"><i class="fas fa-box"></i>Shop Manager</a>
-      <a href="/reviews.html" class="sl"><i class="fas fa-star"></i>Reviews</a>
-      <a href="/profile.html" class="sl"><i class="fas fa-store"></i>Business Profile</a>
+      <a href="/shop.html" class="sl" data-perm="shop"><i class="fas fa-box"></i>Shop Manager</a>
+      <a href="/inventory.html" class="sl" data-perm="inventory"><i class="fas fa-warehouse"></i>Inventory</a>
+      <a href="/reviews.html" class="sl" data-perm="reviews"><i class="fas fa-star"></i>Reviews</a>
+      <a href="/profile.html" class="sl" data-perm="profile"><i class="fas fa-store"></i>Business Profile</a>
     </div>
-    <div class="sec">
+    <div class="sec" data-perm-group="account">
       <div class="lbl">Account</div>
-      <a href="/billing.html" class="sl"><i class="fas fa-credit-card"></i>Billing</a>
-      <a href="/team.html" class="sl"><i class="fas fa-users"></i>Team</a>
+      <a href="/billing.html" class="sl" data-perm="billing"><i class="fas fa-credit-card"></i>Billing</a>
+      <a href="/team.html" class="sl" data-perm="team"><i class="fas fa-users"></i>Team</a>
       <a href="mailto:business.brandinn@gmail.com" class="sl"><i class="fas fa-headset"></i>Support</a>
     </div>
   </aside>
@@ -320,21 +406,114 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
   <div class="df" id="drawerFooter"></div>
 </div>
 
+<!-- NEW ORDER MODAL -->
+<div class="overlay" id="newOrderOverlay">
+  <div class="modal">
+    <div class="mh">
+      <h3><i class="fas fa-plus"></i> New order</h3>
+      <button class="x" onclick="closeNewOrder()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mb">
+      <div class="fg row">
+        <div>
+          <label>Customer name</label>
+          <input type="text" id="noName" placeholder="Optional (walk-in)">
+        </div>
+        <div>
+          <label>Customer phone</label>
+          <input type="tel" id="noPhone" placeholder="Optional">
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Order type</label>
+        <div class="chips" id="orderTypeChips">
+          <button class="chip on" data-type="takeaway" onclick="pickOrderType('takeaway')"><i class="fas fa-bag-shopping"></i> Takeaway</button>
+          <button class="chip" data-type="dine_in" onclick="pickOrderType('dine_in')"><i class="fas fa-utensils"></i> Dine in</button>
+          <button class="chip" data-type="delivery" onclick="pickOrderType('delivery')"><i class="fas fa-motorcycle"></i> Delivery</button>
+        </div>
+      </div>
+
+      <div class="picker">
+        <div>
+          <label style="display:block;font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.3px">Menu</label>
+          <div class="prod-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="noSearch" placeholder="Search products…" oninput="renderProductList()">
+          </div>
+          <div class="prod-list" id="productList">
+            <div class="cart-empty"><i class="fas fa-circle-notch" style="animation:spin 1s linear infinite"></i>Loading menu…</div>
+          </div>
+        </div>
+        <div>
+          <label style="display:block;font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.3px">Current order</label>
+          <div class="cart">
+            <div class="cart-head">🛒 Items</div>
+            <div class="cart-items" id="cartItems">
+              <div class="cart-empty"><i class="fas fa-shopping-basket"></i>No items yet. Tap a product to add it.</div>
+            </div>
+            <div class="cart-totals" id="cartTotals" style="display:none">
+              <div class="ct-row"><span class="k">Subtotal</span><span id="ctSubtotal">KES 0</span></div>
+              <div class="ct-row grand"><span class="k">Total</span><span id="ctTotal">KES 0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fg" style="margin-top:1rem">
+        <label>Payment method</label>
+        <div class="chips" id="paymentChips">
+          <button class="chip on" data-pm="mpesa" onclick="pickPayment('mpesa')"><i class="fas fa-mobile-alt"></i> M-Pesa</button>
+          <button class="chip" data-pm="cash" onclick="pickPayment('cash')"><i class="fas fa-money-bill-wave"></i> Cash</button>
+          <button class="chip" data-pm="card" onclick="pickPayment('card')"><i class="fas fa-credit-card"></i> Card</button>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Notes (optional)</label>
+        <textarea id="noNotes" placeholder="e.g. No onions, extra spicy…" style="min-height:60px;resize:vertical"></textarea>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="b b-gh" onclick="closeNewOrder()">Cancel</button>
+      <button class="b b-pr" id="noSaveBtn" onclick="saveNewOrder()"><i class="fas fa-check"></i> Place order</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const firebaseConfig={apiKey:"AIzaSyC7kppUyHUaPzeLBV62NEZWuHiuz1Kz0mA",authDomain:"mugera-e51cc.firebaseapp.com",databaseURL:"https://mugera-e51cc-default-rtdb.europe-west1.firebasedatabase.app",projectId:"mugera-e51cc"};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 
+/* ROLES — must match team.html */
+const ROLES={
+  owner:{name:'Owner',permissions:['dashboard','orders','orders.create','orders.status','inquiries','shop','inventory','reviews','profile','billing','team','support']},
+  manager:{name:'Manager',permissions:['dashboard','orders','orders.create','orders.status','inquiries','shop','inventory','reviews','profile','support']},
+  staff:{name:'Staff',permissions:['dashboard','orders','orders.status','inquiries','reviews','support']},
+  accountant:{name:'Accountant',permissions:['dashboard','billing','support']},
+  operator:{name:'Order Operator',permissions:['dashboard','orders','orders.create','orders.status','inquiries','support']}
+};
+
 /* STATE */
 let user=null;
 let currentBusiness=null;
 let currentSlug=null;
+let currentRole='owner';
+let currentPerms=[];
+let products=[];
 let orders=[];
-let ordersRef=null;
-let ordersListener=null;
-let filter={q:'',status:'all'};
+let ordersRef=null, ordersListener=null;
+let productsRef=null, productsListener=null;
+let filter={q:'',status:'all',source:'all',quick:'all'};
 let openOrderId=null;
+
+/* NEW ORDER STATE */
+let cart=[];
+let selectedOrderType='takeaway';
+let selectedPayment='mpesa';
+let productsById={};
 
 const STATUSES=['pending','confirmed','shipped','fulfilled','cancelled'];
 
@@ -342,11 +521,16 @@ const STATUSES=['pending','confirmed','shipped','fulfilled','cancelled'];
 const toKES=v=>{if(v==null)return 0;if(typeof v==='number')return isFinite(v)?v:0;const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
 const esc=t=>{if(t==null)return'';const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
 const planName=p=>{if(!p)return'Basic';const m={basic:'Basic',standard:'Standard',complete_branding:'Complete Branding',complete_branding_800:'Complete Branding',premium:'Premium'};return m[String(p).toLowerCase()]||p.charAt(0).toUpperCase()+p.slice(1)};
-const ago=ts=>{if(!ts)return'';const s=Math.floor((Date.now()-new Date(ts).getTime())/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';const d=Math.floor(h/24);return d<7?d+'d ago':new Date(ts).toLocaleDateString('en-KE',{day:'2-digit',month:'short'})};
+const ago=ts=>{if(!ts)return'';const s=Math.floor((Date.now()-new Date(ts).getTime())/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';const d=Math.floor(h/24);if(d<7)return d+'d ago':Math.floor(d/7)+'w ago'};
 const statClass=s=>{const x=(s||'').toLowerCase();if(['delivered','fulfilled','completed'].includes(x))return'delivered';if(x==='shipped')return'shipped';if(x==='confirmed')return'confirmed';if(x==='processing')return'processing';if(['cancelled','rejected'].includes(x))return'cancelled';if(x==='ready')return'ready';return'pending'};
-const money=(n,cur='KSh')=>cur+' '+toKES(n).toLocaleString();
+const money=(n,cur='KES')=>cur+' '+toKES(n).toLocaleString();
 const shortId=id=>'#'+(id||'').replace(/[^A-Za-z0-9]/g,'').slice(-6).toUpperCase();
 const toast=(msg,type='inf')=>{const ic={suc:'check-circle',err:'exclamation-circle',inf:'info-circle'};const el=document.createElement('div');el.className='tst '+type;el.innerHTML=`<i class="fas fa-${ic[type]}"></i><span>${esc(msg)}</span>`;document.getElementById('toasts').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},3500)};
+
+function hasPermission(perm){
+  if(currentRole==='owner')return true;
+  return currentPerms.includes(perm);
+}
 
 /* AUTH */
 auth.onAuthStateChanged(async u=>{
@@ -373,67 +557,87 @@ window.doSignIn=async e=>{
 };
 window.doSignOut=async()=>{if(!confirm('Sign out?'))return;detach();await auth.signOut();toast('Signed out','inf')};
 
-/* GATE */
+/* GATE — resolve business from owned OR assigned */
 async function gateAndLoad(){
   const load=document.getElementById('loading'),ct=document.getElementById('content'),bl=document.getElementById('blocked');
   load.style.display='block';ct.style.display='none';bl.style.display='none';
   try{
-    const myUid=user.uid;
-    const myEmail=(user.email||'').toLowerCase();
+    const myUid=user.uid,myEmail=(user.email||'').toLowerCase();
+    let resolved=null;
 
+    // 1. Owned business
     const userSnap=await db.ref('brandinn_users/'+myUid).once('value');
     const userRec=userSnap.val();
-
     if(userRec && (userRec.subdomain || userRec.businessName)){
       const slug=userRec.subdomain;
       let subRec=null;
-      if(slug){
-        const subSnap=await db.ref('brandinn_subdomains/'+slug).once('value');
-        subRec=subSnap.val();
-      }
-      currentSlug=slug||myUid;
-      currentBusiness={
-        slug: currentSlug,
+      if(slug){subRec=(await db.ref('brandinn_subdomains/'+slug).once('value')).val();}
+      resolved={
+        slug: slug||myUid,
         uid: myUid,
+        role: 'owner',
+        permissions: ROLES.owner.permissions,
         businessName: userRec.businessName || (subRec && (subRec.businessName||subRec.name)) || 'My Business',
         plan: (subRec && subRec.plan) || userRec.plan || 'basic',
         status: (subRec && subRec.status) || userRec.status || 'active',
-        logo: (subRec && subRec.logo) || (userRec.pageData && userRec.pageData.business && userRec.pageData.business.logo) || '',
+        logo: (subRec && subRec.logo) || '',
         email: userRec.email || myEmail,
         suspensionReason: (subRec && subRec.suspensionReason) || ''
       };
-      console.log('[Orders] resolved from brandinn_users:',currentSlug);
-    } else {
-      const snap=await db.ref('brandinn_subdomains').once('value');
-      const data=snap.val()||{};
-      let mine=null;
-      for(const [slug,b] of Object.entries(data)){
-        if(!b||typeof b!=='object')continue;
-        const ownerUid=b.uid||b.userId||'';
-        const ownerEmail=(b.email||b.userEmail||'').toLowerCase();
-        if(ownerUid===myUid||(ownerEmail&&ownerEmail===myEmail)){mine={slug,...b};break}
+    }
+
+    // 2. If not owner, check assignments
+    if(!resolved){
+      const assignSnap=await db.ref('user_assignments/'+myUid).once('value');
+      const assignList=assignSnap.val()||{};
+      const active=Object.entries(assignList).filter(([,a])=>a&&a.active!==false);
+      if(!active.length){
+        showBlocked('no-access','No Business Assigned','You don\'t have any businesses assigned to you yet.');
+        return;
       }
-      if(!mine){showBlocked('no-access','No Business Found','Your account isn\'t linked to a business yet.');return}
-      currentSlug=mine.slug;
-      currentBusiness={
-        slug: mine.slug, uid: mine.uid||myUid,
-        businessName: mine.businessName||mine.name||mine.slug,
-        plan: mine.plan||'basic', status: mine.status||'active',
-        logo: mine.logo||'', email: mine.email||myEmail,
-        suspensionReason: mine.suspensionReason||''
+      // Pick from URL ?slug= or first
+      const urlSlug=new URLSearchParams(location.search).get('slug');
+      const [slug, a]=active.find(([s])=>s===urlSlug)||active[0];
+      const subRec=(await db.ref('brandinn_subdomains/'+slug).once('value')).val()||{};
+      resolved={
+        slug,
+        uid: subRec.uid || myUid,
+        role: a.role||'operator',
+        permissions: Array.isArray(a.permissions)?a.permissions:(ROLES[a.role]?.permissions||ROLES.operator.permissions),
+        businessName: subRec.businessName||subRec.name||slug,
+        plan: subRec.plan||'basic',
+        status: subRec.status||'active',
+        logo: subRec.logo||'',
+        email: subRec.email||'',
+        suspensionReason: subRec.suspensionReason||''
       };
     }
 
-    if((currentBusiness.status||'').toLowerCase()==='suspended'){
-      showBlocked('suspended','Business Suspended',currentBusiness.suspensionReason||'Your business is currently suspended.');
+    if((resolved.status||'').toLowerCase()==='suspended'){
+      showBlocked('suspended','Business Suspended',resolved.suspensionReason||'This business is currently suspended.');
       return;
     }
 
+    currentBusiness=resolved;
+    currentSlug=resolved.slug;
+    currentRole=resolved.role;
+    currentPerms=resolved.permissions;
+
+    applyPermissions();
     renderBizChip();
     load.style.display='none';ct.style.display='block';
     renderPage();
     attachOrders();
-  }catch(e){console.error(e);showBlocked('error','Connection Error','Could not load your orders. Please refresh.')}
+    attachProducts();
+  }catch(e){console.error(e);showBlocked('error','Connection Error','Could not load orders. Please refresh.')}
+}
+
+/* HIDE UNAUTHORIZED SIDEBAR LINKS */
+function applyPermissions(){
+  document.querySelectorAll('[data-perm]').forEach(el=>{
+    const perm=el.dataset.perm;
+    if(!hasPermission(perm))el.style.display='none';
+  });
 }
 
 function showBlocked(kind,title,msg){
@@ -446,37 +650,51 @@ function showBlocked(kind,title,msg){
 
 function renderBizChip(){
   const b=currentBusiness;if(!b)return;
-  const name=b.businessName||b.name||b.slug;
-  const logo=b.logo||'';
+  const name=b.businessName||b.slug;
   const av=document.getElementById('bizAv');
-  if(logo){av.innerHTML=`<img src="${esc(logo)}" onerror="this.parentNode.textContent='${name.charAt(0).toUpperCase()}'">`}
+  if(b.logo){av.innerHTML=`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${name.charAt(0).toUpperCase()}'">`}
   else av.textContent=name.charAt(0).toUpperCase();
   document.getElementById('bizNm').textContent=name;
   const pl=document.getElementById('bizPl');pl.style.display='inline-block';
-  pl.textContent=planName(b.plan).toUpperCase();
+  pl.textContent=(ROLES[currentRole]?.name||currentRole).toUpperCase();
 }
 
 /* PAGE */
 function renderPage(){
   const ct=document.getElementById('content');
+  const canCreate=hasPermission('orders.create');
+
   ct.innerHTML=`
     <div class="ph">
       <div><h1>Orders</h1><p>Track, fulfil & manage customer orders</p></div>
       <div class="ph-a">
         <button class="b b-gh" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
-        <button class="b b-pr" onclick="refreshOrders()"><i class="fas fa-sync-alt"></i> Refresh</button>
+        ${canCreate?`<button class="b b-pr" onclick="openNewOrder()"><i class="fas fa-plus"></i> New order</button>`:''}
       </div>
     </div>
 
     <div class="stats">
-      <div class="st"><div class="si br"><i class="fas fa-receipt"></i></div><div><div class="sv" id="sTotal">0</div><div class="sl-cap">Total Orders</div></div></div>
+      <div class="st"><div class="si br"><i class="fas fa-receipt"></i></div><div><div class="sv" id="sTotal">0</div><div class="sl-cap">Total orders</div></div></div>
       <div class="st"><div class="si go"><i class="fas fa-clock"></i></div><div><div class="sv" id="sPending">0</div><div class="sl-cap">Pending</div></div></div>
       <div class="st"><div class="si br"><i class="fas fa-truck"></i></div><div><div class="sv" id="sShipped">0</div><div class="sl-cap">Shipped</div></div></div>
       <div class="st"><div class="si gr"><i class="fas fa-coins"></i></div><div><div class="sv" id="sRevenue">0</div><div class="sl-cap">Revenue (KES)</div></div></div>
     </div>
 
+    <div class="qtabs" id="quickTabs">
+      <button class="qtab on" data-quick="all" onclick="setQuick('all')">All orders<span class="cnt" id="qcAll">0</span></button>
+      ${canCreate?`<button class="qtab" data-quick="mine" onclick="setQuick('mine')"><i class="fas fa-user"></i> My orders today<span class="cnt" id="qcMine">0</span></button>`:''}
+      <button class="qtab" data-quick="today" onclick="setQuick('today')">Today<span class="cnt" id="qcToday">0</span></button>
+    </div>
+
     <div class="toolbar">
       <div class="search"><i class="fas fa-search"></i><input type="text" id="fSearch" placeholder="Search by name, phone or order id…" oninput="onFilter()"></div>
+      <select id="fSource" onchange="onFilter()">
+        <option value="all">All sources</option>
+        <option value="web">Web (customers)</option>
+        <option value="operator">Operator (staff)</option>
+        <option value="whatsapp">WhatsApp</option>
+        <option value="phone">Phone</option>
+      </select>
       <select id="fSort" onchange="onFilter()">
         <option value="newest">Newest first</option>
         <option value="oldest">Oldest first</option>
@@ -506,6 +724,14 @@ function renderPage(){
   renderStatusTabs();
 }
 
+/* QUICK TABS */
+window.setQuick=q=>{
+  filter.quick=q;
+  document.querySelectorAll('.qtab').forEach(el=>el.classList.toggle('on',el.dataset.quick===q));
+  renderOrders();
+};
+
+/* STATUS TABS */
 function renderStatusTabs(){
   const el=document.getElementById('statusTabs');if(!el)return;
   const counts={all:orders.length};
@@ -516,59 +742,101 @@ function renderStatusTabs(){
     return `<button class="stab ${filter.status===s?'on':''}" onclick="setStatusFilter('${s}')">${esc(label)}<span class="cnt">${counts[s]||0}</span></button>`;
   }).join('');
 }
-
 window.setStatusFilter=s=>{filter.status=s;renderStatusTabs();renderOrders()};
 
 /* ORDERS — read from brandinn_orders/{slug} */
 function attachOrders(){
-  detach();
+  detachOrders();
   if(!currentSlug){console.warn('[Orders] no slug');return}
   ordersRef=db.ref('brandinn_orders/'+currentSlug);
-  console.log('[Orders] listening to:',ordersRef.toString());
-
   ordersListener=snap=>{
     const data=snap.val()||{};
     orders=Object.entries(data).map(([id,o])=>({orderId:o.orderId||id,...o}));
     orders.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    console.log('[Orders] loaded:',orders.length);
     updateStats();
+    updateQuickCounts();
     renderStatusTabs();
     renderOrders();
     if(openOrderId)refreshOpenDrawer();
   };
-
   ordersRef.on('value',ordersListener,err=>{
     console.error('[Orders] listener error:',err);
     toast('Failed to load orders','err');
   });
 }
-
-function detach(){
+function detachOrders(){
   if(ordersRef&&ordersListener){try{ordersRef.off('value',ordersListener)}catch(e){}}
   ordersRef=null;ordersListener=null;
 }
 
+/* PRODUCTS — for the New Order modal */
+function attachProducts(){
+  detachProducts();
+  if(!currentBusiness||!currentBusiness.uid){console.warn('[Orders] no business uid for products');return}
+  productsRef=db.ref('brandinn_users/'+currentBusiness.uid+'/pageData/products');
+  productsListener=snap=>{
+    const raw=snap.val();
+    if(!raw)products=[];
+    else if(Array.isArray(raw))products=raw.filter(Boolean);
+    else products=Object.values(raw).filter(Boolean);
+    products=products.filter(p=>p&&(p.name||p.title)&&p.active!==false);
+    productsById=Object.fromEntries(products.map(p=>[p.id,p]));
+  };
+  productsRef.on('value',productsListener,err=>console.error('[Orders] products error:',err));
+}
+function detachProducts(){
+  if(productsRef&&productsListener){try{productsRef.off('value',productsListener)}catch(e){}}
+  productsRef=null;productsListener=null;
+}
+
+function detach(){detachOrders();detachProducts()}
+
+/* FILTER + SORT */
 function onFilter(){
   filter.q=(document.getElementById('fSearch').value||'').toLowerCase().trim();
+  filter.source=document.getElementById('fSource').value||'all';
   filter.sort=document.getElementById('fSort').value||'newest';
   renderOrders();
 }
 
+function startOfToday(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()}
+
 function filteredOrders(){
   let list=orders.slice();
-  if(filter.status&&filter.status!=='all')list=list.filter(o=>(o.status||'pending')===filter.status);
+
+  // Quick tab
+  if(filter.quick==='mine'){
+    const t0=startOfToday();
+    list=list.filter(o=>o.createdBy===user.uid&&(o.createdAt||0)>=t0);
+  } else if(filter.quick==='today'){
+    const t0=startOfToday();
+    list=list.filter(o=>(o.createdAt||0)>=t0);
+  }
+
+  if(filter.status!=='all')list=list.filter(o=>(o.status||'pending')===filter.status);
+  if(filter.source!=='all')list=list.filter(o=>(o.source||'web')===filter.source);
+
   if(filter.q){
     list=list.filter(o=>{
-      const hay=((o.customerName||'')+' '+(o.customerPhone||'')+' '+(o.orderId||'')+' '+(o.customerEmail||'')).toLowerCase();
+      const hay=((o.customerName||'')+' '+(o.customerPhone||'')+' '+(o.orderId||'')+' '+(o.customerEmail||'')+' '+(o.createdByName||'')).toLowerCase();
       return hay.includes(filter.q);
     });
   }
+
   const sort=filter.sort||'newest';
   if(sort==='oldest')list.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
   else if(sort==='highest')list.sort((a,b)=>toKES(b.total)-toKES(a.total));
   else if(sort==='lowest')list.sort((a,b)=>toKES(a.total)-toKES(b.total));
   else list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
   return list;
+}
+
+function sourceBadge(o){
+  const src=o.source||'web';
+  const icons={web:'fa-globe',operator:'fa-user-tie',whatsapp:'fa-whatsapp',phone:'fa-phone',other:'fa-tag'};
+  const labels={web:'Web',operator:o.createdByName?'Operator · '+o.createdByName:'Operator',whatsapp:'WhatsApp',phone:'Phone',other:'Other'};
+  const cls=['web','operator','whatsapp','phone'].includes(src)?src:'other';
+  return `<span class="src-badge ${cls}"><i class="fas ${icons[src]||'fa-tag'}"></i>${esc(labels[src]||src)}</span>`;
 }
 
 function renderOrders(){
@@ -578,7 +846,7 @@ function renderOrders(){
   if(cnt)cnt.textContent=list.length===orders.length?`${orders.length} order${orders.length===1?'':'s'}`:`${list.length} of ${orders.length}`;
 
   if(!list.length){
-    el.innerHTML=`<div class="eb"><i class="fas fa-receipt"></i><h3>${orders.length?'No matches':'No orders yet'}</h3><p>${orders.length?'Try a different search or status filter.':'Orders placed on your shop will appear here in real-time.'}</p></div>`;
+    el.innerHTML=`<div class="eb"><i class="fas fa-receipt"></i><h3>${orders.length?'No matches':'No orders yet'}</h3><p>${orders.length?'Try a different search or filter.':'Orders placed on your shop will appear here in real-time.'}</p></div>`;
     return;
   }
 
@@ -591,7 +859,7 @@ function renderOrders(){
       <span class="o-id">${esc(shortId(o.orderId))}</span>
       <div class="o-cust">
         <div class="nm">${esc(o.customerName||'Customer')}</div>
-        <div class="ph">${esc(o.customerPhone||o.customerEmail||'—')}</div>
+        <div class="ph">${esc(o.customerPhone||o.customerEmail||'—')} · ${sourceBadge(o)}</div>
       </div>
       <span class="o-items col-hide">${itemCount} item${itemCount===1?'':'s'}</span>
       <span class="o-date col-hide">${ago(o.createdAt)}</span>
@@ -604,23 +872,28 @@ function renderOrders(){
 
 /* STATS */
 function updateStats(){
-  const sTotal=document.getElementById('sTotal');
-  const sPend=document.getElementById('sPending');
-  const sShip=document.getElementById('sShipped');
-  const sRev=document.getElementById('sRevenue');
-  if(!sTotal)return;
-
+  const sTotal=document.getElementById('sTotal');if(!sTotal)return;
   sTotal.textContent=orders.length;
-  sPend.textContent=orders.filter(o=>(o.status||'pending')==='pending').length;
-  sShip.textContent=orders.filter(o=>(o.status||'')==='shipped').length;
+  document.getElementById('sPending').textContent=orders.filter(o=>(o.status||'pending')==='pending').length;
+  document.getElementById('sShipped').textContent=orders.filter(o=>(o.status||'')==='shipped').length;
   const rev=orders
     .filter(o=>['fulfilled','delivered','completed','confirmed','shipped'].includes((o.status||'').toLowerCase()))
     .reduce((s,o)=>s+toKES(o.total),0);
-  sRev.textContent=rev.toLocaleString();
+  document.getElementById('sRevenue').textContent=rev.toLocaleString();
 
   const badge=document.getElementById('sbOrd');
   const pend=orders.filter(o=>(o.status||'pending')==='pending').length;
   if(badge){if(pend>0){badge.style.display='inline-block';badge.textContent=pend;}else badge.style.display='none';}
+}
+
+function updateQuickCounts(){
+  const t0=startOfToday();
+  const all=orders.length;
+  const mine=orders.filter(o=>o.createdBy===user.uid&&(o.createdAt||0)>=t0).length;
+  const today=orders.filter(o=>(o.createdAt||0)>=t0).length;
+  const qcAll=document.getElementById('qcAll');if(qcAll)qcAll.textContent=all;
+  const qcMine=document.getElementById('qcMine');if(qcMine)qcMine.textContent=mine;
+  const qcToday=document.getElementById('qcToday');if(qcToday)qcToday.textContent=today;
 }
 
 /* DRAWER */
@@ -635,6 +908,12 @@ window.openDrawer=id=>{
   document.getElementById('drawer').classList.add('on');
 };
 
+window.closeDrawer=()=>{
+  openOrderId=null;
+  document.getElementById('drawerBg').classList.remove('on');
+  document.getElementById('drawer').classList.remove('on');
+};
+
 function refreshOpenDrawer(){
   if(!openOrderId)return;
   const o=orders.find(x=>x.orderId===openOrderId);
@@ -643,17 +922,12 @@ function refreshOpenDrawer(){
   document.getElementById('drawerFooter').innerHTML=drawerFooterHTML(o);
 }
 
-window.closeDrawer=()=>{
-  openOrderId=null;
-  document.getElementById('drawerBg').classList.remove('on');
-  document.getElementById('drawer').classList.remove('on');
-};
-
 function drawerBodyHTML(o){
   const items=Array.isArray(o.items)?o.items:[];
   const cur=o.currency||'KSh';
   const st=(o.status||'pending').toLowerCase();
   const dateStr=o.createdAt?new Date(o.createdAt).toLocaleString('en-KE',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+  const src=o.source||'web';
 
   return `
     <div class="dsec">
@@ -661,6 +935,13 @@ function drawerBodyHTML(o){
       <select class="status-select" onchange="updateOrderStatus('${esc(o.orderId)}',this.value)">
         ${STATUSES.map(s=>`<option value="${s}" ${st===s?'selected':''}>${s.charAt(0).toUpperCase()+s.slice(1)}</option>`).join('')}
       </select>
+    </div>
+
+    <div class="dsec">
+      <h4>Source</h4>
+      <div class="kv"><span class="k">Channel</span><span class="v">${sourceBadge(o)}</span></div>
+      ${o.createdByName?`<div class="kv"><span class="k">Created by</span><span class="v">${esc(o.createdByName)}</span></div>`:''}
+      ${o.orderType?`<div class="kv"><span class="k">Order type</span><span class="v">${esc(o.orderType.replace(/_/g,' '))}</span></div>`:''}
     </div>
 
     <div class="dsec">
@@ -715,11 +996,196 @@ function drawerFooterHTML(o){
 
 /* STATUS UPDATE */
 window.updateOrderStatus=async(id,status)=>{
+  if(!hasPermission('orders.status')){toast('You don\'t have permission to change status','err');return}
   try{
-    await db.ref('brandinn_orders/'+currentSlug+'/'+id).update({status,updatedAt:Date.now()});
+    await db.ref('brandinn_orders/'+currentSlug+'/'+id).update({
+      status,
+      updatedAt:Date.now(),
+      updatedBy:user.uid,
+      updatedByName:user.displayName||user.email||'User'
+    });
     toast('Order marked '+status,'suc');
   }catch(err){
     console.error(err);toast('Update failed','err');
+  }
+};
+
+/* ============ NEW ORDER ============ */
+
+window.openNewOrder=()=>{
+  if(!hasPermission('orders.create')){toast('You don\'t have permission to create orders','err');return}
+  cart=[];
+  selectedOrderType='takeaway';
+  selectedPayment='mpesa';
+
+  // Reset UI
+  document.getElementById('noName').value='';
+  document.getElementById('noPhone').value='';
+  document.getElementById('noNotes').value='';
+  document.getElementById('noSearch').value='';
+  document.querySelectorAll('#orderTypeChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.type==='takeaway'));
+  document.querySelectorAll('#paymentChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.pm==='mpesa'));
+
+  renderProductList();
+  renderCart();
+
+  document.getElementById('newOrderOverlay').classList.add('on');
+  setTimeout(()=>document.getElementById('noSearch').focus(),100);
+};
+
+window.closeNewOrder=()=>{
+  if(cart.length && !confirm('Discard this order?'))return;
+  document.getElementById('newOrderOverlay').classList.remove('on');
+};
+
+window.pickOrderType=t=>{
+  selectedOrderType=t;
+  document.querySelectorAll('#orderTypeChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.type===t));
+};
+window.pickPayment=pm=>{
+  selectedPayment=pm;
+  document.querySelectorAll('#paymentChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.pm===pm));
+};
+
+function renderProductList(){
+  const el=document.getElementById('productList');if(!el)return;
+  const q=(document.getElementById('noSearch').value||'').toLowerCase().trim();
+  let list=products.slice();
+  if(q)list=list.filter(p=>((p.name||p.title||'')+' '+(p.category||'')).toLowerCase().includes(q));
+
+  if(!list.length){
+    el.innerHTML=`<div class="cart-empty"><i class="fas fa-box-open"></i>${products.length?'No matches':'No products in this shop'}</div>`;
+    return;
+  }
+
+  el.innerHTML=list.map(p=>{
+    const img=p.img||p.image||p.imageUrl||'';
+    const name=p.name||p.title||'Untitled';
+    const price=toKES(p.price);
+    return `<div class="prod-item" onclick="addToCart('${esc(p.id)}')">
+      <div class="pi-img">${img?`<img src="${esc(img)}" onerror="this.parentNode.innerHTML='<i class=\\'fas fa-box\\'></i>'">`:'<i class="fas fa-box"></i>'}</div>
+      <div class="pi-info">
+        <div class="pi-name">${esc(name)}</div>
+        <div class="pi-price">${money(price,p.currency||'KES')}</div>
+      </div>
+      <div class="pi-add"><i class="fas fa-plus"></i></div>
+    </div>`;
+  }).join('');
+}
+
+window.addToCart=id=>{
+  const p=productsById[id];if(!p)return;
+  const existing=cart.find(c=>c.productId===id);
+  if(existing){existing.qty++;}
+  else{
+    cart.push({
+      productId:id,
+      name:p.name||p.title||'Item',
+      price:toKES(p.price),
+      qty:1,
+      img:p.img||p.image||''
+    });
+  }
+  renderCart();
+};
+
+window.updateCartQty=(id,delta)=>{
+  const item=cart.find(c=>c.productId===id);if(!item)return;
+  item.qty+=delta;
+  if(item.qty<=0)cart=cart.filter(c=>c.productId!==id);
+  renderCart();
+};
+
+window.removeCartItem=id=>{
+  cart=cart.filter(c=>c.productId!==id);
+  renderCart();
+};
+
+function renderCart(){
+  const el=document.getElementById('cartItems');if(!el)return;
+  const totals=document.getElementById('cartTotals');
+
+  if(!cart.length){
+    el.innerHTML=`<div class="cart-empty"><i class="fas fa-shopping-basket"></i>No items yet. Tap a product to add it.</div>`;
+    if(totals)totals.style.display='none';
+    return;
+  }
+
+  el.innerHTML=cart.map(c=>`
+    <div class="ci">
+      <div class="ci-info">
+        <div class="ci-name">${esc(c.name)}</div>
+        <div class="ci-price">${money(c.price)} each</div>
+      </div>
+      <div class="ci-qty">
+        <button onclick="updateCartQty('${esc(c.productId)}',-1)"><i class="fas fa-minus"></i></button>
+        <span class="n">${c.qty}</span>
+        <button onclick="updateCartQty('${esc(c.productId)}',1)"><i class="fas fa-plus"></i></button>
+      </div>
+      <div class="ci-total">${money(c.price*c.qty)}</div>
+    </div>
+  `).join('');
+
+  const subtotal=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const subEl=document.getElementById('ctSubtotal');if(subEl)subEl.textContent=money(subtotal);
+  const totEl=document.getElementById('ctTotal');if(totEl)totEl.textContent=money(subtotal);
+  if(totals)totals.style.display='block';
+}
+
+window.saveNewOrder=async()=>{
+  if(!cart.length){toast('Add at least one item','err');return}
+  if(!hasPermission('orders.create')){toast('You don\'t have permission to create orders','err');return}
+
+  const btn=document.getElementById('noSaveBtn');
+  btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Placing…';
+
+  const name=document.getElementById('noName').value.trim();
+  const phone=document.getElementById('noPhone').value.trim();
+  const notes=document.getElementById('noNotes').value.trim();
+  const subtotal=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const total=subtotal;
+
+  const now=Date.now();
+  const orderId='ord_'+now.toString(36)+Math.random().toString(36).slice(2,5);
+  const orderRecord={
+    orderId,
+    createdAt:now,
+    updatedAt:now,
+    currency:'KSh',
+    customerName:name||'Walk-in',
+    customerPhone:phone||'',
+    customerEmail:'',
+    customerAddress:'',
+    items:cart.map(c=>({
+      productId:c.productId,
+      name:c.name,
+      price:c.price,
+      qty:c.qty,
+      img:c.img||''
+    })),
+    subtotal,
+    shipping:0,
+    total,
+    paymentMethod:selectedPayment,
+    paymentStatus:selectedPayment==='cash'?'paid':'unpaid',
+    orderType:selectedOrderType,
+    notes,
+    status:'confirmed',        // operator-created orders start confirmed
+    source:'operator',
+    createdBy:user.uid,
+    createdByName:user.displayName||user.email||'Operator'
+  };
+
+  try{
+    await db.ref('brandinn_orders/'+currentSlug+'/'+orderId).set(orderRecord);
+    toast('Order placed — '+shortId(orderId),'suc');
+    document.getElementById('newOrderOverlay').classList.remove('on');
+    cart=[];
+  }catch(err){
+    console.error(err);
+    toast('Failed: '+(err.message||'unknown'),'err');
+  }finally{
+    btn.disabled=false;btn.innerHTML='<i class="fas fa-check"></i> Place order';
   }
 };
 
@@ -727,7 +1193,7 @@ window.updateOrderStatus=async(id,status)=>{
 window.exportCSV=()=>{
   const list=filteredOrders();
   if(!list.length){toast('No orders to export','err');return}
-  const rows=[['Order ID','Date','Customer','Phone','Items','Total','Status','Payment']];
+  const rows=[['Order ID','Date','Customer','Phone','Source','Created By','Items','Total','Status','Payment']];
   list.forEach(o=>{
     const items=(o.items||[]).map(i=>`${i.qty||i.quantity||1}x ${i.name||i.title||'Item'}`).join(' | ');
     rows.push([
@@ -735,6 +1201,8 @@ window.exportCSV=()=>{
       o.createdAt?new Date(o.createdAt).toISOString():'',
       o.customerName||'',
       o.customerPhone||'',
+      o.source||'web',
+      o.createdByName||'',
       items,
       o.total||0,
       o.status||'',
@@ -754,8 +1222,6 @@ window.exportCSV=()=>{
   toast('Exported '+list.length+' orders','suc');
 };
 
-window.refreshOrders=()=>{toast('Live — always up to date','inf')};
-
 /* SIDEBAR / KEYS */
 window.toggleSb=()=>document.getElementById('sidebar').classList.toggle('open');
 document.addEventListener('click',e=>{
@@ -766,7 +1232,10 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')closeDrawer();
+  if(e.key==='Escape'){
+    if(document.getElementById('newOrderOverlay').classList.contains('on'))closeNewOrder();
+    else closeDrawer();
+  }
 });
 window.addEventListener('beforeunload',detach);
 </script>
