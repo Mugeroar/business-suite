@@ -46,12 +46,41 @@ header{position:fixed;top:0;left:0;right:0;height:var(--H);background:rgba(255,2
 .hl .lt .s{font-size:.55rem;font-weight:700;color:var(--brand-d);letter-spacing:1.6px;text-transform:uppercase;margin-top:3px;font-family:'Satoshi',sans-serif}
 .hr{display:flex;align-items:center;gap:.7rem}
 
-/* BIZ CHIP */
-.biz-chip{display:flex;align-items:center;gap:.55rem;padding:.35rem .8rem .35rem .4rem;background:#faf9f7;border:1px solid var(--bl);border-radius:100px;font-family:'Satoshi',sans-serif;font-size:.78rem;max-width:280px}
+/* BIZ CHIP — clickable switcher */
+.biz-chip{display:flex;align-items:center;gap:.55rem;padding:.35rem .8rem .35rem .4rem;background:#faf9f7;border:1px solid var(--bl);border-radius:100px;font-family:'Satoshi',sans-serif;font-size:.78rem;max-width:300px;cursor:pointer;transition:all .2s;position:relative}
+.biz-chip:hover{border-color:var(--brand);background:#faf5ff}
+.biz-chip.readonly{cursor:default}
+.biz-chip.readonly:hover{border-color:var(--bl);background:#faf9f7}
 .biz-chip .av{width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;overflow:hidden}
 .biz-chip .av img{width:100%;height:100%;object-fit:cover}
 .biz-chip .nm{font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 .biz-chip .pl{font-size:.58rem;padding:.1rem .5rem;border-radius:20px;background:var(--brand-s);color:var(--brand-d);font-weight:700;text-transform:uppercase;letter-spacing:.3px;flex-shrink:0}
+.biz-chip .chev{font-size:.6rem;color:var(--t3);flex-shrink:0}
+.biz-chip:hover .chev{color:var(--brand)}
+.biz-chip .inv-bubble{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--dan);color:#fff;font-size:.55rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+
+/* BIZ DROPDOWN */
+.biz-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:300px;max-width:360px;background:#fff;border:1px solid var(--bl);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.15);padding:.5rem;display:none;z-index:50;max-height:420px;overflow-y:auto}
+.biz-menu.on{display:block;animation:up .2s ease}
+.biz-menu .sh{padding:.5rem .8rem .35rem;font-size:.6rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1px;font-family:'Satoshi',sans-serif}
+.biz-menu .it{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:10px;cursor:pointer;transition:background .15s;text-decoration:none;color:inherit}
+.biz-menu .it:hover{background:var(--brand-s)}
+.biz-menu .it.current{background:var(--brand-s);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.biz-menu .it .av{width:32px;height:32px;border-radius:9px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;overflow:hidden}
+.biz-menu .it .av img{width:100%;height:100%;object-fit:cover}
+.biz-menu .it .inf{flex:1;min-width:0}
+.biz-menu .it .nm{font-size:.8rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Satoshi',sans-serif}
+.biz-menu .it .rl{font-size:.62rem;color:var(--t3);font-family:'Satoshi',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-top:.1rem}
+.biz-menu .it .ck{color:var(--brand);font-size:.75rem;flex-shrink:0}
+.biz-menu .divider{height:1px;background:var(--bl);margin:.4rem .3rem}
+.biz-menu .foot-link{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:10px;cursor:pointer;text-decoration:none;color:var(--brand-d);font-family:'Satoshi',sans-serif;font-weight:700;font-size:.78rem;transition:background .15s}
+.biz-menu .foot-link:hover{background:var(--brand-s)}
+.biz-menu .invite-item{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;margin:.3rem .2rem;cursor:pointer;text-decoration:none;color:inherit;transition:all .15s}
+.biz-menu .invite-item:hover{background:#fef3c7}
+.biz-menu .invite-item .dot{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ca8a04);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0}
+.biz-menu .invite-item .inf{flex:1;min-width:0}
+.biz-menu .invite-item .nm{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.78rem;color:#78350f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.biz-menu .invite-item .rl{font-size:.6rem;color:#92400e;font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-top:.1rem}
 
 /* SIDEBAR */
 aside{position:fixed;top:var(--H);left:0;bottom:0;width:var(--S);background:#fff;border-right:1px solid var(--bl);padding:1.4rem .8rem;overflow-y:auto;z-index:8}
@@ -75,6 +104,15 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 2rem;min-height:1
 .ph p{font-size:.85rem;color:var(--t3)}
 .ph-a{display:flex;gap:.5rem;flex-wrap:wrap}
 
+/* WELCOME BANNER */
+.welcome{background:linear-gradient(135deg,#faf5ff,#fff);border:1.5px solid var(--brand-s);border-radius:18px;padding:1.1rem 1.3rem;display:flex;gap:.9rem;align-items:center;margin-bottom:1.3rem;box-shadow:var(--sh)}
+.welcome .ic{width:44px;height:44px;border-radius:12px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.welcome .msg{flex:1;min-width:0}
+.welcome .msg .t{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.9rem;color:var(--ink);margin-bottom:.15rem}
+.welcome .msg .d{font-size:.78rem;color:var(--t3);line-height:1.5}
+.welcome .x{width:32px;height:32px;border-radius:9px;background:#fff;border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t3);transition:all .2s;flex-shrink:0}
+.welcome .x:hover{background:var(--bl);color:var(--ink)}
+
 /* BTNS */
 .b{padding:.65rem 1.4rem;border:none;border-radius:100px;font-weight:600;font-size:.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;transition:all .25s;font-family:'Satoshi',sans-serif;text-decoration:none}
 .b-pr{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.3)}
@@ -95,6 +133,7 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 2rem;min-height:1
 .ht .pil.act{background:rgba(52,211,153,.2);color:#34d399;border:1px solid rgba(52,211,153,.35)}
 .ht .pil.sus{background:rgba(248,113,113,.2);color:#fca5a5;border:1px solid rgba(248,113,113,.35)}
 .ht .pil.pl{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.ht .pil.rl{background:rgba(251,191,36,.2);color:#fbbf24;border:1px solid rgba(251,191,36,.35)}
 .ha{position:relative;z-index:2;display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
 .bh{padding:.65rem 1.3rem;border-radius:100px;font-family:'Satoshi',sans-serif;font-weight:600;font-size:.78rem;text-decoration:none;display:inline-flex;align-items:center;gap:.45rem;transition:all .25s;border:none;cursor:pointer}
 .bh-pr{background:#fff;color:var(--brand)}
@@ -107,16 +146,14 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 2rem;min-height:1
 .st{background:#fff;border:1px solid var(--bl);border-radius:18px;padding:1.2rem 1.3rem;display:flex;align-items:center;gap:.9rem;box-shadow:var(--sh);transition:all .3s;position:relative;overflow:hidden;text-decoration:none;color:inherit;cursor:pointer}
 .st::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--grad);transform:scaleY(0);transition:transform .3s;border-radius:0 4px 4px 0}
 .st:hover::before{transform:scaleY(1)}
-.st:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:rgba(124,58,237,.25)}
+.st:hover{transform:translateY(-3px);border-color:rgba(124,58,237,.25)}
 .st.alert::before{background:linear-gradient(180deg,var(--warn),#d97706);transform:scaleY(1)}
 .st.alert{border-color:rgba(245,158,11,.35);background:linear-gradient(135deg,#fffbf0,#fff)}
 .si{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
 .si.br{background:var(--brand-s);color:var(--brand)}
 .si.gr{background:#ecfdf5;color:#059669}
 .si.go{background:var(--gold-s);color:var(--gold)}
-.si.pk{background:#fdf2f8;color:#ec4899}
 .si.rd{background:#fee2e2;color:var(--dan)}
-.si.bl{background:#dbeafe;color:#2563eb}
 .sv{font-family:'Clash Display',sans-serif;font-size:1.5rem;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
 .sl-cap{font-size:.68rem;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;font-weight:500;font-family:'Satoshi',sans-serif;margin-top:.15rem}
 .st.alert .sl-cap{color:#b45309;font-weight:700}
@@ -204,7 +241,8 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 2rem;min-height:1
     .hero{padding:1.5rem 1.3rem;grid-template-columns:1fr}
     .ha{justify-content:flex-start}
     .ph h1{font-size:1.4rem}
-    .biz-chip .nm{max-width:80px}
+    .biz-chip .nm{max-width:90px}
+    .biz-menu{right:-20px;min-width:280px}
     .menu-toggle{display:flex!important}
 }
 @media(min-width:769px){.menu-toggle{display:none!important}}
@@ -221,9 +259,9 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 2rem;min-height:1
     <p class="sub">Manage your business from one place</p>
     <form id="sform" onsubmit="doSignIn(event)">
       <label>Email</label>
-      <input type="email" id="sEmail" placeholder="you@business.com" required autocomplete="email">
+      <input type="email" id="loginEmail" placeholder="you@business.com" required autocomplete="email">
       <label>Password</label>
-      <input type="password" id="sPass" placeholder="••••••••" required autocomplete="current-password">
+      <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password">
       <button type="submit" id="sBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
     </form>
     <div class="foot">
@@ -247,10 +285,15 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 2rem;min-height:1
         </a>
       </div>
       <div class="hr">
-        <div class="biz-chip" id="bizChip">
-          <div class="av" id="bizAv">B</div>
-          <span class="nm" id="bizNm">Loading…</span>
-          <span class="pl" id="bizPl" style="display:none;">—</span>
+        <div style="position:relative">
+          <div class="biz-chip readonly" id="bizChip" onclick="toggleBizMenu(event)">
+            <div class="av" id="bizAv">B</div>
+            <span class="nm" id="bizNm">Loading…</span>
+            <span class="pl" id="bizPl" style="display:none;">—</span>
+            <i class="fas fa-chevron-down chev" id="bizChev" style="display:none"></i>
+            <span class="inv-bubble" id="invBubble" style="display:none;">0</span>
+          </div>
+          <div class="biz-menu" id="bizMenu"></div>
         </div>
         <button class="b b-gh b-sm" onclick="doSignOut()"><i class="fas fa-sign-out-alt"></i> Out</button>
       </div>
@@ -273,6 +316,7 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 2rem;min-height:1
     </div>
     <div class="sec">
       <div class="lbl">Account</div>
+      <a href="/my-businesses.html" class="sl"><i class="fas fa-briefcase"></i>My Businesses<span class="bdg al" id="sbInvites" style="display:none">0</span></a>
       <a href="/billing.html" class="sl"><i class="fas fa-credit-card"></i>Billing</a>
       <a href="/team.html" class="sl"><i class="fas fa-users"></i>Team</a>
       <a href="mailto:business.brandinn@gmail.com" class="sl"><i class="fas fa-headset"></i>Support</a>
@@ -297,23 +341,37 @@ firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 
+/* ROLES */
+const ROLES={
+  owner:{name:'Owner',permissions:['dashboard','orders','orders.create','orders.status','inquiries','shop','inventory','reviews','profile','billing','team','support']},
+  manager:{name:'Manager',permissions:['dashboard','orders','orders.create','orders.status','inquiries','shop','inventory','reviews','profile','support']},
+  operator:{name:'Operator',permissions:['dashboard','orders','orders.create','orders.status','inquiries','support']},
+  staff:{name:'Staff',permissions:['dashboard','orders','orders.status','inquiries','reviews','support']},
+  accountant:{name:'Accountant',permissions:['dashboard','billing','support']}
+};
+
 /* STATE */
 let user=null;
 let currentBusiness=null;
 let currentSlug=null;
+let currentRole='owner';
+let currentPerms=[];
 let products=[];
 let productRef=null, productListener=null;
 let ordersListeners=[];
+let accessList=[];       // every business this user can access
+let pendingInvites=[];   // pending invites for this user
 
 /* HELPERS */
 const toKES=v=>{if(v==null)return 0;if(typeof v==='number')return isFinite(v)?v:0;const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
 const esc=t=>{if(t==null)return'';const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
-const ago=ts=>{if(!ts)return'';const s=Math.floor((Date.now()-new Date(ts).getTime())/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';const d=Math.floor(h/24);return d<7?d+'d ago':Math.floor(d/7)+'w ago'};
 const planName=p=>{if(!p)return'Basic';const m={basic:'Basic',standard:'Standard',complete_branding:'Complete Branding',complete_branding_800:'Complete Branding',premium:'Premium'};return m[String(p).toLowerCase()]||p.charAt(0).toUpperCase()+p.slice(1)};
+const ago=ts=>{if(!ts)return'';const s=Math.floor((Date.now()-new Date(ts).getTime())/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';const d=Math.floor(h/24);return d<7?d+'d ago':Math.floor(d/7)+'w ago'};
 const statClass=s=>{const x=(s||'').toLowerCase();if(['delivered','fulfilled','completed'].includes(x))return'delivered';if(x==='shipped')return'shipped';if(x==='processing')return'processing';if(['cancelled','rejected'].includes(x))return'cancelled';return'pending'};
+const initials=n=>{if(!n)return'?';return String(n).trim().split(/\s+/).map(x=>x[0]).join('').toUpperCase().slice(0,2)};
 const toast=(msg,type='inf')=>{const ic={suc:'check-circle',err:'exclamation-circle',inf:'info-circle'};const el=document.createElement('div');el.className='tst '+type;el.innerHTML=`<i class="fas fa-${ic[type]}"></i><span>${esc(msg)}</span>`;document.getElementById('toasts').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},3500)};
 
-/* INVENTORY HELPERS — same logic as inventory.html */
+/* INVENTORY HELPERS */
 function stockState(p){
   if(p.stock==null||p.stock==='')return 'untracked';
   const n=Number(p.stock);
@@ -323,10 +381,10 @@ function stockState(p){
   if(n<=3)return 'low';
   return 'in';
 }
-function productValue(p){
-  const cost=toKES(p.costPrice);
-  const stock=Number(p.stock)||0;
-  return cost*stock;
+
+function hasPermission(perm){
+  if(currentRole==='owner')return true;
+  return currentPerms.includes(perm);
 }
 
 /* AUTH */
@@ -340,7 +398,9 @@ auth.onAuthStateChanged(async u=>{
 
 window.doSignIn=async e=>{
   e.preventDefault();
-  const btn=document.getElementById('sBtn'),em=document.getElementById('sEmail').value.trim(),pw=document.getElementById('sPass').value;
+  const btn=document.getElementById('sBtn');
+  const em=document.getElementById('loginEmail').value.trim();
+  const pw=document.getElementById('loginPass').value;
   if(!em||!pw){toast('Enter email and password','err');return}
   btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Signing in...';
   try{await auth.signInWithEmailAndPassword(em,pw);toast('Welcome back!','suc')}
@@ -358,54 +418,138 @@ window.doSignOut=async()=>{if(!confirm('Sign out?'))return;detach();await auth.s
 async function gateAndLoad(){
   const load=document.getElementById('loading'),ct=document.getElementById('content'),bl=document.getElementById('blocked');
   load.style.display='block';ct.style.display='none';bl.style.display='none';
-  try{
-    const myUid=user.uid,myEmail=(user.email||'').toLowerCase();
-    const userSnap=await db.ref('brandinn_users/'+myUid).once('value');
-    const userRec=userSnap.val();
 
-    if(userRec && (userRec.subdomain || userRec.businessName)){
-      const slug=userRec.subdomain;
-      let subRec=null;
-      if(slug){subRec=(await db.ref('brandinn_subdomains/'+slug).once('value')).val();}
-      currentSlug=slug||myUid;
-      currentBusiness={
-        slug: currentSlug, uid: myUid,
-        businessName: userRec.businessName || (subRec && (subRec.businessName||subRec.name)) || 'My Business',
-        plan: (subRec && subRec.plan) || userRec.plan || 'basic',
-        status: (subRec && subRec.status) || userRec.status || 'active',
-        logo: (subRec && subRec.logo) || (userRec.pageData && userRec.pageData.business && userRec.pageData.business.logo) || '',
-        suspensionReason: (subRec && subRec.suspensionReason) || ''
-      };
-    } else {
-      const data=(await db.ref('brandinn_subdomains').once('value')).val()||{};
-      let mine=null;
-      for(const [slug,b] of Object.entries(data)){
-        if(!b||typeof b!=='object')continue;
-        const ownerUid=b.uid||b.userId||'';
-        const ownerEmail=(b.email||b.userEmail||'').toLowerCase();
-        if(ownerUid===myUid||(ownerEmail&&ownerEmail===myEmail)){mine={slug,...b};break}
+  try{
+    const myUid=user.uid;
+    const myEmail=(user.email||'').toLowerCase();
+    let resolved=null;
+
+    // Admin?
+    let isAdmin=false;
+    try{isAdmin=((await db.ref('admins/'+myUid).once('value')).val()===true)}catch(e){}
+
+    // Load everything we need
+    const [subsSnap, myUserSnap, assignSnap, invitesSnap] = await Promise.all([
+      db.ref('brandinn_subdomains').once('value').catch(()=>null),
+      db.ref('brandinn_users/'+myUid).once('value').catch(()=>null),
+      db.ref('user_assignments/'+myUid).once('value').catch(()=>null),
+      db.ref('staff_invites').once('value').catch(()=>null)
+    ]);
+
+    const subsData=(subsSnap&&subsSnap.val())||{};
+    const myUserRec=(myUserSnap&&myUserSnap.val())||null;
+    const assignments=(assignSnap&&assignSnap.val())||{};
+    const allInvites=(invitesSnap&&invitesSnap.val())||{};
+    const urlSlug=new URLSearchParams(location.search).get('slug');
+
+    // Build accessList
+    accessList=[];
+
+    // Owned
+    for(const [slug,b] of Object.entries(subsData)){
+      if(!b||typeof b!=='object')continue;
+      const ownerUid=b.uid||b.userId||'';
+      const ownerEmail=(b.email||b.userEmail||'').toLowerCase();
+      const mUid=ownerUid&&ownerUid===myUid;
+      const mEmail=ownerEmail&&ownerEmail===myEmail;
+      const mUser=myUserRec&&(myUserRec.subdomain===slug||(myUserRec.businessName&&(myUserRec.businessName===b.businessName||myUserRec.businessName===b.name)));
+      if(mUid||mEmail||mUser){
+        accessList.push({
+          slug,
+          uid: b.uid||myUid,
+          name: b.businessName||b.name||slug,
+          logo: b.logo||'',
+          plan: b.plan||'basic',
+          status: b.status||'active',
+          role: 'owner',
+          permissions: ROLES.owner.permissions,
+          suspensionReason: b.suspensionReason||''
+        });
       }
-      if(!mine){showBlocked('no-access','No Business Found','Your account isn\'t linked to a business yet.');return}
-      currentSlug=mine.slug;
-      currentBusiness={
-        slug: mine.slug, uid: mine.uid||myUid,
-        businessName: mine.businessName||mine.name||mine.slug,
-        plan: mine.plan||'basic', status: mine.status||'active',
-        logo: mine.logo||'', suspensionReason: mine.suspensionReason||''
-      };
     }
 
-    if((currentBusiness.status||'').toLowerCase()==='suspended'){
-      showBlocked('suspended','Business Suspended',currentBusiness.suspensionReason||'Your business is currently suspended.');
+    // Assigned (excluding owned)
+    for(const [slug,a] of Object.entries(assignments)){
+      if(!a||a.active===false)continue;
+      if(accessList.find(x=>x.slug===slug))continue;
+      const b=subsData[slug]||{};
+      accessList.push({
+        slug,
+        uid: b.uid||'',
+        name: b.businessName||b.name||slug,
+        logo: b.logo||'',
+        plan: b.plan||'basic',
+        status: b.status||'active',
+        role: a.role||'operator',
+        permissions: Array.isArray(a.permissions)?a.permissions:(ROLES[a.role]?.permissions||ROLES.operator.permissions),
+        suspensionReason: b.suspensionReason||'',
+        assignedAt: a.assignedAt||null,
+        assignedByName: a.assignedByName||null
+      });
+    }
+
+    // Admin fallback: if admin and no business, default to first subdomain
+    if(isAdmin && !accessList.length){
+      const first=Object.keys(subsData)[0];
+      if(first){
+        const b=subsData[first]||{};
+        accessList.push({
+          slug:first, uid:b.uid||myUid, name:b.businessName||b.name||first,
+          logo:b.logo||'', plan:b.plan||'basic', status:b.status||'active',
+          role:'owner', permissions:ROLES.owner.permissions,
+          suspensionReason:b.suspensionReason||'', isAdmin:true
+        });
+      }
+    }
+
+    // Pending invites
+    pendingInvites=[];
+    for(const [id,i] of Object.entries(allInvites)){
+      if(!i||i.status!=='pending')continue;
+      if((i.invitedEmail||'').toLowerCase()!==myEmail)continue;
+      if(i.expiresAt && i.expiresAt<Date.now())continue;
+      pendingInvites.push({id,...i});
+    }
+
+    // Pick current
+    if(!accessList.length){
+      showBlocked('no-access','No Business Found',
+        'Your account isn\'t linked to any business yet. If you were recently invited, check your email or visit My Businesses.');
       return;
     }
 
-    renderBizChip();
+    const savedSlug=localStorage.getItem('brandinn_current_slug');
+    const pick=accessList.find(x=>x.slug===urlSlug)
+            || accessList.find(x=>x.slug===savedSlug)
+            || accessList[0];
+    resolved=pick;
+    currentSlug=resolved.slug;
+
+    if(!resolved.isAdmin && (resolved.status||'').toLowerCase()==='suspended'){
+      showBlocked('suspended','Business Suspended',
+        resolved.suspensionReason||'This business is currently suspended.');
+      return;
+    }
+
+    currentBusiness=resolved;
+    currentRole=resolved.role;
+    currentPerms=resolved.permissions||[];
+
+    localStorage.setItem('brandinn_current_slug',currentSlug);
+
+    console.log('[Dashboard] current:',currentSlug,'·',currentRole,'| accessible:',accessList.length);
+
+    applyPermissions();
+    renderSwitcher();
+    renderPendingInvitesBadge();
     load.style.display='none';ct.style.display='block';
     renderDashboard();
     attachProducts();
     attachOrders(currentSlug);
-  }catch(e){console.error(e);showBlocked('error','Connection Error','Could not load your business data. Please refresh.')}
+  }catch(e){
+    console.error('[Dashboard] gate error:',e);
+    showBlocked('error','Connection Error','Could not load your business data. Please refresh.');
+  }
 }
 
 function showBlocked(kind,title,msg){
@@ -413,35 +557,161 @@ function showBlocked(kind,title,msg){
   document.getElementById('content').style.display='none';
   const bl=document.getElementById('blocked');bl.style.display='block';
   const icons={'no-access':'fa-lock big dan','suspended':'fa-pause-circle big','error':'fa-exclamation-triangle big dan'};
-  bl.innerHTML=`<div class="blocked"><i class="fas ${icons[kind]||'fa-store big'}"></i><h2>${esc(title)}</h2><p>${esc(msg)}</p><a href="mailto:business.brandinn@gmail.com" class="b b-pr"><i class="fas fa-envelope"></i> Contact Support</a></div>`;
+  bl.innerHTML=`<div class="blocked"><i class="fas ${icons[kind]||'fa-store big'}"></i><h2>${esc(title)}</h2><p>${esc(msg)}</p><a href="/my-businesses.html" class="b b-pr"><i class="fas fa-briefcase"></i> My Businesses</a></div>`;
 }
 
-function renderBizChip(){
+function applyPermissions(){
+  document.querySelectorAll('[data-perm]').forEach(el=>{
+    const perm=el.dataset.perm;
+    el.style.display=hasPermission(perm)?'':'none';
+  });
+}
+
+/* SWITCHER — chip is clickable only if >1 business or pending invites */
+function renderSwitcher(){
   const b=currentBusiness;if(!b)return;
-  const name=b.businessName||b.slug;
+  const canSwitch=accessList.length>1 || pendingInvites.length>0;
+  const chip=document.getElementById('bizChip');
+  const chev=document.getElementById('bizChev');
+
   const av=document.getElementById('bizAv');
-  if(b.logo){av.innerHTML=`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${name.charAt(0).toUpperCase()}'">`}
-  else av.textContent=name.charAt(0).toUpperCase();
-  document.getElementById('bizNm').textContent=name;
-  const pl=document.getElementById('bizPl');pl.style.display='inline-block';
-  pl.textContent=planName(b.plan).toUpperCase();
+  if(b.logo){av.innerHTML=`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${b.name.charAt(0).toUpperCase()}'">`}
+  else av.textContent=(b.name||b.slug).charAt(0).toUpperCase();
+
+  document.getElementById('bizNm').textContent=b.name||b.slug;
+  const pl=document.getElementById('bizPl');
+  pl.style.display='inline-block';
+  pl.textContent=(ROLES[currentRole]?.name||currentRole).toUpperCase();
+
+  if(canSwitch){
+    chip.classList.remove('readonly');
+    chev.style.display='inline-block';
+  } else {
+    chip.classList.add('readonly');
+    chev.style.display='none';
+  }
+
+  renderBizMenu();
+}
+
+function renderBizMenu(){
+  const el=document.getElementById('bizMenu');if(!el)return;
+
+  const owned=accessList.filter(x=>x.role==='owner');
+  const assigned=accessList.filter(x=>x.role!=='owner');
+
+  let html='';
+
+  if(owned.length){
+    html+=`<div class="sh">Businesses you own</div>`;
+    html+=owned.map(b=>bizMenuItem(b)).join('');
+  }
+
+  if(assigned.length){
+    html+=`<div class="sh" style="margin-top:.3rem">Businesses you manage</div>`;
+    html+=assigned.map(b=>bizMenuItem(b)).join('');
+  }
+
+  if(pendingInvites.length){
+    html+=`<div class="divider"></div>`;
+    html+=`<div class="sh">Pending invites (${pendingInvites.length})</div>`;
+    html+=pendingInvites.slice(0,3).map(i=>`
+      <a class="invite-item" href="/my-businesses.html">
+        <div class="dot"><i class="fas fa-envelope"></i></div>
+        <div class="inf">
+          <div class="nm">${esc(i.businessName||i.slug)}</div>
+          <div class="rl">${esc(ROLES[i.role]?.name||i.role)}</div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  html+=`<div class="divider"></div>`;
+  html+=`<a class="foot-link" href="/my-businesses.html"><i class="fas fa-briefcase"></i> Manage my businesses</a>`;
+
+  el.innerHTML=html;
+}
+
+function bizMenuItem(b){
+  const isCurrent=b.slug===currentSlug;
+  return `<a class="it ${isCurrent?'current':''}" href="/?slug=${encodeURIComponent(b.slug)}" onclick="switchTo(event,'${esc(b.slug)}')">
+    <div class="av">${b.logo?`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${esc(initials(b.name))}'">`:esc(initials(b.name))}</div>
+    <div class="inf">
+      <div class="nm">${esc(b.name)}</div>
+      <div class="rl">${esc(ROLES[b.role]?.name||b.role)}</div>
+    </div>
+    ${isCurrent?`<i class="fas fa-check ck"></i>`:''}
+  </a>`;
+}
+
+window.switchTo=(e,slug)=>{
+  localStorage.setItem('brandinn_current_slug',slug);
+  // Let the browser navigate via default link behavior
+};
+
+window.toggleBizMenu=e=>{
+  e.stopPropagation();
+  const chip=document.getElementById('bizChip');
+  if(chip.classList.contains('readonly'))return;
+  const menu=document.getElementById('bizMenu');
+  menu.classList.toggle('on');
+};
+
+document.addEventListener('click',e=>{
+  const wrap=document.getElementById('bizChip')?.parentNode;
+  if(wrap && !wrap.contains(e.target)){
+    document.getElementById('bizMenu').classList.remove('on');
+  }
+});
+
+/* PENDING INVITES BADGE in sidebar */
+function renderPendingInvitesBadge(){
+  const badge=document.getElementById('sbInvites');
+  if(!badge)return;
+  if(pendingInvites.length){
+    badge.style.display='inline-block';
+    badge.textContent=pendingInvites.length;
+  } else badge.style.display='none';
+
+  const bubble=document.getElementById('invBubble');
+  if(bubble){
+    if(pendingInvites.length){
+      bubble.style.display='flex';
+      bubble.textContent=pendingInvites.length;
+    } else bubble.style.display='none';
+  }
 }
 
 /* DASHBOARD */
 function renderDashboard(){
   const b=currentBusiness;if(!b)return;
-  const name=b.businessName||b.slug;
+  const name=b.name||b.slug;
   const plan=planName(b.plan);
   const status=(b.status||'active').toLowerCase();
   const logo=b.logo||'';
   const initial=name.charAt(0).toUpperCase();
 
+  // Welcome banner: shown only if there's a recent assignment AND we haven't shown it for this assignment
+  const assignmentKey=b.assignedAt?`brandinn_welcome_${currentSlug}_${b.assignedAt}`:null;
+  const showWelcome=assignmentKey && !localStorage.getItem(assignmentKey);
+
   const ct=document.getElementById('content');
   ct.innerHTML=`
+    ${showWelcome?`
+      <div class="welcome" id="welcomeBanner">
+        <div class="ic"><i class="fas fa-hand-sparkles"></i></div>
+        <div class="msg">
+          <div class="t">You've been added to ${esc(name)}</div>
+          <div class="d">You're managing this business as <strong>${esc(ROLES[currentRole]?.name||currentRole)}</strong>${b.assignedByName?` (invited by ${esc(b.assignedByName)})`:''}. You now have access to its dashboard, orders, and inquiries.</div>
+        </div>
+        <button class="x" onclick="dismissWelcome('${esc(assignmentKey)}')"><i class="fas fa-times"></i></button>
+      </div>
+    `:''}
+
     <div class="ph">
       <div><h1>Dashboard</h1><p>Managing <strong>${esc(name)}</strong></p></div>
       <div class="ph-a">
-        <a href="/shop.html" class="b b-gh"><i class="fas fa-box"></i> Shop Manager</a>
+        <a href="/shop.html" class="b b-gh" data-perm="shop"><i class="fas fa-box"></i> Shop Manager</a>
         <a href="/orders.html" class="b b-pr"><i class="fas fa-receipt"></i> Orders</a>
       </div>
     </div>
@@ -454,13 +724,14 @@ function renderDashboard(){
           <div class="sb">
             <span class="pil pl"><i class="fas fa-star"></i> ${esc(plan.toUpperCase())}</span>
             <span class="pil ${status==='active'?'act':'sus'}"><i class="fas fa-circle" style="font-size:.45rem"></i> ${esc(status.toUpperCase())}</span>
+            ${currentRole!=='owner'?`<span class="pil rl"><i class="fas fa-user-tie"></i> ${esc((ROLES[currentRole]?.name||currentRole).toUpperCase())}</span>`:''}
             <span style="color:rgba(255,255,255,.5);font-size:.72rem"><i class="fas fa-link" style="font-size:.6rem"></i> ${esc(b.slug)}</span>
           </div>
         </div>
       </div>
       <div class="ha">
         <a href="https://brandinn-pages.vercel.app/p/${esc(b.slug)}" target="_blank" class="bh bh-gh"><i class="fas fa-external-link-alt"></i> View Site</a>
-        <a href="/profile.html" class="bh bh-pr"><i class="fas fa-pen"></i> Edit</a>
+        <a href="/profile.html" class="bh bh-pr" data-perm="profile"><i class="fas fa-pen"></i> Edit</a>
       </div>
     </div>
 
@@ -468,7 +739,7 @@ function renderDashboard(){
       <a href="/orders.html" class="st"><div class="si br"><i class="fas fa-receipt"></i></div><div><div class="sv" id="sOrders">0</div><div class="sl-cap">Orders Today</div></div></a>
       <a href="/orders.html" class="st"><div class="si gr"><i class="fas fa-coins"></i></div><div><div class="sv" id="sRev">0</div><div class="sl-cap">Revenue Week (KES)</div></div></a>
       <a href="/inquiries.html" class="st"><div class="si go"><i class="fas fa-envelope"></i></div><div><div class="sv" id="sInq">0</div><div class="sl-cap">Pending Inquiries</div></div></a>
-      <a href="/inventory.html" class="st" id="stockStatCard"><div class="si go" id="stockStatIcon"><i class="fas fa-warehouse"></i></div><div><div class="sv" id="sStock">0</div><div class="sl-cap" id="sStockLbl">Stock Alerts</div></div></a>
+      <a href="/inventory.html" class="st" id="stockStatCard" data-perm="inventory"><div class="si go" id="stockStatIcon"><i class="fas fa-warehouse"></i></div><div><div class="sv" id="sStock">0</div><div class="sl-cap" id="sStockLbl">Stock Alerts</div></div></a>
     </div>
 
     <div class="panels">
@@ -477,50 +748,61 @@ function renderDashboard(){
         <div id="ordersList"><div class="eb"><i class="fas fa-spinner fa-spin"></i><p>Loading...</p></div></div>
       </div>
       <div class="p">
-        <div class="ph2"><h3><i class="fas fa-exclamation-triangle"></i> Stock Alerts</h3><a href="/inventory.html" class="lnk">Inventory <i class="fas fa-arrow-right"></i></a></div>
+        <div class="ph2"><h3><i class="fas fa-exclamation-triangle"></i> Stock Alerts</h3><a href="/inventory.html" class="lnk" data-perm="inventory">Inventory <i class="fas fa-arrow-right"></i></a></div>
         <div id="lowStockList"><div class="eb"><i class="fas fa-spinner fa-spin"></i><p>Loading...</p></div></div>
       </div>
     </div>
 
     <div class="acts">
-      <a href="/shop.html" class="at"><div class="ti"><i class="fas fa-box"></i></div><div class="tt">Shop Manager</div><div class="ts">Products, stock & pricing</div></a>
-      <a href="/inventory.html" class="at" id="invTile"><div class="ti warn" id="invTileIcon"><i class="fas fa-warehouse"></i></div><div class="tt">Inventory</div><div class="ts">Stock levels & restock</div><span class="tbadge" id="invTileBadge" style="display:none">0</span></a>
+      <a href="/shop.html" class="at" data-perm="shop"><div class="ti"><i class="fas fa-box"></i></div><div class="tt">Shop Manager</div><div class="ts">Products, stock & pricing</div></a>
+      <a href="/inventory.html" class="at" data-perm="inventory" id="invTile"><div class="ti warn" id="invTileIcon"><i class="fas fa-warehouse"></i></div><div class="tt">Inventory</div><div class="ts">Stock levels & restock</div><span class="tbadge" id="invTileBadge" style="display:none">0</span></a>
       <a href="/orders.html" class="at"><div class="ti"><i class="fas fa-receipt"></i></div><div class="tt">Orders</div><div class="ts">Track & fulfil</div></a>
-      <a href="/reviews.html" class="at"><div class="ti"><i class="fas fa-star"></i></div><div class="tt">Reviews</div><div class="ts">Read & respond</div></a>
-      <a href="/profile.html" class="at"><div class="ti"><i class="fas fa-store"></i></div><div class="tt">Business Profile</div><div class="ts">Public listing info</div></a>
+      <a href="/reviews.html" class="at" data-perm="reviews"><div class="ti"><i class="fas fa-star"></i></div><div class="tt">Reviews</div><div class="ts">Read & respond</div></a>
+      <a href="/profile.html" class="at" data-perm="profile"><div class="ti"><i class="fas fa-store"></i></div><div class="tt">Business Profile</div><div class="ts">Public listing info</div></a>
       <a href="mailto:business.brandinn@gmail.com" class="at"><div class="ti"><i class="fas fa-headset"></i></div><div class="tt">Support</div><div class="ts">Get help</div></a>
     </div>
   `;
 
+  if(showWelcome){
+    // Mark as shown immediately so it doesn't reappear on refresh
+    localStorage.setItem(assignmentKey,'1');
+  }
+
+  applyPermissions();
   loadOrders();
   loadInquiries();
   renderLowStock();
 }
 
-/* PRODUCTS — live from brandinn_users/{uid}/pageData/products */
+window.dismissWelcome=key=>{
+  if(key)localStorage.setItem(key,'1');
+  const el=document.getElementById('welcomeBanner');
+  if(el)el.remove();
+};
+
+/* PRODUCTS */
 function attachProducts(){
   detachProducts();
-  productRef=db.ref('brandinn_users/'+user.uid+'/pageData/products');
+  const ownerUid=currentBusiness&&currentBusiness.uid;
+  if(!ownerUid){console.warn('[Dashboard] no owner uid for products');return}
+  productRef=db.ref('brandinn_users/'+ownerUid+'/pageData/products');
   productListener=snap=>{
     const raw=snap.val();
     if(!raw)products=[];
-    else if(Array.isArray(raw))products=raw.filter(Boolean).map(p=>typeof p==='object'?{...p}:null).filter(Boolean);
-    else if(typeof raw==='object')products=Object.entries(raw).filter(([,p])=>p&&typeof p==='object').map(([id,p])=>({id:p.id||id,...p}));
-    else products=[];
-    products=products.filter(p=>p&&(p.name||p.title||p.price!=null));
+    else if(Array.isArray(raw))products=raw.filter(Boolean);
+    else products=Object.values(raw).filter(Boolean);
+    products=products.filter(p=>p&&(p.name||p.title));
     updateStockStats();
     renderLowStock();
   };
-  productRef.on('value',productListener,err=>{
-    console.error('[Dashboard] products listener error:',err);
-  });
+  productRef.on('value',productListener,err=>console.error('[Dashboard] products listener error:',err));
 }
 function detachProducts(){
   if(productRef&&productListener){try{productRef.off('value',productListener)}catch(e){}}
   productRef=null;productListener=null;
 }
 
-/* STOCK STATS + BADGES */
+/* STOCK */
 function stockAlerts(){
   return products.filter(p=>{
     const s=stockState(p);
@@ -532,7 +814,6 @@ function updateStockStats(){
   const low=products.filter(p=>stockState(p)==='low').length;
   const out=products.filter(p=>stockState(p)==='out').length;
 
-  // Main stat card
   const sStock=document.getElementById('sStock');
   const sLbl=document.getElementById('sStockLbl');
   const card=document.getElementById('stockStatCard');
@@ -552,14 +833,12 @@ function updateStockStats(){
     }
   }
 
-  // Sidebar badge
   const sbInv=document.getElementById('sbInv');
   if(sbInv){
     if(alerts.length){sbInv.style.display='inline-block';sbInv.textContent=alerts.length;}
     else sbInv.style.display='none';
   }
 
-  // Action tile badge
   const tileBadge=document.getElementById('invTileBadge');
   if(tileBadge){
     if(alerts.length){tileBadge.style.display='inline-block';tileBadge.textContent=alerts.length;}
@@ -567,11 +846,9 @@ function updateStockStats(){
   }
 }
 
-/* LOW STOCK PANEL */
 function renderLowStock(){
   const el=document.getElementById('lowStockList');if(!el)return;
   const alerts=stockAlerts().sort((a,b)=>{
-    // Out-of-stock first, then by lowest stock
     const sa=stockState(a),sb=stockState(b);
     if(sa!==sb)return sa==='out'?-1:1;
     return (Number(a.stock)||0)-(Number(b.stock)||0);
