@@ -122,11 +122,11 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
 .role-badge.manager{background:var(--brand-s);color:var(--brand-d)}
 .role-badge.staff{background:#dbeafe;color:#1d4ed8}
 .role-badge.accountant{background:#f1f5f9;color:var(--t2)}
+.role-badge.operator{background:#fef3c7;color:#b45309}
 .status-dot{display:inline-flex;align-items:center;gap:.35rem;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.3px;font-family:'Satoshi',sans-serif}
 .status-dot::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
 .status-dot.active{color:var(--suc)}
 .status-dot.revoked{color:var(--t3)}
-.status-dot.pending{color:var(--gold)}
 .srow .acts{display:flex;gap:.3rem;flex-shrink:0}
 .srow .acts button{width:32px;height:32px;border-radius:9px;background:#fff;border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);font-size:.72rem;transition:all .2s}
 .srow .acts button:hover{background:var(--brand-s);border-color:var(--brand);color:var(--brand-d)}
@@ -138,42 +138,6 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
 .eb i{font-size:2.2rem;opacity:.35;display:block;margin-bottom:.7rem;color:var(--brand)}
 .eb h3{font-family:'Clash Display',sans-serif;font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:.4rem}
 .eb p{font-size:.82rem;max-width:400px;margin:0 auto .9rem}
-
-/* MODAL */
-.overlay{position:fixed;inset:0;background:rgba(15,15,30,.55);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;padding:2rem 1rem;overflow-y:auto}
-.overlay.on{display:flex}
-.modal{background:#fff;border-radius:22px;max-width:560px;width:100%;box-shadow:0 40px 100px rgba(0,0,0,.35);animation:up .25s ease;margin:auto;max-height:calc(100vh - 4rem);overflow-y:auto}
-.modal .mh{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.5rem;border-bottom:1px solid var(--bl);position:sticky;top:0;background:#fff;z-index:2;border-radius:22px 22px 0 0}
-.modal .mh h3{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem}
-.modal .mh h3 i{color:var(--brand)}
-.modal .mh .x{width:32px;height:32px;border-radius:10px;background:#faf9f7;border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);transition:all .2s}
-.modal .mh .x:hover{background:var(--dan);color:#fff;border-color:var(--dan)}
-.modal .mb{padding:1.3rem 1.5rem}
-.modal .mf{display:flex;gap:.6rem;justify-content:flex-end;padding:1rem 1.5rem;border-top:1px solid var(--bl);position:sticky;bottom:0;background:#fff;border-radius:0 0 22px 22px}
-
-.fg{margin-bottom:1rem}
-.fg label{display:block;font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.3px}
-.fg input,.fg textarea,.fg select{width:100%;padding:.7rem .9rem;border:1.5px solid var(--bl);border-radius:12px;font-size:.85rem;font-family:inherit;background:#faf9f7;transition:all .2s}
-.fg input:focus,.fg textarea:focus,.fg select:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.1)}
-.fg .hint{font-size:.68rem;color:var(--t3);margin-top:.35rem;line-height:1.5}
-
-/* ROLE CARDS */
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1rem}
-.role-option{padding:1rem .9rem;border:1.5px solid var(--bl);border-radius:14px;background:#fff;cursor:pointer;transition:all .2s;text-align:center}
-.role-option:hover{border-color:var(--brand)}
-.role-option.on{background:var(--brand-s);border-color:var(--brand);border-width:2px}
-.role-option .ic{font-size:1.2rem;color:var(--brand);margin-bottom:.4rem}
-.role-option .rn{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.82rem;color:var(--ink);margin-bottom:.15rem}
-.role-option .rd{font-size:.65rem;color:var(--t3);line-height:1.4}
-
-/* PERMISSIONS */
-.perms{display:flex;flex-direction:column;gap:.5rem;background:#faf9f7;border-radius:14px;padding:.9rem 1.1rem;margin-top:.8rem}
-.perm-row{display:flex;align-items:center;gap:.7rem;padding:.5rem 0;border-bottom:1px dashed var(--bl);cursor:pointer}
-.perm-row:last-child{border-bottom:none}
-.perm-row input{width:18px;height:18px;accent-color:var(--brand);cursor:pointer;flex-shrink:0}
-.perm-row .pl{flex:1}
-.perm-row .pl .pt{font-family:'Satoshi',sans-serif;font-weight:600;font-size:.82rem;color:var(--ink)}
-.perm-row .pl .pd{font-size:.66rem;color:var(--t3);margin-top:.1rem}
 
 /* INVITE LIST */
 .inv-list{display:flex;flex-direction:column;gap:.5rem}
@@ -193,6 +157,44 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
 .blocked i.big.dan{color:var(--dan)}
 .blocked h2{font-family:'Clash Display',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:-.025em;margin-bottom:.5rem}
 .blocked p{color:var(--t3);font-size:.88rem;margin-bottom:1.3rem;line-height:1.6}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(15,15,30,.55);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;padding:2rem 1rem;overflow-y:auto}
+.overlay.on{display:flex}
+.modal{background:#fff;border-radius:22px;max-width:560px;width:100%;box-shadow:0 40px 100px rgba(0,0,0,.35);animation:up .25s ease;margin:auto;max-height:calc(100vh - 4rem);overflow-y:auto}
+.modal .mh{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.5rem;border-bottom:1px solid var(--bl);position:sticky;top:0;background:#fff;z-index:2;border-radius:22px 22px 0 0}
+.modal .mh h3{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem}
+.modal .mh h3 i{color:var(--brand)}
+.modal .mh .x{width:32px;height:32px;border-radius:10px;background:#faf9f7;border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);transition:all .2s}
+.modal .mh .x:hover{background:var(--dan);color:#fff;border-color:var(--dan)}
+.modal .mb{padding:1.3rem 1.5rem}
+.modal .mf{display:flex;gap:.6rem;justify-content:flex-end;padding:1rem 1.5rem;border-top:1px solid var(--bl);position:sticky;bottom:0;background:#fff;border-radius:0 0 22px 22px}
+
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.3px}
+.fg input,.fg textarea,.fg select{width:100%;padding:.7rem .9rem;border:1.5px solid var(--bl);border-radius:12px;font-size:.85rem;font-family:inherit;background:#faf9f7;transition:all .2s}
+.fg input:focus,.fg textarea:focus,.fg select:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.1)}
+.fg input:disabled{background:#f1f5f9;color:var(--t3);cursor:not-allowed}
+.fg .hint{font-size:.68rem;color:var(--t3);margin-top:.35rem;line-height:1.5}
+.fg .err{font-size:.72rem;color:var(--dan);margin-top:.35rem;font-weight:600}
+
+/* ROLE CARDS */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1rem}
+.role-option{padding:1rem .9rem;border:1.5px solid var(--bl);border-radius:14px;background:#fff;cursor:pointer;transition:all .2s;text-align:center}
+.role-option:hover{border-color:var(--brand)}
+.role-option.on{background:var(--brand-s);border-color:var(--brand);border-width:2px}
+.role-option .ic{font-size:1.2rem;color:var(--brand);margin-bottom:.4rem}
+.role-option .rn{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.82rem;color:var(--ink);margin-bottom:.15rem}
+.role-option .rd{font-size:.65rem;color:var(--t3);line-height:1.4}
+
+/* PERMISSIONS */
+.perms{display:flex;flex-direction:column;gap:.5rem;background:#faf9f7;border-radius:14px;padding:.9rem 1.1rem;margin-top:.8rem}
+.perm-row{display:flex;align-items:center;gap:.7rem;padding:.5rem 0;border-bottom:1px dashed var(--bl);cursor:pointer}
+.perm-row:last-child{border-bottom:none}
+.perm-row input{width:18px;height:18px;accent-color:var(--brand);cursor:pointer;flex-shrink:0}
+.perm-row .pl{flex:1}
+.perm-row .pl .pt{font-family:'Satoshi',sans-serif;font-weight:600;font-size:.82rem;color:var(--ink)}
+.perm-row .pl .pd{font-size:.66rem;color:var(--t3);margin-top:.1rem}
 
 /* TOAST */
 #toasts{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:.5rem}
@@ -233,9 +235,9 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
     <p class="sub">Manage your business from one place</p>
     <form id="sform" onsubmit="doSignIn(event)">
       <label>Email</label>
-      <input type="email" id="sEmail" placeholder="you@business.com" required autocomplete="email">
+      <input type="email" id="loginEmail" placeholder="you@business.com" required autocomplete="email">
       <label>Password</label>
-      <input type="password" id="sPass" placeholder="••••••••" required autocomplete="current-password">
+      <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password">
       <button type="submit" id="sBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
     </form>
     <div class="foot">
@@ -311,22 +313,23 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
       <button class="x" onclick="closeStaffModal()"><i class="fas fa-times"></i></button>
     </div>
     <div class="mb">
-      <input type="hidden" id="sUid">
+      <input type="hidden" id="staffUid">
 
       <div class="fg">
         <label>Email address *</label>
-        <input type="email" id="sEmail" placeholder="staff@example.com">
-        <div class="hint">We'll match this against existing accounts. If no account exists, an invite is created.</div>
+        <input type="email" id="staffEmail" placeholder="staff@example.com" autocomplete="off" spellcheck="false">
+        <div class="hint">We'll match this against existing accounts. If no account exists, an invite link is created for you to share.</div>
+        <div class="err" id="staffEmailErr" style="display:none;"></div>
       </div>
 
       <div class="fg">
         <label>Full name</label>
-        <input type="text" id="sName" placeholder="e.g. Jane Mwangi">
+        <input type="text" id="staffName" placeholder="e.g. Jane Mwangi" autocomplete="off">
       </div>
 
       <div class="fg">
         <label>Phone (optional)</label>
-        <input type="tel" id="sPhone" placeholder="e.g. 0712345678">
+        <input type="tel" id="staffPhone" placeholder="e.g. 0712345678" autocomplete="off">
       </div>
 
       <div class="fg">
@@ -337,15 +340,15 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
             <div class="rn">Manager</div>
             <div class="rd">Full access except billing & team</div>
           </div>
+          <div class="role-option" data-role="operator" onclick="pickRole('operator')">
+            <div class="ic"><i class="fas fa-cash-register"></i></div>
+            <div class="rn">Operator</div>
+            <div class="rd">Take orders & manage them</div>
+          </div>
           <div class="role-option" data-role="staff" onclick="pickRole('staff')">
             <div class="ic"><i class="fas fa-user"></i></div>
             <div class="rn">Staff</div>
             <div class="rd">Orders, inquiries, reviews</div>
-          </div>
-          <div class="role-option" data-role="accountant" onclick="pickRole('accountant')">
-            <div class="ic"><i class="fas fa-calculator"></i></div>
-            <div class="rn">Accountant</div>
-            <div class="rd">Billing & reports only</div>
           </div>
         </div>
       </div>
@@ -357,7 +360,7 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
     </div>
     <div class="mf">
       <button class="b b-gh" onclick="closeStaffModal()">Cancel</button>
-      <button class="b b-pr" id="sSaveBtn" onclick="saveStaff()"><i class="fas fa-check"></i> Save</button>
+      <button class="b b-pr" id="staffSaveBtn" onclick="saveStaff()"><i class="fas fa-check"></i> Save</button>
     </div>
   </div>
 </div>
@@ -368,16 +371,19 @@ firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 
-/* ROLES — mirrored across the app */
+/* ROLES */
 const ROLES={
-  owner:{name:'Owner',permissions:['dashboard','orders','inquiries','shop','inventory','reviews','profile','billing','team','support']},
-  manager:{name:'Manager',permissions:['dashboard','orders','inquiries','shop','inventory','reviews','profile','support']},
-  staff:{name:'Staff',permissions:['dashboard','orders','inquiries','reviews','support']},
+  owner:{name:'Owner',permissions:['dashboard','orders','orders.create','orders.status','inquiries','shop','inventory','reviews','profile','billing','team','support']},
+  manager:{name:'Manager',permissions:['dashboard','orders','orders.create','orders.status','inquiries','shop','inventory','reviews','profile','support']},
+  operator:{name:'Order Operator',permissions:['dashboard','orders','orders.create','orders.status','inquiries','support']},
+  staff:{name:'Staff',permissions:['dashboard','orders','orders.status','inquiries','reviews','support']},
   accountant:{name:'Accountant',permissions:['dashboard','billing','support']}
 };
 const ALL_PERMS=[
   {id:'dashboard',label:'Dashboard',desc:'View overview & stats'},
-  {id:'orders',label:'Orders',desc:'See & manage customer orders'},
+  {id:'orders',label:'Orders',desc:'See customer orders'},
+  {id:'orders.create',label:'Create orders',desc:'Place orders on behalf of customers'},
+  {id:'orders.status',label:'Update order status',desc:'Mark orders as confirmed/shipped/etc.'},
   {id:'inquiries',label:'Inquiries',desc:'View & reply to messages'},
   {id:'shop',label:'Shop Manager',desc:'Add & edit products'},
   {id:'inventory',label:'Inventory',desc:'Track stock levels'},
@@ -392,12 +398,12 @@ const ALL_PERMS=[
 let user=null;
 let currentBusiness=null;
 let currentSlug=null;
-let staff={};             // { staffUid: {...} }
-let invites={};           // { inviteId: {...} }
+let staff={};
+let invites={};
 let staffRef=null, staffListener=null;
 let invitesRef=null, invitesListener=null;
 let editingUid=null;
-let selectedRole='staff';
+let selectedRole='operator';
 let selectedPerms=[];
 
 /* HELPERS */
@@ -419,7 +425,9 @@ auth.onAuthStateChanged(async u=>{
 
 window.doSignIn=async e=>{
   e.preventDefault();
-  const btn=document.getElementById('sBtn'),em=document.getElementById('sEmail').value.trim(),pw=document.getElementById('sPass').value;
+  const btn=document.getElementById('sBtn');
+  const em=document.getElementById('loginEmail').value.trim();
+  const pw=document.getElementById('loginPass').value;
   if(!em||!pw){toast('Enter email and password','err');return}
   btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Signing in...';
   try{await auth.signInWithEmailAndPassword(em,pw);toast('Welcome back!','suc')}
@@ -438,55 +446,78 @@ async function gateAndLoad(){
   const load=document.getElementById('loading'),ct=document.getElementById('content'),bl=document.getElementById('blocked');
   load.style.display='block';ct.style.display='none';bl.style.display='none';
   try{
-    const myUid=user.uid,myEmail=(user.email||'').toLowerCase();
-    const userSnap=await db.ref('brandinn_users/'+myUid).once('value');
-    const userRec=userSnap.val();
+    const myUid=user.uid;
+    const myEmail=(user.email||'').toLowerCase();
+    let resolved=null;
 
-    if(userRec && (userRec.subdomain || userRec.businessName)){
-      const slug=userRec.subdomain;
-      let subRec=null;
-      if(slug){subRec=(await db.ref('brandinn_subdomains/'+slug).once('value')).val();}
-      currentSlug=slug||myUid;
-      currentBusiness={
-        slug: currentSlug, uid: myUid,
-        businessName: userRec.businessName || (subRec && (subRec.businessName||subRec.name)) || 'My Business',
-        plan: (subRec && subRec.plan) || userRec.plan || 'basic',
-        status: (subRec && subRec.status) || userRec.status || 'active',
-        logo: (subRec && subRec.logo) || '',
-        email: userRec.email || myEmail,
-        suspensionReason: (subRec && subRec.suspensionReason) || ''
-      };
-    } else {
-      const data=(await db.ref('brandinn_subdomains').once('value')).val()||{};
-      let mine=null;
-      for(const [slug,b] of Object.entries(data)){
+    let isAdmin=false;
+    try{isAdmin=((await db.ref('admins/'+myUid).once('value')).val()===true)}catch(e){}
+
+    const subsData=(await db.ref('brandinn_subdomains').once('value').catch(()=>null)||{val:()=>null}).val()||{};
+    const myUserRec=(await db.ref('brandinn_users/'+myUid).once('value').catch(()=>null)||{val:()=>null}).val()||null;
+    const urlSlug=new URLSearchParams(location.search).get('slug');
+
+    if(isAdmin && !urlSlug){
+      const first=Object.keys(subsData)[0];
+      if(first){
+        const b=subsData[first]||{};
+        resolved={slug:first,uid:b.uid||myUid,role:'owner',permissions:ROLES.owner.permissions,businessName:b.businessName||b.name||first,plan:b.plan||'basic',status:b.status||'active',logo:b.logo||'',email:b.email||myEmail,suspensionReason:b.suspensionReason||'',isAdmin:true};
+      }
+    }
+
+    if(!resolved){
+      for(const [slug,b] of Object.entries(subsData)){
         if(!b||typeof b!=='object')continue;
         const ownerUid=b.uid||b.userId||'';
         const ownerEmail=(b.email||b.userEmail||'').toLowerCase();
-        if(ownerUid===myUid||(ownerEmail&&ownerEmail===myEmail)){mine={slug,...b};break}
+        const mUid=ownerUid&&ownerUid===myUid;
+        const mEmail=ownerEmail&&ownerEmail===myEmail;
+        const mUser=myUserRec&&(myUserRec.subdomain===slug||(myUserRec.businessName&&(myUserRec.businessName===b.businessName||myUserRec.businessName===b.name)));
+        if(mUid||mEmail||mUser){
+          resolved={slug,uid:b.uid||myUid,role:'owner',permissions:ROLES.owner.permissions,businessName:b.businessName||b.name||slug,plan:b.plan||'basic',status:b.status||'active',logo:b.logo||'',email:b.email||myEmail,suspensionReason:b.suspensionReason||''};
+          break;
+        }
       }
-      if(!mine){showBlocked('no-access','No Business Found','Your account isn\'t linked to a business yet.');return}
-      currentSlug=mine.slug;
-      currentBusiness={
-        slug: mine.slug, uid: mine.uid||myUid,
-        businessName: mine.businessName||mine.name||mine.slug,
-        plan: mine.plan||'basic', status: mine.status||'active',
-        logo: mine.logo||'', email: mine.email||myEmail,
-        suspensionReason: mine.suspensionReason||''
-      };
     }
 
-    if((currentBusiness.status||'').toLowerCase()==='suspended'){
-      showBlocked('suspended','Business Suspended',currentBusiness.suspensionReason||'Your business is currently suspended.');
+    if(!resolved && myUserRec && myUserRec.subdomain && subsData[myUserRec.subdomain]){
+      const b=subsData[myUserRec.subdomain];
+      resolved={slug:myUserRec.subdomain,uid:b.uid||myUid,role:'owner',permissions:ROLES.owner.permissions,businessName:b.businessName||b.name||myUserRec.subdomain,plan:b.plan||'basic',status:b.status||'active',logo:b.logo||'',email:b.email||myEmail,suspensionReason:b.suspensionReason||''};
+    }
+
+    if(!resolved){
+      const assignments=(await db.ref('user_assignments/'+myUid).once('value').catch(()=>null)||{val:()=>null}).val()||{};
+      const active=Object.entries(assignments).filter(([,a])=>a&&a.active!==false);
+      if(active.length){
+        const pick=active.find(([s])=>s===urlSlug)||active[0];
+        const [slug,a]=pick;
+        const b=subsData[slug]||{};
+        resolved={slug,uid:b.uid||'',role:a.role||'operator',permissions:Array.isArray(a.permissions)?a.permissions:(ROLES[a.role]?.permissions||ROLES.operator.permissions),businessName:b.businessName||b.name||slug,plan:b.plan||'basic',status:b.status||'active',logo:b.logo||'',email:b.email||'',suspensionReason:b.suspensionReason||''};
+      }
+    }
+
+    if(!resolved){
+      showBlocked('no-access','No Business Found','Your account isn\'t linked to a business yet.');
       return;
     }
+
+    if(!resolved.isAdmin && (resolved.status||'').toLowerCase()==='suspended'){
+      showBlocked('suspended','Business Suspended',resolved.suspensionReason||'This business is currently suspended.');
+      return;
+    }
+
+    currentBusiness=resolved;
+    currentSlug=resolved.slug;
 
     renderBizChip();
     load.style.display='none';ct.style.display='block';
     renderPage();
     attachStaff();
     attachInvites();
-  }catch(e){console.error(e);showBlocked('error','Connection Error','Could not load team data. Please refresh.')}
+  }catch(e){
+    console.error('[Team] gate error:',e);
+    showBlocked('error','Connection Error','Could not load team data. Please refresh.');
+  }
 }
 
 function showBlocked(kind,title,msg){
@@ -540,7 +571,7 @@ function renderPage(){
   `;
 }
 
-/* STAFF — read from business_staff/{slug} */
+/* STAFF LISTENER */
 function attachStaff(){
   detachStaff();
   staffRef=db.ref('business_staff/'+currentSlug);
@@ -556,7 +587,7 @@ function detachStaff(){
   staffRef=null;staffListener=null;
 }
 
-/* INVITES — read from staff_invites, filtered to this business */
+/* INVITES LISTENER */
 function attachInvites(){
   detachInvites();
   invitesRef=db.ref('staff_invites');
@@ -586,9 +617,8 @@ function renderStaff(){
   const list=Object.entries(staff)
     .map(([uid,s])=>({uid,...s}))
     .sort((a,b)=>{
-      // Active first, then by role priority, then by name
       if((a.active!==false)!==(b.active!==false))return a.active===false?1:-1;
-      const order={manager:0,staff:1,accountant:2};
+      const order={manager:0,operator:1,staff:2,accountant:3};
       const ra=order[a.role]??9, rb=order[b.role]??9;
       if(ra!==rb)return ra-rb;
       return (a.name||'').localeCompare(b.name||'');
@@ -598,7 +628,7 @@ function renderStaff(){
     el.innerHTML=`<div class="eb">
       <i class="fas fa-users"></i>
       <h3>No team members yet</h3>
-      <p>Add staff or managers to help you run this business. You can assign different roles and permissions.</p>
+      <p>Add staff, managers, or operators to help you run this business.</p>
       <button class="b b-pr" onclick="openStaffModal()"><i class="fas fa-user-plus"></i> Add your first team member</button>
     </div>`;
     return;
@@ -618,7 +648,7 @@ function renderStaff(){
         <div class="meta">
           ${s.email?`<span><i class="fas fa-envelope"></i> ${esc(s.email)}</span>`:''}
           ${s.phone?`<span><i class="fas fa-phone"></i> ${esc(s.phone)}</span>`:''}
-          <span><i class="fas fa-clock"></i> Assigned ${ago(s.assignedAt)}</span>
+          <span><i class="fas fa-clock"></i> Added ${ago(s.assignedAt)}</span>
         </div>
       </div>
       <div class="role">
@@ -682,35 +712,50 @@ function updateStats(){
   if(tc)tc.textContent=list.length?`${list.length} member${list.length===1?'':'s'}`:'';
 }
 
-/* MODAL */
+/* MODAL OPEN/CLOSE */
 window.openStaffModal=()=>{
   editingUid=null;
   document.getElementById('staffModalTitle').innerHTML='<i class="fas fa-user-plus"></i> Add staff';
-  document.getElementById('sUid').value='';
-  document.getElementById('sEmail').value='';
-  document.getElementById('sEmail').disabled=false;
-  document.getElementById('sName').value='';
-  document.getElementById('sPhone').value='';
-  selectedRole='staff';
-  selectedPerms=[...ROLES.staff.permissions];
+  document.getElementById('staffUid').value='';
+
+  const emailEl=document.getElementById('staffEmail');
+  emailEl.value='';
+  emailEl.disabled=false;
+  emailEl.style.borderColor='';
+
+  document.getElementById('staffName').value='';
+  document.getElementById('staffPhone').value='';
+  document.getElementById('staffEmailErr').style.display='none';
+
+  selectedRole='operator';
+  selectedPerms=[...ROLES.operator.permissions];
   renderRoles();
   renderPerms();
+
   document.getElementById('staffOverlay').classList.add('on');
+  setTimeout(()=>emailEl.focus(),100);
 };
 
 window.editStaff=uid=>{
   const s=staff[uid];if(!s)return;
   editingUid=uid;
   document.getElementById('staffModalTitle').innerHTML='<i class="fas fa-user-edit"></i> Edit team member';
-  document.getElementById('sUid').value=uid;
-  document.getElementById('sEmail').value=s.email||'';
-  document.getElementById('sEmail').disabled=true;
-  document.getElementById('sName').value=s.name||'';
-  document.getElementById('sPhone').value=s.phone||'';
-  selectedRole=s.role||'staff';
+  document.getElementById('staffUid').value=uid;
+
+  const emailEl=document.getElementById('staffEmail');
+  emailEl.value=s.email||'';
+  emailEl.disabled=true;
+  emailEl.style.borderColor='';
+
+  document.getElementById('staffName').value=s.name||'';
+  document.getElementById('staffPhone').value=s.phone||'';
+  document.getElementById('staffEmailErr').style.display='none';
+
+  selectedRole=s.role||'operator';
   selectedPerms=Array.isArray(s.permissions)?[...s.permissions]:[...(ROLES[selectedRole]?.permissions||[])];
   renderRoles();
   renderPerms();
+
   document.getElementById('staffOverlay').classList.add('on');
 };
 
@@ -749,21 +794,43 @@ window.togglePerm=(id,on)=>{
 
 /* SAVE STAFF */
 window.saveStaff=async()=>{
-  const email=document.getElementById('sEmail').value.trim().toLowerCase();
-  const name=document.getElementById('sName').value.trim();
-  const phone=document.getElementById('sPhone').value.trim();
+  const emailEl=document.getElementById('staffEmail');
+  const email=(emailEl.value||'').trim().toLowerCase();
+  const name=document.getElementById('staffName').value.trim();
+  const phone=document.getElementById('staffPhone').value.trim();
+  const errEl=document.getElementById('staffEmailErr');
 
-  if(!email){toast('Email is required','err');return}
-  if(!email.includes('@')){toast('Enter a valid email','err');return}
-  if(!selectedRole){toast('Pick a role','err');return}
-  if(!selectedPerms.length){toast('Grant at least one permission','err');return}
+  // Validation
+  errEl.style.display='none';
+  emailEl.style.borderColor='';
 
-  const btn=document.getElementById('sSaveBtn');
+  if(!email){
+    errEl.textContent='Email is required.';
+    errEl.style.display='block';
+    emailEl.style.borderColor='var(--dan)';
+    emailEl.focus();
+    return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    errEl.textContent='Please enter a valid email address.';
+    errEl.style.display='block';
+    emailEl.style.borderColor='var(--dan)';
+    emailEl.focus();
+    return;
+  }
+  if(!selectedRole){
+    toast('Pick a role','err');return;
+  }
+  if(!selectedPerms.length){
+    toast('Grant at least one permission','err');return;
+  }
+
+  const btn=document.getElementById('staffSaveBtn');
   btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Saving…';
 
   try{
     if(editingUid){
-      // Update existing staff
+      // Edit existing
       const payload={
         role:selectedRole,
         permissions:selectedPerms,
@@ -773,42 +840,53 @@ window.saveStaff=async()=>{
         updatedBy:user.uid
       };
       await db.ref('business_staff/'+currentSlug+'/'+editingUid).update(payload);
-      await db.ref('user_assignments/'+editingUid+'/'+currentSlug).update({
-        role:selectedRole,
-        permissions:selectedPerms,
-        active:true,
-        updatedAt:Date.now()
-      });
+      try{
+        await db.ref('user_assignments/'+editingUid+'/'+currentSlug).update({
+          role:selectedRole,
+          permissions:selectedPerms,
+          active:true,
+          updatedAt:Date.now()
+        });
+      }catch(e){console.warn('[Team] user_assignments update failed (non-fatal):',e)}
       toast('Team member updated','suc');
     } else {
-      // Find user by email
-      const usersSnap=await db.ref('users').orderByChild('email').equalTo(email).once('value');
-      const usersData=usersSnap.val()||{};
-      const matchedUid=Object.keys(usersData)[0]||null;
+      // Add new — find existing user by email
+      let matchedUid=null;
+      let matchedUserData=null;
+      try{
+        const snap=await db.ref('users').orderByChild('email').equalTo(email).once('value');
+        const data=snap.val()||{};
+        const first=Object.entries(data)[0];
+        if(first){matchedUid=first[0];matchedUserData=first[1];}
+      }catch(e){
+        console.warn('[Team] user lookup failed:',e);
+      }
 
       if(matchedUid){
         // Existing account → assign immediately
         const payload={
           uid:matchedUid,
-          name:name||usersData[matchedUid].name||email,
+          name:name||matchedUserData?.name||email,
           email,
-          phone:phone||usersData[matchedUid].phone||'',
+          phone:phone||matchedUserData?.phone||'',
           role:selectedRole,
           permissions:selectedPerms,
           active:true,
           assignedAt:Date.now(),
           assignedBy:user.uid,
-          assignedByName:currentBusiness.businessName||'Owner'
+          assignedByName:user.displayName||user.email||'Owner'
         };
         await db.ref('business_staff/'+currentSlug+'/'+matchedUid).set(payload);
-        await db.ref('user_assignments/'+matchedUid+'/'+currentSlug).set({
-          role:selectedRole,
-          permissions:selectedPerms,
-          active:true,
-          assignedAt:Date.now(),
-          assignedBy:user.uid,
-          assignedByName:currentBusiness.businessName||'Owner'
-        });
+        try{
+          await db.ref('user_assignments/'+matchedUid+'/'+currentSlug).set({
+            role:selectedRole,
+            permissions:selectedPerms,
+            active:true,
+            assignedAt:Date.now(),
+            assignedBy:user.uid,
+            assignedByName:user.displayName||user.email||'Owner'
+          });
+        }catch(e){console.warn('[Team] assignment mirror failed:',e)}
         toast(`${payload.name} added to your team`,'suc');
       } else {
         // No account → create invite
@@ -823,9 +901,9 @@ window.saveStaff=async()=>{
           invitedName:name||'',
           invitedPhone:phone||'',
           invitedBy:user.uid,
-          invitedByName:currentBusiness.businessName||'Owner',
+          invitedByName:user.displayName||user.email||'Owner',
           createdAt:Date.now(),
-          expiresAt:Date.now()+7*864e5,   // 7 days
+          expiresAt:Date.now()+7*864e5,
           status:'pending',
           acceptedBy:null,
           acceptedAt:null
@@ -836,8 +914,13 @@ window.saveStaff=async()=>{
     }
     closeStaffModal();
   }catch(err){
-    console.error(err);
-    toast('Save failed: '+(err.message||'unknown'),'err');
+    console.error('[Team] save error:',err);
+    const msg=err.message||'unknown';
+    if(msg.includes('PERMISSION_DENIED')){
+      toast('Permission denied — check Firebase rules','err');
+    } else {
+      toast('Save failed: '+msg,'err');
+    }
   }finally{
     btn.disabled=false;btn.innerHTML='<i class="fas fa-check"></i> Save';
   }
@@ -849,7 +932,7 @@ window.revokeStaff=async uid=>{
   if(!confirm(`Revoke access for ${s.name||s.email||uid}? They will lose access immediately but their record stays.`))return;
   try{
     await db.ref('business_staff/'+currentSlug+'/'+uid).update({active:false,revokedAt:Date.now(),revokedBy:user.uid});
-    await db.ref('user_assignments/'+uid+'/'+currentSlug).update({active:false,revokedAt:Date.now()});
+    try{await db.ref('user_assignments/'+uid+'/'+currentSlug).update({active:false,revokedAt:Date.now()})}catch(e){}
     toast('Access revoked','suc');
   }catch(err){console.error(err);toast('Failed to revoke','err')}
 };
@@ -858,17 +941,17 @@ window.reactivateStaff=async uid=>{
   const s=staff[uid];if(!s)return;
   try{
     await db.ref('business_staff/'+currentSlug+'/'+uid).update({active:true,reactivatedAt:Date.now(),reactivatedBy:user.uid});
-    await db.ref('user_assignments/'+uid+'/'+currentSlug).update({active:true,reactivatedAt:Date.now()});
+    try{await db.ref('user_assignments/'+uid+'/'+currentSlug).update({active:true,reactivatedAt:Date.now()})}catch(e){}
     toast('Access restored','suc');
   }catch(err){console.error(err);toast('Failed to reactivate','err')}
 };
 
 window.removeStaff=async uid=>{
   const s=staff[uid];if(!s)return;
-  if(!confirm(`Permanently remove ${s.name||s.email||uid} from your team? This deletes their assignment entirely.`))return;
+  if(!confirm(`Permanently remove ${s.name||s.email||uid} from your team?`))return;
   try{
     await db.ref('business_staff/'+currentSlug+'/'+uid).remove();
-    await db.ref('user_assignments/'+uid+'/'+currentSlug).remove();
+    try{await db.ref('user_assignments/'+uid+'/'+currentSlug).remove()}catch(e){}
     toast('Team member removed','suc');
   }catch(err){console.error(err);toast('Failed to remove','err')}
 };
@@ -894,7 +977,7 @@ window.cancelInvite=async id=>{
   }catch(err){console.error(err);toast('Failed to cancel','err')}
 };
 
-/* SIDEBAR */
+/* SIDEBAR / KEYS */
 window.toggleSb=()=>document.getElementById('sidebar').classList.toggle('open');
 document.addEventListener('click',e=>{
   const sb=document.getElementById('sidebar');
