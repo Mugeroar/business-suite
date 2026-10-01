@@ -133,7 +133,7 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
 .o-id{font-family:monospace;font-size:.72rem;color:var(--brand-d);font-weight:700}
 .o-cust{display:flex;flex-direction:column;gap:.15rem;min-width:0}
 .o-cust .nm{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.82rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.o-cust .ph{font-size:.68rem;color:var(--t3)}
+.o-cust .ph{font-size:.68rem;color:var(--t3);display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
 .o-items{font-size:.78rem;color:var(--t2)}
 .o-date{font-size:.75rem;color:var(--t2)}
 .o-total{font-family:'Clash Display',sans-serif;font-weight:700;font-size:.95rem;color:var(--ink);letter-spacing:-.02em;text-align:right}
@@ -392,7 +392,6 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
   </main>
 </div>
 
-<!-- DRAWER -->
 <div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
 <div class="drawer" id="drawer">
   <div class="dh">
@@ -406,7 +405,6 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
   <div class="df" id="drawerFooter"></div>
 </div>
 
-<!-- NEW ORDER MODAL -->
 <div class="overlay" id="newOrderOverlay">
   <div class="modal">
     <div class="mh">
@@ -487,7 +485,7 @@ firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 
-/* ROLES — must match team.html */
+/* ROLES */
 const ROLES={
   owner:{name:'Owner',permissions:['dashboard','orders','orders.create','orders.status','inquiries','shop','inventory','reviews','profile','billing','team','support']},
   manager:{name:'Manager',permissions:['dashboard','orders','orders.create','orders.status','inquiries','shop','inventory','reviews','profile','support']},
@@ -521,7 +519,7 @@ const STATUSES=['pending','confirmed','shipped','fulfilled','cancelled'];
 const toKES=v=>{if(v==null)return 0;if(typeof v==='number')return isFinite(v)?v:0;const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
 const esc=t=>{if(t==null)return'';const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
 const planName=p=>{if(!p)return'Basic';const m={basic:'Basic',standard:'Standard',complete_branding:'Complete Branding',complete_branding_800:'Complete Branding',premium:'Premium'};return m[String(p).toLowerCase()]||p.charAt(0).toUpperCase()+p.slice(1)};
-const ago=ts=>{if(!ts)return'';const s=Math.floor((Date.now()-new Date(ts).getTime())/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';const d=Math.floor(h/24);if(d<7)return d+'d ago':Math.floor(d/7)+'w ago'};
+const ago=ts=>{if(!ts)return'';const s=Math.floor((Date.now()-new Date(ts).getTime())/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';const d=Math.floor(h/24);if(d<7)return d+'d ago';return Math.floor(d/7)+'w ago'};
 const statClass=s=>{const x=(s||'').toLowerCase();if(['delivered','fulfilled','completed'].includes(x))return'delivered';if(x==='shipped')return'shipped';if(x==='confirmed')return'confirmed';if(x==='processing')return'processing';if(['cancelled','rejected'].includes(x))return'cancelled';if(x==='ready')return'ready';return'pending'};
 const money=(n,cur='KES')=>cur+' '+toKES(n).toLocaleString();
 const shortId=id=>'#'+(id||'').replace(/[^A-Za-z0-9]/g,'').slice(-6).toUpperCase();
@@ -557,86 +555,191 @@ window.doSignIn=async e=>{
 };
 window.doSignOut=async()=>{if(!confirm('Sign out?'))return;detach();await auth.signOut();toast('Signed out','inf')};
 
-/* GATE — resolve business from owned OR assigned */
+/* ============================================================
+   GATE — Owner access is checked FIRST and via 4 signals:
+     1. brandinn_subdomains[slug].uid === myUid
+     2. brandinn_subdomains[slug].email === myEmail
+     3. brandinn_users[uid].subdomain === slug
+     4. brandinn_users[uid].businessName matches a subdomain name
+   Admins bypass everything. Assignments are the fallback.
+   ============================================================ */
 async function gateAndLoad(){
   const load=document.getElementById('loading'),ct=document.getElementById('content'),bl=document.getElementById('blocked');
   load.style.display='block';ct.style.display='none';bl.style.display='none';
+
   try{
-    const myUid=user.uid,myEmail=(user.email||'').toLowerCase();
+    const myUid=user.uid;
+    const myEmail=(user.email||'').toLowerCase();
     let resolved=null;
 
-    // 1. Owned business
-    const userSnap=await db.ref('brandinn_users/'+myUid).once('value');
-    const userRec=userSnap.val();
-    if(userRec && (userRec.subdomain || userRec.businessName)){
-      const slug=userRec.subdomain;
-      let subRec=null;
-      if(slug){subRec=(await db.ref('brandinn_subdomains/'+slug).once('value')).val();}
-      resolved={
-        slug: slug||myUid,
-        uid: myUid,
-        role: 'owner',
-        permissions: ROLES.owner.permissions,
-        businessName: userRec.businessName || (subRec && (subRec.businessName||subRec.name)) || 'My Business',
-        plan: (subRec && subRec.plan) || userRec.plan || 'basic',
-        status: (subRec && subRec.status) || userRec.status || 'active',
-        logo: (subRec && subRec.logo) || '',
-        email: userRec.email || myEmail,
-        suspensionReason: (subRec && subRec.suspensionReason) || ''
-      };
-    }
+    /* 1. ADMIN */
+    let isAdmin=false;
+    try{
+      isAdmin=((await db.ref('admins/'+myUid).once('value')).val()===true);
+    }catch(e){/* ignore */}
 
-    // 2. If not owner, check assignments
-    if(!resolved){
-      const assignSnap=await db.ref('user_assignments/'+myUid).once('value');
-      const assignList=assignSnap.val()||{};
-      const active=Object.entries(assignList).filter(([,a])=>a&&a.active!==false);
-      if(!active.length){
-        showBlocked('no-access','No Business Assigned','You don\'t have any businesses assigned to you yet.');
-        return;
+    // Load everything we might need in parallel
+    const [subsSnap, myUserSnap] = await Promise.all([
+      db.ref('brandinn_subdomains').once('value').catch(()=>null),
+      db.ref('brandinn_users/'+myUid).once('value').catch(()=>null)
+    ]);
+    const subsData = (subsSnap && subsSnap.val()) || {};
+    const myUserRec = (myUserSnap && myUserSnap.val()) || null;
+    const urlSlug = new URLSearchParams(location.search).get('slug');
+
+    if(isAdmin){
+      const firstSlug = (urlSlug && subsData[urlSlug]) ? urlSlug : Object.keys(subsData)[0];
+      if(firstSlug){
+        const b = subsData[firstSlug] || {};
+        resolved={
+          slug: firstSlug,
+          uid: b.uid || myUid,
+          role: 'owner',
+          permissions: ROLES.owner.permissions,
+          businessName: b.businessName || b.name || firstSlug,
+          plan: b.plan || 'basic',
+          status: b.status || 'active',
+          logo: b.logo || '',
+          email: b.email || myEmail,
+          suspensionReason: b.suspensionReason || '',
+          isAdmin: true
+        };
+        console.log('[Gate] ADMIN →', firstSlug);
       }
-      // Pick from URL ?slug= or first
-      const urlSlug=new URLSearchParams(location.search).get('slug');
-      const [slug, a]=active.find(([s])=>s===urlSlug)||active[0];
-      const subRec=(await db.ref('brandinn_subdomains/'+slug).once('value')).val()||{};
-      resolved={
-        slug,
-        uid: subRec.uid || myUid,
-        role: a.role||'operator',
-        permissions: Array.isArray(a.permissions)?a.permissions:(ROLES[a.role]?.permissions||ROLES.operator.permissions),
-        businessName: subRec.businessName||subRec.name||slug,
-        plan: subRec.plan||'basic',
-        status: subRec.status||'active',
-        logo: subRec.logo||'',
-        email: subRec.email||'',
-        suspensionReason: subRec.suspensionReason||''
-      };
     }
 
-    if((resolved.status||'').toLowerCase()==='suspended'){
-      showBlocked('suspended','Business Suspended',resolved.suspensionReason||'This business is currently suspended.');
+    /* 2. OWNER — scan subdomains for any matching signal */
+    if(!resolved){
+      let matched=null;
+
+      // Priority pass: exact URL slug if it matches me
+      const slugs = urlSlug && subsData[urlSlug]
+        ? [urlSlug, ...Object.keys(subsData).filter(s=>s!==urlSlug)]
+        : Object.keys(subsData);
+
+      for(const slug of slugs){
+        const b = subsData[slug];
+        if(!b || typeof b!=='object') continue;
+
+        const ownerUid   = b.uid || b.userId || '';
+        const ownerEmail = (b.email || b.userEmail || '').toLowerCase();
+        const matchByUid   = ownerUid && ownerUid===myUid;
+        const matchByEmail = ownerEmail && ownerEmail===myEmail;
+        const matchByUserRec = myUserRec && (
+          myUserRec.subdomain === slug ||
+          (myUserRec.businessName && (myUserRec.businessName === b.businessName || myUserRec.businessName === b.name))
+        );
+
+        if(matchByUid || matchByEmail || matchByUserRec){
+          matched={slug,b};
+          console.log('[Gate] owner match:', slug, {
+            byUid: matchByUid, byEmail: matchByEmail, byUserRec: matchByUserRec
+          });
+          break;
+        }
+      }
+
+      // Last-ditch: brandinn_users.subdomain tells us directly
+      if(!matched && myUserRec && myUserRec.subdomain && subsData[myUserRec.subdomain]){
+        matched={slug:myUserRec.subdomain, b:subsData[myUserRec.subdomain]};
+        console.log('[Gate] owner match via brandinn_users.subdomain:', myUserRec.subdomain);
+      }
+
+      if(matched){
+        const {slug,b}=matched;
+        resolved={
+          slug,
+          uid: b.uid || myUid,
+          role: 'owner',
+          permissions: ROLES.owner.permissions,
+          businessName: b.businessName || b.name || slug,
+          plan: b.plan || 'basic',
+          status: b.status || 'active',
+          logo: b.logo || '',
+          email: b.email || myEmail,
+          suspensionReason: b.suspensionReason || ''
+        };
+        console.log('[Gate] OWNER →', slug);
+      }
+    }
+
+    /* 3. ASSIGNED STAFF */
+    if(!resolved){
+      let assignments={};
+      try{
+        assignments=(await db.ref('user_assignments/'+myUid).once('value')).val()||{};
+      }catch(e){/* ignore */}
+
+      const active=Object.entries(assignments).filter(([,a])=>a && a.active!==false);
+
+      if(active.length){
+        const pick=active.find(([s])=>s===urlSlug)||active[0];
+        const [slug,a]=pick;
+        const b=subsData[slug]||{};
+
+        resolved={
+          slug,
+          uid: b.uid||'',
+          role: a.role||'operator',
+          permissions: Array.isArray(a.permissions)
+            ? a.permissions
+            : (ROLES[a.role]?.permissions || ROLES.operator.permissions),
+          businessName: b.businessName||b.name||slug,
+          plan: b.plan||'basic',
+          status: b.status||'active',
+          logo: b.logo||'',
+          email: b.email||'',
+          suspensionReason: b.suspensionReason||''
+        };
+        console.log('[Gate] ASSIGNED →', slug, '·', resolved.role);
+      }
+    }
+
+    /* 4. NOTHING */
+    if(!resolved){
+      showBlocked('no-access','No Business Found',
+        'Your account isn\'t linked to a business yet. If you were recently set up, contact business.brandinn@gmail.com so we can verify your access.');
       return;
     }
 
+    /* Suspended (admins bypass) */
+    if(!resolved.isAdmin && (resolved.status||'').toLowerCase()==='suspended'){
+      showBlocked('suspended','Business Suspended',
+        resolved.suspensionReason||'This business is currently suspended.');
+      return;
+    }
+
+    /* GO */
     currentBusiness=resolved;
     currentSlug=resolved.slug;
     currentRole=resolved.role;
     currentPerms=resolved.permissions;
 
+    console.log('[Gate] FINAL:', {
+      slug: currentSlug,
+      role: currentRole,
+      isAdmin: !!resolved.isAdmin,
+      perms: currentPerms.length
+    });
+
     applyPermissions();
     renderBizChip();
-    load.style.display='none';ct.style.display='block';
+    load.style.display='none';
+    ct.style.display='block';
     renderPage();
     attachOrders();
     attachProducts();
-  }catch(e){console.error(e);showBlocked('error','Connection Error','Could not load orders. Please refresh.')}
+  }catch(e){
+    console.error('[Gate] FATAL:',e);
+    showBlocked('error','Connection Error','Could not load orders. Please refresh.');
+  }
 }
 
 /* HIDE UNAUTHORIZED SIDEBAR LINKS */
 function applyPermissions(){
   document.querySelectorAll('[data-perm]').forEach(el=>{
     const perm=el.dataset.perm;
-    if(!hasPermission(perm))el.style.display='none';
+    el.style.display=hasPermission(perm)?'':'none';
   });
 }
 
@@ -744,7 +847,7 @@ function renderStatusTabs(){
 }
 window.setStatusFilter=s=>{filter.status=s;renderStatusTabs();renderOrders()};
 
-/* ORDERS — read from brandinn_orders/{slug} */
+/* ORDERS */
 function attachOrders(){
   detachOrders();
   if(!currentSlug){console.warn('[Orders] no slug');return}
@@ -761,7 +864,6 @@ function attachOrders(){
   };
   ordersRef.on('value',ordersListener,err=>{
     console.error('[Orders] listener error:',err);
-    toast('Failed to load orders','err');
   });
 }
 function detachOrders(){
@@ -769,11 +871,12 @@ function detachOrders(){
   ordersRef=null;ordersListener=null;
 }
 
-/* PRODUCTS — for the New Order modal */
+/* PRODUCTS */
 function attachProducts(){
   detachProducts();
-  if(!currentBusiness||!currentBusiness.uid){console.warn('[Orders] no business uid for products');return}
-  productsRef=db.ref('brandinn_users/'+currentBusiness.uid+'/pageData/products');
+  const ownerUid=currentBusiness&&currentBusiness.uid;
+  if(!ownerUid){console.warn('[Orders] no owner uid for products');return}
+  productsRef=db.ref('brandinn_users/'+ownerUid+'/pageData/products');
   productsListener=snap=>{
     const raw=snap.val();
     if(!raw)products=[];
@@ -791,7 +894,7 @@ function detachProducts(){
 
 function detach(){detachOrders();detachProducts()}
 
-/* FILTER + SORT */
+/* FILTER */
 function onFilter(){
   filter.q=(document.getElementById('fSearch').value||'').toLowerCase().trim();
   filter.source=document.getElementById('fSource').value||'all';
@@ -804,7 +907,6 @@ function startOfToday(){const d=new Date();return new Date(d.getFullYear(),d.get
 function filteredOrders(){
   let list=orders.slice();
 
-  // Quick tab
   if(filter.quick==='mine'){
     const t0=startOfToday();
     list=list.filter(o=>o.createdBy===user.uid&&(o.createdAt||0)>=t0);
@@ -834,7 +936,13 @@ function filteredOrders(){
 function sourceBadge(o){
   const src=o.source||'web';
   const icons={web:'fa-globe',operator:'fa-user-tie',whatsapp:'fa-whatsapp',phone:'fa-phone',other:'fa-tag'};
-  const labels={web:'Web',operator:o.createdByName?'Operator · '+o.createdByName:'Operator',whatsapp:'WhatsApp',phone:'Phone',other:'Other'};
+  const labels={
+    web:'Web',
+    operator:o.createdByName?'Operator · '+o.createdByName:'Operator',
+    whatsapp:'WhatsApp',
+    phone:'Phone',
+    other:'Other'
+  };
   const cls=['web','operator','whatsapp','phone'].includes(src)?src:'other';
   return `<span class="src-badge ${cls}"><i class="fas ${icons[src]||'fa-tag'}"></i>${esc(labels[src]||src)}</span>`;
 }
@@ -859,7 +967,7 @@ function renderOrders(){
       <span class="o-id">${esc(shortId(o.orderId))}</span>
       <div class="o-cust">
         <div class="nm">${esc(o.customerName||'Customer')}</div>
-        <div class="ph">${esc(o.customerPhone||o.customerEmail||'—')} · ${sourceBadge(o)}</div>
+        <div class="ph">${esc(o.customerPhone||o.customerEmail||'—')} ${sourceBadge(o)}</div>
       </div>
       <span class="o-items col-hide">${itemCount} item${itemCount===1?'':'s'}</span>
       <span class="o-date col-hide">${ago(o.createdAt)}</span>
@@ -927,7 +1035,6 @@ function drawerBodyHTML(o){
   const cur=o.currency||'KSh';
   const st=(o.status||'pending').toLowerCase();
   const dateStr=o.createdAt?new Date(o.createdAt).toLocaleString('en-KE',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
-  const src=o.source||'web';
 
   return `
     <div class="dsec">
@@ -1010,15 +1117,13 @@ window.updateOrderStatus=async(id,status)=>{
   }
 };
 
-/* ============ NEW ORDER ============ */
-
+/* NEW ORDER */
 window.openNewOrder=()=>{
   if(!hasPermission('orders.create')){toast('You don\'t have permission to create orders','err');return}
   cart=[];
   selectedOrderType='takeaway';
   selectedPayment='mpesa';
 
-  // Reset UI
   document.getElementById('noName').value='';
   document.getElementById('noPhone').value='';
   document.getElementById('noNotes').value='';
@@ -1066,7 +1171,7 @@ function renderProductList(){
       <div class="pi-img">${img?`<img src="${esc(img)}" onerror="this.parentNode.innerHTML='<i class=\\'fas fa-box\\'></i>'">`:'<i class="fas fa-box"></i>'}</div>
       <div class="pi-info">
         <div class="pi-name">${esc(name)}</div>
-        <div class="pi-price">${money(price,p.currency||'KES')}</div>
+        <div class="pi-price">${money(price)}</div>
       </div>
       <div class="pi-add"><i class="fas fa-plus"></i></div>
     </div>`;
@@ -1076,16 +1181,14 @@ function renderProductList(){
 window.addToCart=id=>{
   const p=productsById[id];if(!p)return;
   const existing=cart.find(c=>c.productId===id);
-  if(existing){existing.qty++;}
-  else{
-    cart.push({
-      productId:id,
-      name:p.name||p.title||'Item',
-      price:toKES(p.price),
-      qty:1,
-      img:p.img||p.image||''
-    });
-  }
+  if(existing)existing.qty++;
+  else cart.push({
+    productId:id,
+    name:p.name||p.title||'Item',
+    price:toKES(p.price),
+    qty:1,
+    img:p.img||p.image||''
+  });
   renderCart();
 };
 
@@ -1093,11 +1196,6 @@ window.updateCartQty=(id,delta)=>{
   const item=cart.find(c=>c.productId===id);if(!item)return;
   item.qty+=delta;
   if(item.qty<=0)cart=cart.filter(c=>c.productId!==id);
-  renderCart();
-};
-
-window.removeCartItem=id=>{
-  cart=cart.filter(c=>c.productId!==id);
   renderCart();
 };
 
@@ -1127,8 +1225,8 @@ function renderCart(){
   `).join('');
 
   const subtotal=cart.reduce((s,c)=>s+c.price*c.qty,0);
-  const subEl=document.getElementById('ctSubtotal');if(subEl)subEl.textContent=money(subtotal);
-  const totEl=document.getElementById('ctTotal');if(totEl)totEl.textContent=money(subtotal);
+  document.getElementById('ctSubtotal').textContent=money(subtotal);
+  document.getElementById('ctTotal').textContent=money(subtotal);
   if(totals)totals.style.display='block';
 }
 
@@ -1143,10 +1241,10 @@ window.saveNewOrder=async()=>{
   const phone=document.getElementById('noPhone').value.trim();
   const notes=document.getElementById('noNotes').value.trim();
   const subtotal=cart.reduce((s,c)=>s+c.price*c.qty,0);
-  const total=subtotal;
 
   const now=Date.now();
   const orderId='ord_'+now.toString(36)+Math.random().toString(36).slice(2,5);
+
   const orderRecord={
     orderId,
     createdAt:now,
@@ -1165,12 +1263,12 @@ window.saveNewOrder=async()=>{
     })),
     subtotal,
     shipping:0,
-    total,
+    total:subtotal,
     paymentMethod:selectedPayment,
     paymentStatus:selectedPayment==='cash'?'paid':'unpaid',
     orderType:selectedOrderType,
     notes,
-    status:'confirmed',        // operator-created orders start confirmed
+    status:'confirmed',
     source:'operator',
     createdBy:user.uid,
     createdByName:user.displayName||user.email||'Operator'
