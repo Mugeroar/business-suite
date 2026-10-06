@@ -556,12 +556,14 @@ window.doSignIn=async e=>{
 window.doSignOut=async()=>{if(!confirm('Sign out?'))return;detach();await auth.signOut();toast('Signed out','inf')};
 
 /* ============================================================
-   GATE — Owner access is checked FIRST and via 4 signals:
-     1. brandinn_subdomains[slug].uid === myUid
-     2. brandinn_subdomains[slug].email === myEmail
-     3. brandinn_users[uid].subdomain === slug
-     4. brandinn_users[uid].businessName matches a subdomain name
-   Admins bypass everything. Assignments are the fallback.
+   GATE — resolves the current user to a business using, in order:
+     1. admins/{uid} === true → treat as admin
+     2. brandinn_subdomains[slug].uid   === myUid
+     3. brandinn_subdomains[slug].email === myEmail
+     4. brandinn_users/{uid}.subdomain  === slug
+     5. brandinn_users/{uid}.businessName matches a subdomain name
+     6. user_assignments/{uid}/{slug}    (active !== false)
+     7. business_staff/{slug}/{uid}      (active !== false)
    ============================================================ */
 async function gateAndLoad(){
   const load=document.getElementById('loading'),ct=document.getElementById('content'),bl=document.getElementById('blocked');
@@ -608,11 +610,10 @@ async function gateAndLoad(){
       }
     }
 
-    /* 2. OWNER — scan subdomains for any matching signal */
+    /* 2–5. OWNER — scan subdomains for any matching signal */
     if(!resolved){
       let matched=null;
 
-      // Priority pass: exact URL slug if it matches me
       const slugs = urlSlug && subsData[urlSlug]
         ? [urlSlug, ...Object.keys(subsData).filter(s=>s!==urlSlug)]
         : Object.keys(subsData);
@@ -663,12 +664,30 @@ async function gateAndLoad(){
       }
     }
 
-    /* 3. ASSIGNED STAFF */
+    /* 6–7. ASSIGNED STAFF — check user_assignments AND business_staff */
     if(!resolved){
       let assignments={};
       try{
         assignments=(await db.ref('user_assignments/'+myUid).once('value')).val()||{};
       }catch(e){/* ignore */}
+
+      // Fallback: scan business_staff/{slug}/{uid} across all subdomains
+      if(Object.keys(assignments).length===0){
+        for(const slug of Object.keys(subsData)){
+          try{
+            const s=(await db.ref('business_staff/'+slug+'/'+myUid).once('value')).val();
+            if(s && s.active!==false){
+              assignments[slug]={
+                role: s.role||'operator',
+                permissions: Array.isArray(s.permissions)?s.permissions:null,
+                active: s.active!==false
+              };
+              console.log('[Gate] business_staff match:', slug);
+              break;
+            }
+          }catch(e){/* ignore */}
+        }
+      }
 
       const active=Object.entries(assignments).filter(([,a])=>a && a.active!==false);
 
@@ -695,7 +714,7 @@ async function gateAndLoad(){
       }
     }
 
-    /* 4. NOTHING */
+    /* 8. NOTHING */
     if(!resolved){
       showBlocked('no-access','No Business Found',
         'Your account isn\'t linked to a business yet. If you were recently set up, contact business.brandinn@gmail.com so we can verify your access.');
@@ -721,6 +740,29 @@ async function gateAndLoad(){
       isAdmin: !!resolved.isAdmin,
       perms: currentPerms.length
     });
+
+    /* EXPLICIT ASSIGNMENT CHECK — refuse if not truly assigned to this slug */
+    if(!resolved.isAdmin && currentRole!=='owner'){
+      try{
+        const [assignSnap, staffSnap] = await Promise.all([
+          db.ref('user_assignments/'+myUid+'/'+currentSlug).once('value').catch(()=>null),
+          db.ref('business_staff/'+currentSlug+'/'+myUid).once('value').catch(()=>null)
+        ]);
+        const a = assignSnap && assignSnap.val();
+        const s = staffSnap && staffSnap.val();
+        const assignmentActive = a && a.active !== false;
+        const staffActive      = s && s.active !== false;
+
+        if(!assignmentActive && !staffActive){
+          console.warn('[Gate] No active assignment for', currentSlug);
+          showBlocked('no-access','Not assigned to this business',
+            'Your account is not an active operator for "'+currentSlug+'". Ask the owner to invite you.');
+          return;
+        }
+      }catch(e){
+        console.warn('[Gate] assignment check failed, proceeding:', e);
+      }
+    }
 
     applyPermissions();
     renderBizChip();
@@ -851,11 +893,23 @@ window.setStatusFilter=s=>{filter.status=s;renderStatusTabs();renderOrders()};
 function attachOrders(){
   detachOrders();
   if(!currentSlug){console.warn('[Orders] no slug');return}
+
+  console.log('[Orders] listening as', {
+    uid: user.uid,
+    email: user.email,
+    slug: currentSlug,
+    role: currentRole,
+    isAdmin: !!currentBusiness.isAdmin,
+    path: 'brandinn_orders/'+currentSlug
+  });
+
   ordersRef=db.ref('brandinn_orders/'+currentSlug);
   ordersListener=snap=>{
     const data=snap.val()||{};
-    orders=Object.entries(data).map(([id,o])=>({orderId:o.orderId||id,...o}));
+    // FIX: keep orderId from data if present, else use the DB key
+    orders=Object.entries(data).map(([id,o])=>({ ...o, orderId: o.orderId || id }));
     orders.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    console.log('[Orders] loaded', orders.length, 'orders');
     updateStats();
     updateQuickCounts();
     renderStatusTabs();
@@ -863,7 +917,13 @@ function attachOrders(){
     if(openOrderId)refreshOpenDrawer();
   };
   ordersRef.on('value',ordersListener,err=>{
-    console.error('[Orders] listener error:',err);
+    console.error('[Orders] listener error:', err.code, err.message);
+    toast('Cannot load orders: '+err.code,'err');
+    // Show a friendly empty state inside the list
+    const el=document.getElementById('ordersList');
+    if(el){
+      el.innerHTML=`<div class="eb"><i class="fas fa-lock" style="color:var(--dan)"></i><h3>Cannot load orders</h3><p>${esc(err.message||'Permission denied')}</p></div>`;
+    }
   });
 }
 function detachOrders(){
@@ -1113,7 +1173,7 @@ window.updateOrderStatus=async(id,status)=>{
     });
     toast('Order marked '+status,'suc');
   }catch(err){
-    console.error(err);toast('Update failed','err');
+    console.error(err);toast('Update failed: '+(err.message||'unknown'),'err');
   }
 };
 
