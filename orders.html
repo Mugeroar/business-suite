@@ -523,7 +523,7 @@ const ago=ts=>{if(!ts)return'';const s=Math.floor((Date.now()-new Date(ts).getTi
 const statClass=s=>{const x=(s||'').toLowerCase();if(['delivered','fulfilled','completed'].includes(x))return'delivered';if(x==='shipped')return'shipped';if(x==='confirmed')return'confirmed';if(x==='processing')return'processing';if(['cancelled','rejected'].includes(x))return'cancelled';if(x==='ready')return'ready';return'pending'};
 const money=(n,cur='KES')=>cur+' '+toKES(n).toLocaleString();
 const shortId=id=>'#'+(id||'').replace(/[^A-Za-z0-9]/g,'').slice(-6).toUpperCase();
-const toast=(msg,type='inf')=>{const ic={suc:'check-circle',err:'exclamation-circle',inf:'info-circle'};const el=document.createElement('div');el.className='tst '+type;el.innerHTML=`<i class="fas fa-${ic[type]}"></i><span>${esc(msg)}</span>`;document.getElementById('toasts').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},3500)};
+const toast=(msg,type='inf')=>{const ic={suc:'check-circle',err:'exclamation-circle',inf:'info-circle'};const el=document.createElement('div');el.className='tst '+type;el.innerHTML=`<i class="fas fa-${ic[type]}"></i><span>${esc(msg)}</span>`;document.getElementById('toasts').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},4000)};
 
 function hasPermission(perm){
   if(currentRole==='owner')return true;
@@ -556,14 +556,16 @@ window.doSignIn=async e=>{
 window.doSignOut=async()=>{if(!confirm('Sign out?'))return;detach();await auth.signOut();toast('Signed out','inf')};
 
 /* ============================================================
-   GATE — resolves the current user to a business using, in order:
-     1. admins/{uid} === true → treat as admin
-     2. brandinn_subdomains[slug].uid   === myUid
-     3. brandinn_subdomains[slug].email === myEmail
-     4. brandinn_users/{uid}.subdomain  === slug
-     5. brandinn_users/{uid}.businessName matches a subdomain name
-     6. user_assignments/{uid}/{slug}    (active !== false)
-     7. business_staff/{slug}/{uid}      (active !== false)
+   GATE — resolves the signed-in user to a business.
+
+   Order of resolution (first match wins):
+     1. admins/{uid}                     → role: owner, isAdmin: true
+     2. brandinn_subdomains/{slug}.uid   → role: owner  (STRICT)
+     3. brandinn_subdomains/{slug}.email → role: owner  (STRICT)
+     4. user_assignments/{uid}/{slug}    → role from assignment
+     5. business_staff/{slug}/{uid}      → role from staff record
+
+   Anything else → blocked.
    ============================================================ */
 async function gateAndLoad(){
   const load=document.getElementById('loading'),ct=document.getElementById('content'),bl=document.getElementById('blocked');
@@ -580,14 +582,13 @@ async function gateAndLoad(){
       isAdmin=((await db.ref('admins/'+myUid).once('value')).val()===true);
     }catch(e){/* ignore */}
 
-    // Load everything we might need in parallel
-    const [subsSnap, myUserSnap] = await Promise.all([
-      db.ref('brandinn_subdomains').once('value').catch(()=>null),
-      db.ref('brandinn_users/'+myUid).once('value').catch(()=>null)
+    const [subsSnap] = await Promise.all([
+      db.ref('brandinn_subdomains').once('value').catch(()=>null)
     ]);
     const subsData = (subsSnap && subsSnap.val()) || {};
-    const myUserRec = (myUserSnap && myUserSnap.val()) || null;
     const urlSlug = new URLSearchParams(location.search).get('slug');
+
+    console.log('[Gate] start', { myUid, myEmail, urlSlug, isAdmin, subdomains: Object.keys(subsData) });
 
     if(isAdmin){
       const firstSlug = (urlSlug && subsData[urlSlug]) ? urlSlug : Object.keys(subsData)[0];
@@ -610,7 +611,7 @@ async function gateAndLoad(){
       }
     }
 
-    /* 2–5. OWNER — scan subdomains for any matching signal */
+    /* 2–3. OWNER — STRICT: uid or email on the subdomain only */
     if(!resolved){
       let matched=null;
 
@@ -626,24 +627,12 @@ async function gateAndLoad(){
         const ownerEmail = (b.email || b.userEmail || '').toLowerCase();
         const matchByUid   = ownerUid && ownerUid===myUid;
         const matchByEmail = ownerEmail && ownerEmail===myEmail;
-        const matchByUserRec = myUserRec && (
-          myUserRec.subdomain === slug ||
-          (myUserRec.businessName && (myUserRec.businessName === b.businessName || myUserRec.businessName === b.name))
-        );
 
-        if(matchByUid || matchByEmail || matchByUserRec){
+        if(matchByUid || matchByEmail){
           matched={slug,b};
-          console.log('[Gate] owner match:', slug, {
-            byUid: matchByUid, byEmail: matchByEmail, byUserRec: matchByUserRec
-          });
+          console.log('[Gate] owner match (strict):', slug, { byUid: matchByUid, byEmail: matchByEmail });
           break;
         }
-      }
-
-      // Last-ditch: brandinn_users.subdomain tells us directly
-      if(!matched && myUserRec && myUserRec.subdomain && subsData[myUserRec.subdomain]){
-        matched={slug:myUserRec.subdomain, b:subsData[myUserRec.subdomain]};
-        console.log('[Gate] owner match via brandinn_users.subdomain:', myUserRec.subdomain);
       }
 
       if(matched){
@@ -664,30 +653,14 @@ async function gateAndLoad(){
       }
     }
 
-    /* 6–7. ASSIGNED STAFF — check user_assignments AND business_staff */
+    /* 4. ASSIGNED STAFF — user_assignments/{uid}/{slug} */
     if(!resolved){
       let assignments={};
       try{
         assignments=(await db.ref('user_assignments/'+myUid).once('value')).val()||{};
       }catch(e){/* ignore */}
 
-      // Fallback: scan business_staff/{slug}/{uid} across all subdomains
-      if(Object.keys(assignments).length===0){
-        for(const slug of Object.keys(subsData)){
-          try{
-            const s=(await db.ref('business_staff/'+slug+'/'+myUid).once('value')).val();
-            if(s && s.active!==false){
-              assignments[slug]={
-                role: s.role||'operator',
-                permissions: Array.isArray(s.permissions)?s.permissions:null,
-                active: s.active!==false
-              };
-              console.log('[Gate] business_staff match:', slug);
-              break;
-            }
-          }catch(e){/* ignore */}
-        }
-      }
+      console.log('[Gate] user_assignments keys:', Object.keys(assignments));
 
       const active=Object.entries(assignments).filter(([,a])=>a && a.active!==false);
 
@@ -710,11 +683,39 @@ async function gateAndLoad(){
           email: b.email||'',
           suspensionReason: b.suspensionReason||''
         };
-        console.log('[Gate] ASSIGNED →', slug, '·', resolved.role);
+        console.log('[Gate] ASSIGNED (user_assignments) →', slug, '·', resolved.role);
       }
     }
 
-    /* 8. NOTHING */
+    /* 5. ASSIGNED STAFF — business_staff/{slug}/{uid} */
+    if(!resolved){
+      for(const slug of Object.keys(subsData)){
+        try{
+          const s=(await db.ref('business_staff/'+slug+'/'+myUid).once('value')).val();
+          if(s && s.active!==false){
+            const b=subsData[slug]||{};
+            resolved={
+              slug,
+              uid: b.uid||'',
+              role: s.role||'operator',
+              permissions: Array.isArray(s.permissions)
+                ? s.permissions
+                : (ROLES[s.role]?.permissions || ROLES.operator.permissions),
+              businessName: b.businessName||b.name||slug,
+              plan: b.plan||'basic',
+              status: b.status||'active',
+              logo: b.logo||'',
+              email: b.email||'',
+              suspensionReason: b.suspensionReason||''
+            };
+            console.log('[Gate] ASSIGNED (business_staff) →', slug, '·', resolved.role);
+            break;
+          }
+        }catch(e){/* ignore */}
+      }
+    }
+
+    /* 6. NOTHING */
     if(!resolved){
       showBlocked('no-access','No Business Found',
         'Your account isn\'t linked to a business yet. If you were recently set up, contact business.brandinn@gmail.com so we can verify your access.');
@@ -738,31 +739,8 @@ async function gateAndLoad(){
       slug: currentSlug,
       role: currentRole,
       isAdmin: !!resolved.isAdmin,
-      perms: currentPerms.length
+      perms: currentPerms
     });
-
-    /* EXPLICIT ASSIGNMENT CHECK — refuse if not truly assigned to this slug */
-    if(!resolved.isAdmin && currentRole!=='owner'){
-      try{
-        const [assignSnap, staffSnap] = await Promise.all([
-          db.ref('user_assignments/'+myUid+'/'+currentSlug).once('value').catch(()=>null),
-          db.ref('business_staff/'+currentSlug+'/'+myUid).once('value').catch(()=>null)
-        ]);
-        const a = assignSnap && assignSnap.val();
-        const s = staffSnap && staffSnap.val();
-        const assignmentActive = a && a.active !== false;
-        const staffActive      = s && s.active !== false;
-
-        if(!assignmentActive && !staffActive){
-          console.warn('[Gate] No active assignment for', currentSlug);
-          showBlocked('no-access','Not assigned to this business',
-            'Your account is not an active operator for "'+currentSlug+'". Ask the owner to invite you.');
-          return;
-        }
-      }catch(e){
-        console.warn('[Gate] assignment check failed, proceeding:', e);
-      }
-    }
 
     applyPermissions();
     renderBizChip();
@@ -906,7 +884,6 @@ function attachOrders(){
   ordersRef=db.ref('brandinn_orders/'+currentSlug);
   ordersListener=snap=>{
     const data=snap.val()||{};
-    // FIX: keep orderId from data if present, else use the DB key
     orders=Object.entries(data).map(([id,o])=>({ ...o, orderId: o.orderId || id }));
     orders.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
     console.log('[Orders] loaded', orders.length, 'orders');
@@ -919,10 +896,9 @@ function attachOrders(){
   ordersRef.on('value',ordersListener,err=>{
     console.error('[Orders] listener error:', err.code, err.message);
     toast('Cannot load orders: '+err.code,'err');
-    // Show a friendly empty state inside the list
     const el=document.getElementById('ordersList');
     if(el){
-      el.innerHTML=`<div class="eb"><i class="fas fa-lock" style="color:var(--dan)"></i><h3>Cannot load orders</h3><p>${esc(err.message||'Permission denied')}</p></div>`;
+      el.innerHTML=`<div class="eb"><i class="fas fa-lock" style="color:var(--dan)"></i><h3>Cannot load orders</h3><p>${esc(err.message||'Permission denied')}</p><p style="margin-top:.5rem;font-size:.75rem;">Code: ${esc(err.code||'unknown')}</p></div>`;
     }
   });
 }
@@ -944,6 +920,7 @@ function attachProducts(){
     else products=Object.values(raw).filter(Boolean);
     products=products.filter(p=>p&&(p.name||p.title)&&p.active!==false);
     productsById=Object.fromEntries(products.map(p=>[p.id,p]));
+    console.log('[Orders] loaded', products.length, 'products');
   };
   productsRef.on('value',productsListener,err=>console.error('[Orders] products error:',err));
 }
