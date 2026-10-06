@@ -41,11 +41,43 @@ header{position:fixed;top:0;left:0;right:0;height:var(--H);background:rgba(255,2
 .hl .lt .m{font-family:'Clash Display',sans-serif;font-size:1.15rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.4px}
 .hl .lt .s{font-size:.55rem;font-weight:700;color:var(--brand-d);letter-spacing:1.6px;text-transform:uppercase;margin-top:3px;font-family:'Satoshi',sans-serif}
 .hr{display:flex;align-items:center;gap:.7rem}
-.biz-chip{display:flex;align-items:center;gap:.55rem;padding:.35rem .8rem .35rem .4rem;background:#faf9f7;border:1px solid var(--bl);border-radius:100px;font-family:'Satoshi',sans-serif;font-size:.78rem;max-width:280px}
+
+/* BIZ CHIP */
+.biz-chip{display:flex;align-items:center;gap:.55rem;padding:.35rem .8rem .35rem .4rem;background:#faf9f7;border:1px solid var(--bl);border-radius:100px;font-family:'Satoshi',sans-serif;font-size:.78rem;max-width:300px;cursor:pointer;transition:all .2s;position:relative}
+.biz-chip:hover{border-color:var(--brand);background:#faf5ff}
+.biz-chip.readonly{cursor:default}
+.biz-chip.readonly:hover{border-color:var(--bl);background:#faf9f7}
 .biz-chip .av{width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;overflow:hidden}
 .biz-chip .av img{width:100%;height:100%;object-fit:cover}
 .biz-chip .nm{font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 .biz-chip .pl{font-size:.58rem;padding:.1rem .5rem;border-radius:20px;background:var(--brand-s);color:var(--brand-d);font-weight:700;text-transform:uppercase;letter-spacing:.3px;flex-shrink:0}
+.biz-chip .chev{font-size:.6rem;color:var(--t3);flex-shrink:0}
+.biz-chip:hover .chev{color:var(--brand)}
+.biz-chip .inv-bubble{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--dan);color:#fff;font-size:.55rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+
+/* BIZ DROPDOWN */
+.biz-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:300px;max-width:360px;background:#fff;border:1px solid var(--bl);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.15);padding:.5rem;display:none;z-index:50;max-height:420px;overflow-y:auto}
+.biz-menu.on{display:block;animation:up .2s ease}
+.biz-menu .sh{padding:.5rem .8rem .35rem;font-size:.6rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1px;font-family:'Satoshi',sans-serif}
+.biz-menu .it{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:10px;cursor:pointer;transition:background .15s;text-decoration:none;color:inherit}
+.biz-menu .it:hover{background:var(--brand-s)}
+.biz-menu .it.current{background:var(--brand-s);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.biz-menu .it .av{width:32px;height:32px;border-radius:9px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;overflow:hidden}
+.biz-menu .it .av img{width:100%;height:100%;object-fit:cover}
+.biz-menu .it .inf{flex:1;min-width:0}
+.biz-menu .it .nm{font-size:.8rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Satoshi',sans-serif}
+.biz-menu .it .rl{font-size:.62rem;color:var(--t3);font-family:'Satoshi',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-top:.1rem}
+.biz-menu .it .ck{color:var(--brand);font-size:.75rem;flex-shrink:0}
+.biz-menu .divider{height:1px;background:var(--bl);margin:.4rem .3rem}
+.biz-menu .foot-link{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:10px;cursor:pointer;text-decoration:none;color:var(--brand-d);font-family:'Satoshi',sans-serif;font-weight:700;font-size:.78rem;transition:background .15s}
+.biz-menu .foot-link:hover{background:var(--brand-s)}
+.biz-menu .invite-item{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;margin:.3rem .2rem;cursor:pointer;text-decoration:none;color:inherit;transition:all .15s}
+.biz-menu .invite-item:hover{background:#fef3c7}
+.biz-menu .invite-item .dot{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ca8a04);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0}
+.biz-menu .invite-item .inf{flex:1;min-width:0}
+.biz-menu .invite-item .nm{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.78rem;color:#78350f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.biz-menu .invite-item .rl{font-size:.6rem;color:#92400e;font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-top:.1rem}
+
 aside{position:fixed;top:var(--H);left:0;bottom:0;width:var(--S);background:#fff;border-right:1px solid var(--bl);padding:1.4rem .8rem;overflow-y:auto;z-index:8}
 .sec{margin-bottom:1.4rem}
 .lbl{font-size:.6rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1.2px;padding:0 .8rem;margin-bottom:.45rem;font-family:'Satoshi',sans-serif}
@@ -55,6 +87,9 @@ aside{position:fixed;top:var(--H);left:0;bottom:0;width:var(--S);background:#fff
 .sl:hover i{color:var(--brand)}
 .sl.on{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.3)}
 .sl.on i{color:#fff}
+.sl .bdg{margin-left:auto;font-size:.58rem;font-weight:700;padding:.1rem .45rem;border-radius:20px;background:rgba(0,0,0,.06);color:var(--t3);font-family:'Satoshi',sans-serif}
+.sl.on .bdg{background:rgba(255,255,255,.25);color:#fff}
+.sl .bdg.al{background:var(--dan);color:#fff}
 main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:100vh}
 .mi{max-width:1400px;margin:0 auto}
 .ph{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.4rem;gap:1rem;flex-wrap:wrap}
@@ -154,6 +189,7 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
     main{margin-left:0;padding:calc(var(--H) + 1rem) 1rem 3rem}
     .ph h1{font-size:1.4rem}
     .biz-chip .nm{max-width:80px}
+    .biz-menu{right:-20px;min-width:280px}
     .menu-toggle{display:flex!important}
     .fg.row{grid-template-columns:1fr}
     .modal{border-radius:20px}
@@ -172,9 +208,9 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
     <p class="sub">Manage your business from one place</p>
     <form id="sform" onsubmit="doSignIn(event)">
       <label>Email</label>
-      <input type="email" id="sEmail" placeholder="you@business.com" required autocomplete="email">
+      <input type="email" id="loginEmail" placeholder="you@business.com" required autocomplete="email">
       <label>Password</label>
-      <input type="password" id="sPass" placeholder="••••••••" required autocomplete="current-password">
+      <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password">
       <button type="submit" id="sBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
     </form>
     <div class="foot">
@@ -198,10 +234,15 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
         </a>
       </div>
       <div class="hr">
-        <div class="biz-chip" id="bizChip">
-          <div class="av" id="bizAv">B</div>
-          <span class="nm" id="bizNm">Loading…</span>
-          <span class="pl" id="bizPl" style="display:none;">—</span>
+        <div style="position:relative">
+          <div class="biz-chip readonly" id="bizChip" onclick="toggleBizMenu(event)">
+            <div class="av" id="bizAv">B</div>
+            <span class="nm" id="bizNm">Loading…</span>
+            <span class="pl" id="bizPl" style="display:none;">—</span>
+            <i class="fas fa-chevron-down chev" id="bizChev" style="display:none"></i>
+            <span class="inv-bubble" id="invBubble" style="display:none;">0</span>
+          </div>
+          <div class="biz-menu" id="bizMenu"></div>
         </div>
         <button class="b b-gh b-sm" onclick="doSignOut()"><i class="fas fa-sign-out-alt"></i> Out</button>
       </div>
@@ -223,6 +264,7 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
     </div>
     <div class="sec">
       <div class="lbl">Account</div>
+      <a href="/my-businesses.html" class="sl"><i class="fas fa-briefcase"></i>My Businesses<span class="bdg al" id="sbInvites" style="display:none">0</span></a>
       <a href="/billing.html" class="sl"><i class="fas fa-credit-card"></i>Billing</a>
       <a href="/team.html" class="sl"><i class="fas fa-users"></i>Team</a>
       <a href="mailto:business.brandinn@gmail.com" class="sl"><i class="fas fa-headset"></i>Support</a>
@@ -305,14 +347,27 @@ firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 
-/* STATE — single business, users-node storage */
+/* ROLES */
+const ROLES={
+  owner:{name:'Owner',permissions:['dashboard','orders','orders.create','orders.status','inquiries','shop','inventory','reviews','profile','billing','team','support']},
+  manager:{name:'Manager',permissions:['dashboard','orders','orders.create','orders.status','inquiries','shop','inventory','reviews','profile','support']},
+  operator:{name:'Operator',permissions:['dashboard','orders','orders.create','orders.status','inquiries','support']},
+  staff:{name:'Staff',permissions:['dashboard','orders','orders.status','inquiries','reviews','support']},
+  accountant:{name:'Accountant',permissions:['dashboard','billing','support']}
+};
+
+/* STATE */
 let user=null;
+let accessList=[];
+let pendingInvites=[];
 let currentBusiness=null;
 let currentSlug=null;
-let products=[];               // array of product objects
+let currentRole='owner';
+let currentPerms=[];
+let products=[];
 let shopSettings={};
-let productRef=null;
-let productListener=null;
+let pageDataRef=null;
+let pageDataListener=null;
 let filter={q:'',cat:'',status:'all'};
 
 /* HELPERS */
@@ -320,7 +375,13 @@ const toKES=v=>{if(v==null)return 0;if(typeof v==='number')return isFinite(v)?v:
 const esc=t=>{if(t==null)return'';const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
 const planName=p=>{if(!p)return'Basic';const m={basic:'Basic',standard:'Standard',complete_branding:'Complete Branding',complete_branding_800:'Complete Branding',premium:'Premium'};return m[String(p).toLowerCase()]||p.charAt(0).toUpperCase()+p.slice(1)};
 const genId=()=>'p_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const initials=n=>{if(!n)return'?';return String(n).trim().split(/\s+/).map(x=>x[0]).join('').toUpperCase().slice(0,2)};
 const toast=(msg,type='inf')=>{const ic={suc:'check-circle',err:'exclamation-circle',inf:'info-circle'};const el=document.createElement('div');el.className='tst '+type;el.innerHTML=`<i class="fas fa-${ic[type]}"></i><span>${esc(msg)}</span>`;document.getElementById('toasts').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},3500)};
+
+function hasPermission(perm){
+  if(currentRole==='owner')return true;
+  return currentPerms.includes(perm);
+}
 
 /* AUTH */
 auth.onAuthStateChanged(async u=>{
@@ -333,7 +394,7 @@ auth.onAuthStateChanged(async u=>{
 
 window.doSignIn=async e=>{
   e.preventDefault();
-  const btn=document.getElementById('sBtn'),em=document.getElementById('sEmail').value.trim(),pw=document.getElementById('sPass').value;
+  const btn=document.getElementById('sBtn'),em=document.getElementById('loginEmail').value.trim(),pw=document.getElementById('loginPass').value;
   if(!em||!pw){toast('Enter email and password','err');return}
   btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Signing in...';
   try{await auth.signInWithEmailAndPassword(em,pw);toast('Welcome back!','suc')}
@@ -347,81 +408,138 @@ window.doSignIn=async e=>{
 };
 window.doSignOut=async()=>{if(!confirm('Sign out?'))return;detach();await auth.signOut();toast('Signed out','inf')};
 
-/* GATE — find THE business for this user.
-   Primary source: brandinn_users/{uid}
-   Fallback:      brandinn_subdomains/{slug} matched by uid/email */
+/* ============================================================
+   GATE — accessList pattern (same as dashboard)
+   ============================================================ */
 async function gateAndLoad(){
   const load=document.getElementById('loading'),ct=document.getElementById('content'),bl=document.getElementById('blocked');
   load.style.display='block';ct.style.display='none';bl.style.display='none';
+
   try{
     const myUid=user.uid;
     const myEmail=(user.email||'').toLowerCase();
 
-    // 1. Try brandinn_users/{uid} first — this is the canonical business record.
-    const userSnap=await db.ref('brandinn_users/'+myUid).once('value');
-    const userRec=userSnap.val();
+    let isAdmin=false;
+    try{isAdmin=((await db.ref('admins/'+myUid).once('value')).val()===true)}catch(e){}
 
-    if(userRec && (userRec.subdomain || userRec.businessName)){
-      const slug=userRec.subdomain;
-      // Also fetch the subdomain entry for slug + status + pageData (fallback)
-      let subRec=null;
-      if(slug){
-        const subSnap=await db.ref('brandinn_subdomains/'+slug).once('value');
-        subRec=subSnap.val();
+    const [subsSnap, myUserSnap, assignSnap, invitesSnap] = await Promise.all([
+      db.ref('brandinn_subdomains').once('value').catch(()=>null),
+      db.ref('brandinn_users/'+myUid).once('value').catch(()=>null),
+      db.ref('user_assignments/'+myUid).once('value').catch(()=>null),
+      db.ref('staff_invites').once('value').catch(()=>null)
+    ]);
+
+    const subsData=(subsSnap&&subsSnap.val())||{};
+    const myUserRec=(myUserSnap&&myUserSnap.val())||null;
+    const assignments=(assignSnap&&assignSnap.val())||{};
+    const allInvites=(invitesSnap&&invitesSnap.val())||{};
+    const urlSlug=new URLSearchParams(location.search).get('slug');
+
+    accessList=[];
+
+    // Owned
+    for(const [slug,b] of Object.entries(subsData)){
+      if(!b||typeof b!=='object')continue;
+      const ownerUid=b.uid||b.userId||'';
+      const ownerEmail=(b.email||b.userEmail||'').toLowerCase();
+      const mUid=ownerUid&&ownerUid===myUid;
+      const mEmail=ownerEmail&&ownerEmail===myEmail;
+      const mUser=myUserRec&&(myUserRec.subdomain===slug||(myUserRec.businessName&&(myUserRec.businessName===b.businessName||myUserRec.businessName===b.name)));
+      if(mUid||mEmail||mUser){
+        accessList.push({
+          slug,
+          uid:b.uid||myUid,
+          name:b.businessName||b.name||slug,
+          logo:b.logo||'',
+          plan:b.plan||'basic',
+          status:b.status||'active',
+          role:'owner',
+          permissions:ROLES.owner.permissions,
+          suspensionReason:b.suspensionReason||''
+        });
       }
-      currentSlug=slug||myUid;
-      currentBusiness={
-        slug: currentSlug,
-        uid: myUid,
-        businessName: userRec.businessName || (subRec && (subRec.businessName||subRec.name)) || 'My Business',
-        name: userRec.businessName || 'My Business',
-        plan: (subRec && subRec.plan) || userRec.plan || 'basic',
-        status: (subRec && subRec.status) || userRec.status || 'active',
-        logo: (subRec && subRec.logo) || (userRec.pageData && userRec.pageData.business && userRec.pageData.business.logo) || '',
-        email: userRec.email || myEmail,
-        suspensionReason: (subRec && subRec.suspensionReason) || ''
-      };
-      console.log('[Shop] resolved from brandinn_users:',currentSlug,currentBusiness);
-    } else {
-      // 2. Fallback: scan brandinn_subdomains for a matching uid/email
-      const snap=await db.ref('brandinn_subdomains').once('value');
-      const data=snap.val()||{};
-      let mine=null;
-      for(const [slug,b] of Object.entries(data)){
-        if(!b||typeof b!=='object')continue;
-        const ownerUid=b.uid||b.userId||'';
-        const ownerEmail=(b.email||b.userEmail||'').toLowerCase();
-        if(ownerUid===myUid||(ownerEmail&&ownerEmail===myEmail)){mine={slug,...b};break}
-      }
-      if(!mine){
-        showBlocked('no-access','No Business Found','Your account isn\'t linked to a business yet.');
-        return;
-      }
-      currentSlug=mine.slug;
-      currentBusiness={
-        slug: mine.slug,
-        uid: mine.uid || myUid,
-        businessName: mine.businessName || mine.name || mine.slug,
-        name: mine.businessName || mine.name || mine.slug,
-        plan: mine.plan || 'basic',
-        status: mine.status || 'active',
-        logo: mine.logo || '',
-        email: mine.email || myEmail,
-        suspensionReason: mine.suspensionReason || ''
-      };
-      console.log('[Shop] resolved from brandinn_subdomains:',currentSlug,currentBusiness);
     }
 
-    if((currentBusiness.status||'').toLowerCase()==='suspended'){
-      showBlocked('suspended','Business Suspended',currentBusiness.suspensionReason||'Your business is currently suspended.');
+    // Assigned
+    for(const [slug,a] of Object.entries(assignments)){
+      if(!a||a.active===false)continue;
+      if(accessList.find(x=>x.slug===slug))continue;
+      const b=subsData[slug]||{};
+      accessList.push({
+        slug,
+        uid:b.uid||'',
+        name:b.businessName||b.name||slug,
+        logo:b.logo||'',
+        plan:b.plan||'basic',
+        status:b.status||'active',
+        role:a.role||'operator',
+        permissions:Array.isArray(a.permissions)?a.permissions:(ROLES[a.role]?.permissions||ROLES.operator.permissions),
+        suspensionReason:b.suspensionReason||'',
+        assignedAt:a.assignedAt||null,
+        assignedByName:a.assignedByName||null
+      });
+    }
+
+    // Admin fallback
+    if(isAdmin && !accessList.length){
+      const first=Object.keys(subsData)[0];
+      if(first){
+        const b=subsData[first]||{};
+        accessList.push({
+          slug:first, uid:b.uid||myUid, name:b.businessName||b.name||first,
+          logo:b.logo||'', plan:b.plan||'basic', status:b.status||'active',
+          role:'owner', permissions:ROLES.owner.permissions,
+          suspensionReason:b.suspensionReason||'', isAdmin:true
+        });
+      }
+    }
+
+    // Pending invites
+    pendingInvites=[];
+    for(const [id,i] of Object.entries(allInvites)){
+      if(!i||i.status!=='pending')continue;
+      if((i.invitedEmail||'').toLowerCase()!==myEmail)continue;
+      if(i.expiresAt && i.expiresAt<Date.now())continue;
+      pendingInvites.push({id,...i});
+    }
+
+    if(!accessList.length){
+      showBlocked('no-access','No Business Found',
+        'Your account isn\'t linked to any business yet. If you were recently invited, check your email or visit My Businesses.');
       return;
     }
 
-    renderBizChip();
+    const savedSlug=localStorage.getItem('brandinn_current_slug');
+    const pick=accessList.find(x=>x.slug===urlSlug)
+            || accessList.find(x=>x.slug===savedSlug)
+            || accessList[0];
+
+    currentBusiness=pick;
+    currentSlug=pick.slug;
+    currentRole=pick.role;
+    currentPerms=pick.permissions||[];
+
+    if(!pick.isAdmin && (pick.status||'').toLowerCase()==='suspended'){
+      showBlocked('suspended','Business Suspended',
+        pick.suspensionReason||'This business is currently suspended.');
+      return;
+    }
+
+    localStorage.setItem('brandinn_current_slug',currentSlug);
+
+    console.log('[Shop] current:',currentSlug,'·',currentRole,'| accessible:',accessList.length);
+
+    applyPermissions();
+    renderSwitcher();
+    renderPendingInvitesBadge();
     load.style.display='none';ct.style.display='block';
+
     renderPage();
     attachProducts();
-  }catch(e){console.error(e);showBlocked('error','Connection Error','Could not load your shop data. Please refresh.')}
+  }catch(e){
+    console.error('[Shop] gate error:',e);
+    showBlocked('error','Connection Error','Could not load your shop data. Please refresh.');
+  }
 }
 
 function showBlocked(kind,title,msg){
@@ -429,36 +547,128 @@ function showBlocked(kind,title,msg){
   document.getElementById('content').style.display='none';
   const bl=document.getElementById('blocked');bl.style.display='block';
   const icons={'no-access':'fa-lock big dan','suspended':'fa-pause-circle big','error':'fa-exclamation-triangle big dan'};
-  bl.innerHTML=`<div class="blocked"><i class="fas ${icons[kind]||'fa-store big'}"></i><h2>${esc(title)}</h2><p>${esc(msg)}</p><a href="mailto:business.brandinn@gmail.com" class="b b-pr"><i class="fas fa-envelope"></i> Contact Support</a></div>`;
+  bl.innerHTML=`<div class="blocked"><i class="fas ${icons[kind]||'fa-store big'}"></i><h2>${esc(title)}</h2><p>${esc(msg)}</p><a href="/my-businesses.html" class="b b-pr"><i class="fas fa-briefcase"></i> My Businesses</a></div>`;
 }
 
-function renderBizChip(){
+function applyPermissions(){
+  document.querySelectorAll('[data-perm]').forEach(el=>{
+    const perm=el.dataset.perm;
+    el.style.display=hasPermission(perm)?'':'none';
+  });
+}
+
+/* SWITCHER */
+function renderSwitcher(){
   const b=currentBusiness;if(!b)return;
-  const name=b.businessName||b.name||b.slug;
-  const logo=b.logo||'';
+  const canSwitch=accessList.length>1 || pendingInvites.length>0;
+  const chip=document.getElementById('bizChip');
+  const chev=document.getElementById('bizChev');
+
   const av=document.getElementById('bizAv');
-  if(logo){av.innerHTML=`<img src="${esc(logo)}" onerror="this.parentNode.textContent='${name.charAt(0).toUpperCase()}'">`}
-  else av.textContent=name.charAt(0).toUpperCase();
-  document.getElementById('bizNm').textContent=name;
-  const pl=document.getElementById('bizPl');pl.style.display='inline-block';
-  pl.textContent=planName(b.plan).toUpperCase();
+  if(b.logo){av.innerHTML=`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${b.name.charAt(0).toUpperCase()}'">`}
+  else av.textContent=(b.name||b.slug).charAt(0).toUpperCase();
+
+  document.getElementById('bizNm').textContent=b.name||b.slug;
+  const pl=document.getElementById('bizPl');
+  pl.style.display='inline-block';
+  pl.textContent=(ROLES[currentRole]?.name||currentRole).toUpperCase();
+
+  if(canSwitch){
+    chip.classList.remove('readonly');
+    chev.style.display='inline-block';
+  } else {
+    chip.classList.add('readonly');
+    chev.style.display='none';
+  }
+
+  renderBizMenu();
+}
+
+function renderBizMenu(){
+  const el=document.getElementById('bizMenu');if(!el)return;
+  const owned=accessList.filter(x=>x.role==='owner');
+  const assigned=accessList.filter(x=>x.role!=='owner');
+  let html='';
+
+  if(owned.length){html+=`<div class="sh">Businesses you own</div>`;html+=owned.map(b=>bizMenuItem(b)).join('')}
+  if(assigned.length){html+=`<div class="sh" style="margin-top:.3rem">Businesses you manage</div>`;html+=assigned.map(b=>bizMenuItem(b)).join('')}
+
+  if(pendingInvites.length){
+    html+=`<div class="divider"></div>`;
+    html+=`<div class="sh">Pending invites (${pendingInvites.length})</div>`;
+    html+=pendingInvites.slice(0,3).map(i=>`
+      <a class="invite-item" href="/my-businesses.html">
+        <div class="dot"><i class="fas fa-envelope"></i></div>
+        <div class="inf">
+          <div class="nm">${esc(i.businessName||i.slug)}</div>
+          <div class="rl">${esc(ROLES[i.role]?.name||i.role)}</div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  html+=`<div class="divider"></div>`;
+  html+=`<a class="foot-link" href="/my-businesses.html"><i class="fas fa-briefcase"></i> Manage my businesses</a>`;
+  el.innerHTML=html;
+}
+
+function bizMenuItem(b){
+  const isCurrent=b.slug===currentSlug;
+  return `<a class="it ${isCurrent?'current':''}" href="/shop.html?slug=${encodeURIComponent(b.slug)}" onclick="switchTo(event,'${esc(b.slug)}')">
+    <div class="av">${b.logo?`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${esc(initials(b.name))}'">`:esc(initials(b.name))}</div>
+    <div class="inf">
+      <div class="nm">${esc(b.name)}</div>
+      <div class="rl">${esc(ROLES[b.role]?.name||b.role)}</div>
+    </div>
+    ${isCurrent?`<i class="fas fa-check ck"></i>`:''}
+  </a>`;
+}
+
+window.switchTo=(e,slug)=>{localStorage.setItem('brandinn_current_slug',slug)};
+window.toggleBizMenu=e=>{
+  e.stopPropagation();
+  const chip=document.getElementById('bizChip');
+  if(chip.classList.contains('readonly'))return;
+  document.getElementById('bizMenu').classList.toggle('on');
+};
+
+document.addEventListener('click',e=>{
+  const wrap=document.getElementById('bizChip')?.parentNode;
+  if(wrap && !wrap.contains(e.target)){
+    document.getElementById('bizMenu').classList.remove('on');
+  }
+});
+
+function renderPendingInvitesBadge(){
+  const badge=document.getElementById('sbInvites');
+  if(badge){
+    if(pendingInvites.length){badge.style.display='inline-block';badge.textContent=pendingInvites.length;}
+    else badge.style.display='none';
+  }
+  const bubble=document.getElementById('invBubble');
+  if(bubble){
+    if(pendingInvites.length){bubble.style.display='flex';bubble.textContent=pendingInvites.length;}
+    else bubble.style.display='none';
+  }
 }
 
 /* PAGE */
 function renderPage(){
   const ct=document.getElementById('content');
+  const canEdit=hasPermission('shop') || currentRole==='owner';
+
   ct.innerHTML=`
     <div class="ph">
-      <div><h1>Shop Manager</h1><p>Manage products, stock & store settings</p></div>
+      <div><h1>Shop Manager</h1><p>Managing <strong>${esc(currentBusiness.name)}</strong></p></div>
       <div class="ph-a">
         <a href="https://brandinn-pages.vercel.app/p/${esc(currentSlug)}" target="_blank" class="b b-gh"><i class="fas fa-external-link-alt"></i> View Site</a>
-        <button class="b b-pr" onclick="openProdModal()"><i class="fas fa-plus"></i> Add Product</button>
+        ${canEdit?`<button class="b b-pr" onclick="openProdModal()"><i class="fas fa-plus"></i> Add Product</button>`:''}
       </div>
     </div>
 
     <div class="tabs">
       <button class="tab on" data-tab="products" onclick="switchTab('products')"><i class="fas fa-box"></i>Products</button>
-      <button class="tab" data-tab="settings" onclick="switchTab('settings')"><i class="fas fa-cog"></i>Store Settings</button>
+      ${canEdit?`<button class="tab" data-tab="settings" onclick="switchTab('settings')"><i class="fas fa-cog"></i>Store Settings</button>`:''}
     </div>
 
     <div id="tabProducts">
@@ -521,70 +731,63 @@ function renderPage(){
       </div>
     </div>
   `;
+  applyPermissions();
 }
 
-function switchTab(t){
+window.switchTab=t=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
   document.getElementById('tabProducts').style.display=t==='products'?'block':'none';
   document.getElementById('tabSettings').style.display=t==='settings'?'block':'none';
-}
+};
 
-/* PRODUCTS — read from brandinn_users/{uid}/pageData */
+/* ============================================================
+   PRODUCTS — read/write brandinn_users/{ownerUid}/pageData
+   Uses the OWNER's uid (from currentBusiness.uid), not user.uid,
+   so assigned staff edit the correct business record.
+   ============================================================ */
 function attachProducts(){
   detach();
-  productRef=db.ref('brandinn_users/'+user.uid+'/pageData');
+  const ownerUid=currentBusiness&&currentBusiness.uid;
+  if(!ownerUid){console.warn('[Shop] no owner uid');return}
 
-  console.log('[Shop] listening to:',productRef.toString());
+  pageDataRef=db.ref('brandinn_users/'+ownerUid+'/pageData');
+  console.log('[Shop] listening to:',pageDataRef.toString());
 
-  productListener=snap=>{
+  pageDataListener=snap=>{
     const data=snap.val()||{};
-    const rawProducts=data.products;
+    const raw=data.products;
 
-    console.log('[Shop] raw pageData.products:',rawProducts);
-
-    // Normalize: array OR object keyed by ID → array
-    if(!rawProducts){
-      products=[];
-    } else if(Array.isArray(rawProducts)){
-      products=rawProducts.filter(Boolean).map(p=>p&&typeof p==='object'?{...p}:null).filter(Boolean);
-    } else if(typeof rawProducts==='object'){
-      products=Object.entries(rawProducts)
-        .filter(([,p])=>p&&typeof p==='object')
-        .map(([id,p])=>({id:p.id||id,...p}));
-    } else {
-      products=[];
-    }
+    if(!raw){products=[]}
+    else if(Array.isArray(raw)){products=raw.filter(p=>p&&typeof p==='object')}
+    else if(typeof raw==='object'){products=Object.entries(raw).map(([id,p])=>({id:p.id||id,...p}))}
+    else products=[];
 
     products=products.filter(p=>p&&(p.name||p.title||p.price!=null));
     products.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
     shopSettings=data.shop||{};
 
-    console.log('[Shop] normalized products:',products.length,products);
+    console.log('[Shop] loaded',products.length,'products for',currentSlug);
 
     if(document.getElementById('prodGrid')){
       renderProducts();
       refreshCategories();
       loadSettings();
-    } else {
-      setTimeout(()=>{
-        if(document.getElementById('prodGrid')){
-          renderProducts();
-          refreshCategories();
-          loadSettings();
-        }
-      },100);
     }
   };
 
-  productRef.on('value',productListener,err=>{
-    console.error('[Shop] listener error:',err);
-    toast('Failed to load products','err');
+  pageDataRef.on('value',pageDataListener,err=>{
+    console.error('[Shop] listener error:',err.code,err.message);
+    toast('Failed to load products: '+(err.code||err.message),'err');
+    const grid=document.getElementById('prodGrid');
+    if(grid){
+      grid.innerHTML=`<div class="eb"><i class="fas fa-lock" style="color:var(--dan)"></i><h3>Cannot load products</h3><p>${esc(err.message||'Permission denied')}</p></div>`;
+    }
   });
 }
 
 function detach(){
-  if(productRef&&productListener){try{productRef.off('value',productListener)}catch(e){}}
-  productRef=null;productListener=null;
+  if(pageDataRef&&pageDataListener){try{pageDataRef.off('value',pageDataListener)}catch(e){}}
+  pageDataRef=null;pageDataListener=null;
 }
 
 function onFilter(){
@@ -603,9 +806,8 @@ function refreshCategories(){
 }
 
 function renderProducts(){
-  const grid=document.getElementById('prodGrid');
+  const grid=document.getElementById('prodGrid');if(!grid)return;
   const cnt=document.getElementById('countLbl');
-  if(!grid)return;
 
   let list=products.slice();
   if(filter.q)list=list.filter(p=>((p.name||p.title||'')+' '+(p.category||'')+' '+(p.desc||p.description||'')).toLowerCase().includes(filter.q));
@@ -654,6 +856,7 @@ function renderProducts(){
 }
 
 function openProdModal(id){
+  if(!hasPermission('shop') && currentRole!=='owner'){toast('You don\'t have permission to edit products','err');return}
   const editing=!!id;
   document.getElementById('prodModalTitle').innerHTML=editing?'<i class="fas fa-pen"></i> Edit Product':'<i class="fas fa-box"></i> Add Product';
   const f=document.getElementById('prodForm');f.reset();
@@ -685,9 +888,12 @@ function previewImg(){
   el.innerHTML=`<img src="${esc(url)}" onerror="this.parentNode.innerHTML='<i class=\\'fas fa-image\\'></i>'">`;
 }
 
-/* SAVE — writes to brandinn_users/{uid}/pageData/products (array) */
 async function saveProduct(e){
   e.preventDefault();
+  if(!hasPermission('shop') && currentRole!=='owner'){toast('You don\'t have permission to save products','err');return}
+  const ownerUid=currentBusiness&&currentBusiness.uid;
+  if(!ownerUid){toast('No business resolved','err');return}
+
   const btn=document.getElementById('saveBtn');
   const id=document.getElementById('pId').value;
   const name=document.getElementById('pName').value.trim();
@@ -712,37 +918,34 @@ async function saveProduct(e){
     updatedAt:Date.now()
   };
 
-  // Merge into local array
   const idx=products.findIndex(p=>p.id===productId);
-  if(idx>=0){
-    products[idx]={...products[idx],...prod};
-  } else {
-    prod.createdAt=Date.now();
-    products.push(prod);
-  }
+  if(idx>=0){products[idx]={...products[idx],...prod}}
+  else{prod.createdAt=Date.now();products.push(prod)}
 
   btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Saving…';
   try{
-    await db.ref('brandinn_users/'+user.uid+'/pageData/products').set(products);
+    await db.ref('brandinn_users/'+ownerUid+'/pageData/products').set(products);
     toast(idx>=0?'Product updated':'Product added','suc');
     closeProdModal();
   }catch(err){
-    console.error(err);
-    toast('Save failed: '+(err.message||'unknown'),'err');
+    console.error('[Shop] save error:',err);
+    toast('Save failed: '+(err.code||err.message),'err');
   }finally{
     btn.disabled=false;btn.innerHTML='<i class="fas fa-check"></i> Save';
   }
 }
 
 async function deleteProduct(id){
-  const p=products.find(x=>x.id===id);
-  if(!p)return;
+  if(!hasPermission('shop') && currentRole!=='owner'){toast('You don\'t have permission to delete products','err');return}
+  const ownerUid=currentBusiness&&currentBusiness.uid;
+  if(!ownerUid)return;
+  const p=products.find(x=>x.id===id);if(!p)return;
   if(!confirm(`Delete "${p.name||p.title||'this product'}"? This cannot be undone.`))return;
   products=products.filter(x=>x.id!==id);
   try{
-    await db.ref('brandinn_users/'+user.uid+'/pageData/products').set(products);
+    await db.ref('brandinn_users/'+ownerUid+'/pageData/products').set(products);
     toast('Product deleted','suc');
-  }catch(err){console.error(err);toast('Delete failed','err')}
+  }catch(err){console.error(err);toast('Delete failed: '+(err.code||err.message),'err')}
 }
 
 window.openProdModal=openProdModal;
@@ -752,23 +955,27 @@ window.deleteProduct=deleteProduct;
 window.saveProduct=saveProduct;
 window.previewImg=previewImg;
 window.onFilter=onFilter;
-window.switchTab=switchTab;
 
-/* SETTINGS — read/write brandinn_users/{uid}/pageData/shop */
+/* SETTINGS */
 function loadSettings(){
   const shop=shopSettings||{};
   const pms=Array.isArray(shop.paymentMethods)?shop.paymentMethods:['mpesa','cod'];
   document.querySelectorAll('#pmChips .chip').forEach(c=>c.classList.toggle('on',pms.includes(c.dataset.pm)));
-  document.getElementById('setPaybill').value=(shop.mpesa&&shop.mpesa.paybill)||'';
-  document.getElementById('setTill').value=(shop.mpesa&&shop.mpesa.till)||'';
-  document.getElementById('setAcc').value=(shop.mpesa&&shop.mpesa.account)||'';
-  document.getElementById('setFlat').value=(shop.shipping&&shop.shipping.flatRate)||0;
-  document.getElementById('setFree').value=(shop.shipping&&shop.shipping.freeAbove)||0;
-  document.getElementById('setEnabled').checked=shop.enabled!==false;
+  const el=id=>document.getElementById(id);
+  if(el('setPaybill'))el('setPaybill').value=(shop.mpesa&&shop.mpesa.paybill)||'';
+  if(el('setTill'))el('setTill').value=(shop.mpesa&&shop.mpesa.till)||'';
+  if(el('setAcc'))el('setAcc').value=(shop.mpesa&&shop.mpesa.account)||'';
+  if(el('setFlat'))el('setFlat').value=(shop.shipping&&shop.shipping.flatRate)||0;
+  if(el('setFree'))el('setFree').value=(shop.shipping&&shop.shipping.freeAbove)||0;
+  if(el('setEnabled'))el('setEnabled').checked=shop.enabled!==false;
 }
 function togglePM(el){el.classList.toggle('on')}
 
 async function saveSettings(){
+  if(!hasPermission('shop') && currentRole!=='owner'){toast('You don\'t have permission to save settings','err');return}
+  const ownerUid=currentBusiness&&currentBusiness.uid;
+  if(!ownerUid){toast('No business resolved','err');return}
+
   const btn=document.getElementById('setSave');
   const pms=[...document.querySelectorAll('#pmChips .chip.on')].map(c=>c.dataset.pm);
   const shop={
@@ -788,11 +995,10 @@ async function saveSettings(){
   };
   btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Saving…';
   try{
-    await db.ref('brandinn_users/'+user.uid+'/pageData/shop').set(shop);
+    await db.ref('brandinn_users/'+ownerUid+'/pageData/shop').set(shop);
     shopSettings=shop;
     toast('Settings saved','suc');
-    renderProducts(); // currency may have changed
-  }catch(err){console.error(err);toast('Save failed','err')}
+  }catch(err){console.error(err);toast('Save failed: '+(err.code||err.message),'err')}
   finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-check"></i> Save settings'}
 }
 
