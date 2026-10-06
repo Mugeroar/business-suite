@@ -47,11 +47,40 @@ header{position:fixed;top:0;left:0;right:0;height:var(--H);background:rgba(255,2
 .hr{display:flex;align-items:center;gap:.7rem}
 
 /* BIZ CHIP */
-.biz-chip{display:flex;align-items:center;gap:.55rem;padding:.35rem .8rem .35rem .4rem;background:#faf9f7;border:1px solid var(--bl);border-radius:100px;font-family:'Satoshi',sans-serif;font-size:.78rem;max-width:280px}
+.biz-chip{display:flex;align-items:center;gap:.55rem;padding:.35rem .8rem .35rem .4rem;background:#faf9f7;border:1px solid var(--bl);border-radius:100px;font-family:'Satoshi',sans-serif;font-size:.78rem;max-width:300px;cursor:pointer;transition:all .2s;position:relative}
+.biz-chip:hover{border-color:var(--brand);background:#faf5ff}
+.biz-chip.readonly{cursor:default}
+.biz-chip.readonly:hover{border-color:var(--bl);background:#faf9f7}
 .biz-chip .av{width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;overflow:hidden}
 .biz-chip .av img{width:100%;height:100%;object-fit:cover}
 .biz-chip .nm{font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 .biz-chip .pl{font-size:.58rem;padding:.1rem .5rem;border-radius:20px;background:var(--brand-s);color:var(--brand-d);font-weight:700;text-transform:uppercase;letter-spacing:.3px;flex-shrink:0}
+.biz-chip .chev{font-size:.6rem;color:var(--t3);flex-shrink:0}
+.biz-chip:hover .chev{color:var(--brand)}
+.biz-chip .inv-bubble{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--dan);color:#fff;font-size:.55rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+
+/* BIZ DROPDOWN */
+.biz-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:300px;max-width:360px;background:#fff;border:1px solid var(--bl);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.15);padding:.5rem;display:none;z-index:50;max-height:420px;overflow-y:auto}
+.biz-menu.on{display:block;animation:up .2s ease}
+.biz-menu .sh{padding:.5rem .8rem .35rem;font-size:.6rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1px;font-family:'Satoshi',sans-serif}
+.biz-menu .it{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:10px;cursor:pointer;transition:background .15s;text-decoration:none;color:inherit}
+.biz-menu .it:hover{background:var(--brand-s)}
+.biz-menu .it.current{background:var(--brand-s);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.biz-menu .it .av{width:32px;height:32px;border-radius:9px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;overflow:hidden}
+.biz-menu .it .av img{width:100%;height:100%;object-fit:cover}
+.biz-menu .it .inf{flex:1;min-width:0}
+.biz-menu .it .nm{font-size:.8rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Satoshi',sans-serif}
+.biz-menu .it .rl{font-size:.62rem;color:var(--t3);font-family:'Satoshi',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-top:.1rem}
+.biz-menu .it .ck{color:var(--brand);font-size:.75rem;flex-shrink:0}
+.biz-menu .divider{height:1px;background:var(--bl);margin:.4rem .3rem}
+.biz-menu .foot-link{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:10px;cursor:pointer;text-decoration:none;color:var(--brand-d);font-family:'Satoshi',sans-serif;font-weight:700;font-size:.78rem;transition:background .15s}
+.biz-menu .foot-link:hover{background:var(--brand-s)}
+.biz-menu .invite-item{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;margin:.3rem .2rem;cursor:pointer;text-decoration:none;color:inherit;transition:all .15s}
+.biz-menu .invite-item:hover{background:#fef3c7}
+.biz-menu .invite-item .dot{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ca8a04);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0}
+.biz-menu .invite-item .inf{flex:1;min-width:0}
+.biz-menu .invite-item .nm{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.78rem;color:#78350f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.biz-menu .invite-item .rl{font-size:.6rem;color:#92400e;font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-top:.1rem}
 
 /* SIDEBAR */
 aside{position:fixed;top:var(--H);left:0;bottom:0;width:var(--S);background:#fff;border-right:1px solid var(--bl);padding:1.4rem .8rem;overflow-y:auto;z-index:8}
@@ -81,8 +110,6 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
 .b-pr:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(124,58,237,.4)}
 .b-gh{background:transparent;border:1.5px solid var(--bl);color:var(--t2)}
 .b-gh:hover{border-color:var(--brand);color:var(--brand)}
-.b-dn{background:transparent;border:1.5px solid var(--dan);color:var(--dan)}
-.b-dn:hover{background:var(--dan);color:#fff}
 .b-sm{padding:.4rem .9rem;font-size:.7rem}
 .b:disabled{opacity:.6;cursor:not-allowed}
 
@@ -303,6 +330,7 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
     .st{padding:.9rem}
     .sv{font-size:1.15rem}
     .biz-chip .nm{max-width:80px}
+    .biz-menu{right:-20px;min-width:280px}
     .menu-toggle{display:flex!important}
     .drawer{width:100%}
     .fg.row{grid-template-columns:1fr}
@@ -322,9 +350,9 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
     <p class="sub">Manage your business from one place</p>
     <form id="sform" onsubmit="doSignIn(event)">
       <label>Email</label>
-      <input type="email" id="sEmail" placeholder="you@business.com" required autocomplete="email">
+      <input type="email" id="loginEmail" placeholder="you@business.com" required autocomplete="email">
       <label>Password</label>
-      <input type="password" id="sPass" placeholder="••••••••" required autocomplete="current-password">
+      <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password">
       <button type="submit" id="sBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
     </form>
     <div class="foot">
@@ -348,10 +376,15 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
         </a>
       </div>
       <div class="hr">
-        <div class="biz-chip" id="bizChip">
-          <div class="av" id="bizAv">B</div>
-          <span class="nm" id="bizNm">Loading…</span>
-          <span class="pl" id="bizPl" style="display:none;">—</span>
+        <div style="position:relative">
+          <div class="biz-chip readonly" id="bizChip" onclick="toggleBizMenu(event)">
+            <div class="av" id="bizAv">B</div>
+            <span class="nm" id="bizNm">Loading…</span>
+            <span class="pl" id="bizPl" style="display:none;">—</span>
+            <i class="fas fa-chevron-down chev" id="bizChev" style="display:none"></i>
+            <span class="inv-bubble" id="invBubble" style="display:none;">0</span>
+          </div>
+          <div class="biz-menu" id="bizMenu"></div>
         </div>
         <button class="b b-gh b-sm" onclick="doSignOut()"><i class="fas fa-sign-out-alt"></i> Out</button>
       </div>
@@ -374,6 +407,7 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
     </div>
     <div class="sec" data-perm-group="account">
       <div class="lbl">Account</div>
+      <a href="/my-businesses.html" class="sl"><i class="fas fa-briefcase"></i>My Businesses<span class="bdg al" id="sbInvites" style="display:none">0</span></a>
       <a href="/billing.html" class="sl" data-perm="billing"><i class="fas fa-credit-card"></i>Billing</a>
       <a href="/team.html" class="sl" data-perm="team"><i class="fas fa-users"></i>Team</a>
       <a href="mailto:business.brandinn@gmail.com" class="sl"><i class="fas fa-headset"></i>Support</a>
@@ -489,20 +523,25 @@ auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 const ROLES={
   owner:{name:'Owner',permissions:['dashboard','orders','orders.create','orders.status','inquiries','shop','inventory','reviews','profile','billing','team','support']},
   manager:{name:'Manager',permissions:['dashboard','orders','orders.create','orders.status','inquiries','shop','inventory','reviews','profile','support']},
+  operator:{name:'Operator',permissions:['dashboard','orders','orders.create','orders.status','inquiries','support']},
   staff:{name:'Staff',permissions:['dashboard','orders','orders.status','inquiries','reviews','support']},
-  accountant:{name:'Accountant',permissions:['dashboard','billing','support']},
-  operator:{name:'Order Operator',permissions:['dashboard','orders','orders.create','orders.status','inquiries','support']}
+  accountant:{name:'Accountant',permissions:['dashboard','billing','support']}
 };
+
+const STATUSES=['pending','confirmed','shipped','fulfilled','cancelled'];
 
 /* STATE */
 let user=null;
+let accessList=[];
+let pendingInvites=[];
 let currentBusiness=null;
 let currentSlug=null;
 let currentRole='owner';
 let currentPerms=[];
 let products=[];
+let productsById={};
 let orders=[];
-let ordersRef=null, ordersListener=null;
+let ordersRef=null, ordersChildAdded=null, ordersChildChanged=null, ordersChildRemoved=null;
 let productsRef=null, productsListener=null;
 let filter={q:'',status:'all',source:'all',quick:'all'};
 let openOrderId=null;
@@ -511,18 +550,15 @@ let openOrderId=null;
 let cart=[];
 let selectedOrderType='takeaway';
 let selectedPayment='mpesa';
-let productsById={};
-
-const STATUSES=['pending','confirmed','shipped','fulfilled','cancelled'];
 
 /* HELPERS */
 const toKES=v=>{if(v==null)return 0;if(typeof v==='number')return isFinite(v)?v:0;const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
 const esc=t=>{if(t==null)return'';const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
-const planName=p=>{if(!p)return'Basic';const m={basic:'Basic',standard:'Standard',complete_branding:'Complete Branding',complete_branding_800:'Complete Branding',premium:'Premium'};return m[String(p).toLowerCase()]||p.charAt(0).toUpperCase()+p.slice(1)};
 const ago=ts=>{if(!ts)return'';const s=Math.floor((Date.now()-new Date(ts).getTime())/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';const d=Math.floor(h/24);if(d<7)return d+'d ago';return Math.floor(d/7)+'w ago'};
 const statClass=s=>{const x=(s||'').toLowerCase();if(['delivered','fulfilled','completed'].includes(x))return'delivered';if(x==='shipped')return'shipped';if(x==='confirmed')return'confirmed';if(x==='processing')return'processing';if(['cancelled','rejected'].includes(x))return'cancelled';if(x==='ready')return'ready';return'pending'};
 const money=(n,cur='KES')=>cur+' '+toKES(n).toLocaleString();
 const shortId=id=>'#'+(id||'').replace(/[^A-Za-z0-9]/g,'').slice(-6).toUpperCase();
+const initials=n=>{if(!n)return'?';return String(n).trim().split(/\s+/).map(x=>x[0]).join('').toUpperCase().slice(0,2)};
 const toast=(msg,type='inf')=>{const ic={suc:'check-circle',err:'exclamation-circle',inf:'info-circle'};const el=document.createElement('div');el.className='tst '+type;el.innerHTML=`<i class="fas fa-${ic[type]}"></i><span>${esc(msg)}</span>`;document.getElementById('toasts').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},4000)};
 
 function hasPermission(perm){
@@ -541,7 +577,7 @@ auth.onAuthStateChanged(async u=>{
 
 window.doSignIn=async e=>{
   e.preventDefault();
-  const btn=document.getElementById('sBtn'),em=document.getElementById('sEmail').value.trim(),pw=document.getElementById('sPass').value;
+  const btn=document.getElementById('sBtn'),em=document.getElementById('loginEmail').value.trim(),pw=document.getElementById('loginPass').value;
   if(!em||!pw){toast('Enter email and password','err');return}
   btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Signing in...';
   try{await auth.signInWithEmailAndPassword(em,pw);toast('Welcome back!','suc')}
@@ -556,16 +592,7 @@ window.doSignIn=async e=>{
 window.doSignOut=async()=>{if(!confirm('Sign out?'))return;detach();await auth.signOut();toast('Signed out','inf')};
 
 /* ============================================================
-   GATE — resolves the signed-in user to a business.
-
-   Order of resolution (first match wins):
-     1. admins/{uid}                     → role: owner, isAdmin: true
-     2. brandinn_subdomains/{slug}.uid   → role: owner  (STRICT)
-     3. brandinn_subdomains/{slug}.email → role: owner  (STRICT)
-     4. user_assignments/{uid}/{slug}    → role from assignment
-     5. business_staff/{slug}/{uid}      → role from staff record
-
-   Anything else → blocked.
+   GATE — build accessList the same way the dashboard does.
    ============================================================ */
 async function gateAndLoad(){
   const load=document.getElementById('loading'),ct=document.getElementById('content'),bl=document.getElementById('blocked');
@@ -574,193 +601,129 @@ async function gateAndLoad(){
   try{
     const myUid=user.uid;
     const myEmail=(user.email||'').toLowerCase();
-    let resolved=null;
 
-    /* 1. ADMIN */
     let isAdmin=false;
-    try{
-      isAdmin=((await db.ref('admins/'+myUid).once('value')).val()===true);
-    }catch(e){/* ignore */}
+    try{isAdmin=((await db.ref('admins/'+myUid).once('value')).val()===true)}catch(e){}
 
-    const [subsSnap] = await Promise.all([
-      db.ref('brandinn_subdomains').once('value').catch(()=>null)
+    const [subsSnap, myUserSnap, assignSnap, invitesSnap] = await Promise.all([
+      db.ref('brandinn_subdomains').once('value').catch(()=>null),
+      db.ref('brandinn_users/'+myUid).once('value').catch(()=>null),
+      db.ref('user_assignments/'+myUid).once('value').catch(()=>null),
+      db.ref('staff_invites').once('value').catch(()=>null)
     ]);
-    const subsData = (subsSnap && subsSnap.val()) || {};
-    const urlSlug = new URLSearchParams(location.search).get('slug');
 
-    console.log('[Gate] start', { myUid, myEmail, urlSlug, isAdmin, subdomains: Object.keys(subsData) });
+    const subsData=(subsSnap&&subsSnap.val())||{};
+    const myUserRec=(myUserSnap&&myUserSnap.val())||null;
+    const assignments=(assignSnap&&assignSnap.val())||{};
+    const allInvites=(invitesSnap&&invitesSnap.val())||{};
+    const urlSlug=new URLSearchParams(location.search).get('slug');
 
-    if(isAdmin){
-      const firstSlug = (urlSlug && subsData[urlSlug]) ? urlSlug : Object.keys(subsData)[0];
-      if(firstSlug){
-        const b = subsData[firstSlug] || {};
-        resolved={
-          slug: firstSlug,
-          uid: b.uid || myUid,
-          role: 'owner',
-          permissions: ROLES.owner.permissions,
-          businessName: b.businessName || b.name || firstSlug,
-          plan: b.plan || 'basic',
-          status: b.status || 'active',
-          logo: b.logo || '',
-          email: b.email || myEmail,
-          suspensionReason: b.suspensionReason || '',
-          isAdmin: true
-        };
-        console.log('[Gate] ADMIN →', firstSlug);
-      }
-    }
+    accessList=[];
 
-    /* 2–3. OWNER — STRICT: uid or email on the subdomain only */
-    if(!resolved){
-      let matched=null;
-
-      const slugs = urlSlug && subsData[urlSlug]
-        ? [urlSlug, ...Object.keys(subsData).filter(s=>s!==urlSlug)]
-        : Object.keys(subsData);
-
-      for(const slug of slugs){
-        const b = subsData[slug];
-        if(!b || typeof b!=='object') continue;
-
-        const ownerUid   = b.uid || b.userId || '';
-        const ownerEmail = (b.email || b.userEmail || '').toLowerCase();
-        const matchByUid   = ownerUid && ownerUid===myUid;
-        const matchByEmail = ownerEmail && ownerEmail===myEmail;
-
-        if(matchByUid || matchByEmail){
-          matched={slug,b};
-          console.log('[Gate] owner match (strict):', slug, { byUid: matchByUid, byEmail: matchByEmail });
-          break;
-        }
-      }
-
-      if(matched){
-        const {slug,b}=matched;
-        resolved={
+    // Owned
+    for(const [slug,b] of Object.entries(subsData)){
+      if(!b||typeof b!=='object')continue;
+      const ownerUid=b.uid||b.userId||'';
+      const ownerEmail=(b.email||b.userEmail||'').toLowerCase();
+      const mUid=ownerUid&&ownerUid===myUid;
+      const mEmail=ownerEmail&&ownerEmail===myEmail;
+      const mUser=myUserRec&&(myUserRec.subdomain===slug||(myUserRec.businessName&&(myUserRec.businessName===b.businessName||myUserRec.businessName===b.name)));
+      if(mUid||mEmail||mUser){
+        accessList.push({
           slug,
-          uid: b.uid || myUid,
-          role: 'owner',
-          permissions: ROLES.owner.permissions,
-          businessName: b.businessName || b.name || slug,
-          plan: b.plan || 'basic',
-          status: b.status || 'active',
-          logo: b.logo || '',
-          email: b.email || myEmail,
-          suspensionReason: b.suspensionReason || ''
-        };
-        console.log('[Gate] OWNER →', slug);
+          uid:b.uid||myUid,
+          name:b.businessName||b.name||slug,
+          logo:b.logo||'',
+          plan:b.plan||'basic',
+          status:b.status||'active',
+          role:'owner',
+          permissions:ROLES.owner.permissions,
+          suspensionReason:b.suspensionReason||''
+        });
       }
     }
 
-    /* 4. ASSIGNED STAFF — user_assignments/{uid}/{slug} */
-    if(!resolved){
-      let assignments={};
-      try{
-        assignments=(await db.ref('user_assignments/'+myUid).once('value')).val()||{};
-      }catch(e){/* ignore */}
+    // Assigned (excluding owned)
+    for(const [slug,a] of Object.entries(assignments)){
+      if(!a||a.active===false)continue;
+      if(accessList.find(x=>x.slug===slug))continue;
+      const b=subsData[slug]||{};
+      accessList.push({
+        slug,
+        uid:b.uid||'',
+        name:b.businessName||b.name||slug,
+        logo:b.logo||'',
+        plan:b.plan||'basic',
+        status:b.status||'active',
+        role:a.role||'operator',
+        permissions:Array.isArray(a.permissions)?a.permissions:(ROLES[a.role]?.permissions||ROLES.operator.permissions),
+        suspensionReason:b.suspensionReason||'',
+        assignedAt:a.assignedAt||null,
+        assignedByName:a.assignedByName||null
+      });
+    }
 
-      console.log('[Gate] user_assignments keys:', Object.keys(assignments));
-
-      const active=Object.entries(assignments).filter(([,a])=>a && a.active!==false);
-
-      if(active.length){
-        const pick=active.find(([s])=>s===urlSlug)||active[0];
-        const [slug,a]=pick;
-        const b=subsData[slug]||{};
-
-        resolved={
-          slug,
-          uid: b.uid||'',
-          role: a.role||'operator',
-          permissions: Array.isArray(a.permissions)
-            ? a.permissions
-            : (ROLES[a.role]?.permissions || ROLES.operator.permissions),
-          businessName: b.businessName||b.name||slug,
-          plan: b.plan||'basic',
-          status: b.status||'active',
-          logo: b.logo||'',
-          email: b.email||'',
-          suspensionReason: b.suspensionReason||''
-        };
-        console.log('[Gate] ASSIGNED (user_assignments) →', slug, '·', resolved.role);
+    // Admin fallback
+    if(isAdmin && !accessList.length){
+      const first=Object.keys(subsData)[0];
+      if(first){
+        const b=subsData[first]||{};
+        accessList.push({
+          slug:first, uid:b.uid||myUid, name:b.businessName||b.name||first,
+          logo:b.logo||'', plan:b.plan||'basic', status:b.status||'active',
+          role:'owner', permissions:ROLES.owner.permissions,
+          suspensionReason:b.suspensionReason||'', isAdmin:true
+        });
       }
     }
 
-    /* 5. ASSIGNED STAFF — business_staff/{slug}/{uid} */
-    if(!resolved){
-      for(const slug of Object.keys(subsData)){
-        try{
-          const s=(await db.ref('business_staff/'+slug+'/'+myUid).once('value')).val();
-          if(s && s.active!==false){
-            const b=subsData[slug]||{};
-            resolved={
-              slug,
-              uid: b.uid||'',
-              role: s.role||'operator',
-              permissions: Array.isArray(s.permissions)
-                ? s.permissions
-                : (ROLES[s.role]?.permissions || ROLES.operator.permissions),
-              businessName: b.businessName||b.name||slug,
-              plan: b.plan||'basic',
-              status: b.status||'active',
-              logo: b.logo||'',
-              email: b.email||'',
-              suspensionReason: b.suspensionReason||''
-            };
-            console.log('[Gate] ASSIGNED (business_staff) →', slug, '·', resolved.role);
-            break;
-          }
-        }catch(e){/* ignore */}
-      }
+    // Pending invites
+    pendingInvites=[];
+    for(const [id,i] of Object.entries(allInvites)){
+      if(!i||i.status!=='pending')continue;
+      if((i.invitedEmail||'').toLowerCase()!==myEmail)continue;
+      if(i.expiresAt && i.expiresAt<Date.now())continue;
+      pendingInvites.push({id,...i});
     }
 
-    /* 6. NOTHING */
-    if(!resolved){
+    if(!accessList.length){
       showBlocked('no-access','No Business Found',
-        'Your account isn\'t linked to a business yet. If you were recently set up, contact business.brandinn@gmail.com so we can verify your access.');
+        'Your account isn\'t linked to any business yet. If you were recently invited, check your email or visit My Businesses.');
       return;
     }
 
-    /* Suspended (admins bypass) */
-    if(!resolved.isAdmin && (resolved.status||'').toLowerCase()==='suspended'){
+    const savedSlug=localStorage.getItem('brandinn_current_slug');
+    const pick=accessList.find(x=>x.slug===urlSlug)
+            || accessList.find(x=>x.slug===savedSlug)
+            || accessList[0];
+
+    currentBusiness=pick;
+    currentSlug=pick.slug;
+    currentRole=pick.role;
+    currentPerms=pick.permissions||[];
+
+    if(!pick.isAdmin && (pick.status||'').toLowerCase()==='suspended'){
       showBlocked('suspended','Business Suspended',
-        resolved.suspensionReason||'This business is currently suspended.');
+        pick.suspensionReason||'This business is currently suspended.');
       return;
     }
 
-    /* GO */
-    currentBusiness=resolved;
-    currentSlug=resolved.slug;
-    currentRole=resolved.role;
-    currentPerms=resolved.permissions;
+    localStorage.setItem('brandinn_current_slug',currentSlug);
 
-    console.log('[Gate] FINAL:', {
-      slug: currentSlug,
-      role: currentRole,
-      isAdmin: !!resolved.isAdmin,
-      perms: currentPerms
-    });
+    console.log('[Orders] current:',currentSlug,'·',currentRole,'| accessible:',accessList.length,'| orders path: brandinn_orders/'+currentSlug);
 
     applyPermissions();
-    renderBizChip();
-    load.style.display='none';
-    ct.style.display='block';
+    renderSwitcher();
+    renderPendingInvitesBadge();
+    load.style.display='none';ct.style.display='block';
+
     renderPage();
-    attachOrders();
+    attachOrders(currentSlug);
     attachProducts();
   }catch(e){
-    console.error('[Gate] FATAL:',e);
+    console.error('[Orders] gate error:',e);
     showBlocked('error','Connection Error','Could not load orders. Please refresh.');
   }
-}
-
-/* HIDE UNAUTHORIZED SIDEBAR LINKS */
-function applyPermissions(){
-  document.querySelectorAll('[data-perm]').forEach(el=>{
-    const perm=el.dataset.perm;
-    el.style.display=hasPermission(perm)?'':'none';
-  });
 }
 
 function showBlocked(kind,title,msg){
@@ -768,18 +731,122 @@ function showBlocked(kind,title,msg){
   document.getElementById('content').style.display='none';
   const bl=document.getElementById('blocked');bl.style.display='block';
   const icons={'no-access':'fa-lock big dan','suspended':'fa-pause-circle big','error':'fa-exclamation-triangle big dan'};
-  bl.innerHTML=`<div class="blocked"><i class="fas ${icons[kind]||'fa-store big'}"></i><h2>${esc(title)}</h2><p>${esc(msg)}</p><a href="mailto:business.brandinn@gmail.com" class="b b-pr"><i class="fas fa-envelope"></i> Contact Support</a></div>`;
+  bl.innerHTML=`<div class="blocked"><i class="fas ${icons[kind]||'fa-store big'}"></i><h2>${esc(title)}</h2><p>${esc(msg)}</p><a href="/my-businesses.html" class="b b-pr"><i class="fas fa-briefcase"></i> My Businesses</a></div>`;
 }
 
-function renderBizChip(){
+function applyPermissions(){
+  document.querySelectorAll('[data-perm]').forEach(el=>{
+    const perm=el.dataset.perm;
+    el.style.display=hasPermission(perm)?'':'none';
+  });
+}
+
+/* SWITCHER */
+function renderSwitcher(){
   const b=currentBusiness;if(!b)return;
-  const name=b.businessName||b.slug;
+  const canSwitch=accessList.length>1 || pendingInvites.length>0;
+  const chip=document.getElementById('bizChip');
+  const chev=document.getElementById('bizChev');
+
   const av=document.getElementById('bizAv');
-  if(b.logo){av.innerHTML=`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${name.charAt(0).toUpperCase()}'">`}
-  else av.textContent=name.charAt(0).toUpperCase();
-  document.getElementById('bizNm').textContent=name;
-  const pl=document.getElementById('bizPl');pl.style.display='inline-block';
+  if(b.logo){av.innerHTML=`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${b.name.charAt(0).toUpperCase()}'">`}
+  else av.textContent=(b.name||b.slug).charAt(0).toUpperCase();
+
+  document.getElementById('bizNm').textContent=b.name||b.slug;
+  const pl=document.getElementById('bizPl');
+  pl.style.display='inline-block';
   pl.textContent=(ROLES[currentRole]?.name||currentRole).toUpperCase();
+
+  if(canSwitch){
+    chip.classList.remove('readonly');
+    chev.style.display='inline-block';
+  } else {
+    chip.classList.add('readonly');
+    chev.style.display='none';
+  }
+
+  renderBizMenu();
+}
+
+function renderBizMenu(){
+  const el=document.getElementById('bizMenu');if(!el)return;
+
+  const owned=accessList.filter(x=>x.role==='owner');
+  const assigned=accessList.filter(x=>x.role!=='owner');
+
+  let html='';
+
+  if(owned.length){
+    html+=`<div class="sh">Businesses you own</div>`;
+    html+=owned.map(b=>bizMenuItem(b)).join('');
+  }
+  if(assigned.length){
+    html+=`<div class="sh" style="margin-top:.3rem">Businesses you manage</div>`;
+    html+=assigned.map(b=>bizMenuItem(b)).join('');
+  }
+
+  if(pendingInvites.length){
+    html+=`<div class="divider"></div>`;
+    html+=`<div class="sh">Pending invites (${pendingInvites.length})</div>`;
+    html+=pendingInvites.slice(0,3).map(i=>`
+      <a class="invite-item" href="/my-businesses.html">
+        <div class="dot"><i class="fas fa-envelope"></i></div>
+        <div class="inf">
+          <div class="nm">${esc(i.businessName||i.slug)}</div>
+          <div class="rl">${esc(ROLES[i.role]?.name||i.role)}</div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  html+=`<div class="divider"></div>`;
+  html+=`<a class="foot-link" href="/my-businesses.html"><i class="fas fa-briefcase"></i> Manage my businesses</a>`;
+
+  el.innerHTML=html;
+}
+
+function bizMenuItem(b){
+  const isCurrent=b.slug===currentSlug;
+  return `<a class="it ${isCurrent?'current':''}" href="/orders.html?slug=${encodeURIComponent(b.slug)}" onclick="switchTo(event,'${esc(b.slug)}')">
+    <div class="av">${b.logo?`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${esc(initials(b.name))}'">`:esc(initials(b.name))}</div>
+    <div class="inf">
+      <div class="nm">${esc(b.name)}</div>
+      <div class="rl">${esc(ROLES[b.role]?.name||b.role)}</div>
+    </div>
+    ${isCurrent?`<i class="fas fa-check ck"></i>`:''}
+  </a>`;
+}
+
+window.switchTo=(e,slug)=>{
+  localStorage.setItem('brandinn_current_slug',slug);
+  // default link behaviour navigates
+};
+
+window.toggleBizMenu=e=>{
+  e.stopPropagation();
+  const chip=document.getElementById('bizChip');
+  if(chip.classList.contains('readonly'))return;
+  document.getElementById('bizMenu').classList.toggle('on');
+};
+
+document.addEventListener('click',e=>{
+  const wrap=document.getElementById('bizChip')?.parentNode;
+  if(wrap && !wrap.contains(e.target)){
+    document.getElementById('bizMenu').classList.remove('on');
+  }
+});
+
+function renderPendingInvitesBadge(){
+  const badge=document.getElementById('sbInvites');
+  if(badge){
+    if(pendingInvites.length){badge.style.display='inline-block';badge.textContent=pendingInvites.length;}
+    else badge.style.display='none';
+  }
+  const bubble=document.getElementById('invBubble');
+  if(bubble){
+    if(pendingInvites.length){bubble.style.display='flex';bubble.textContent=pendingInvites.length;}
+    else bubble.style.display='none';
+  }
 }
 
 /* PAGE */
@@ -789,7 +856,7 @@ function renderPage(){
 
   ct.innerHTML=`
     <div class="ph">
-      <div><h1>Orders</h1><p>Track, fulfil & manage customer orders</p></div>
+      <div><h1>Orders</h1><p>Managing <strong>${esc(currentBusiness.name)}</strong></p></div>
       <div class="ph-a">
         <button class="b b-gh" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
         ${canCreate?`<button class="b b-pr" onclick="openNewOrder()"><i class="fas fa-plus"></i> New order</button>`:''}
@@ -847,14 +914,12 @@ function renderPage(){
   renderStatusTabs();
 }
 
-/* QUICK TABS */
 window.setQuick=q=>{
   filter.quick=q;
   document.querySelectorAll('.qtab').forEach(el=>el.classList.toggle('on',el.dataset.quick===q));
   renderOrders();
 };
 
-/* STATUS TABS */
 function renderStatusTabs(){
   const el=document.getElementById('statusTabs');if(!el)return;
   const counts={all:orders.length};
@@ -867,44 +932,56 @@ function renderStatusTabs(){
 }
 window.setStatusFilter=s=>{filter.status=s;renderStatusTabs();renderOrders()};
 
-/* ORDERS */
-function attachOrders(){
+/* ============================================================
+   ORDERS LISTENER
+   ============================================================ */
+function attachOrders(slug){
   detachOrders();
-  if(!currentSlug){console.warn('[Orders] no slug');return}
+  if(!slug){console.warn('[Orders] no slug');return}
 
-  console.log('[Orders] listening as', {
-    uid: user.uid,
-    email: user.email,
-    slug: currentSlug,
-    role: currentRole,
-    isAdmin: !!currentBusiness.isAdmin,
-    path: 'brandinn_orders/'+currentSlug
-  });
+  console.log('[Orders] listening on brandinn_orders/'+slug);
 
-  ordersRef=db.ref('brandinn_orders/'+currentSlug);
-  ordersListener=snap=>{
-    const data=snap.val()||{};
-    orders=Object.entries(data).map(([id,o])=>({ ...o, orderId: o.orderId || id }));
-    orders.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    console.log('[Orders] loaded', orders.length, 'orders');
-    updateStats();
-    updateQuickCounts();
-    renderStatusTabs();
-    renderOrders();
-    if(openOrderId)refreshOpenDrawer();
+  ordersRef=db.ref('brandinn_orders/'+slug);
+
+  const rebuild=()=>{
+    ordersRef.once('value').then(snap=>{
+      const data=snap.val()||{};
+      orders=Object.entries(data).map(([id,o])=>({...o, orderId: o.orderId || id}));
+      orders.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+      console.log('[Orders] loaded',orders.length,'orders');
+      updateStats();
+      updateQuickCounts();
+      renderStatusTabs();
+      renderOrders();
+      if(openOrderId)refreshOpenDrawer();
+    }).catch(err=>{
+      console.error('[Orders] fetch error:',err.code,err.message);
+      toast('Cannot load orders: '+(err.code||err.message),'err');
+      const el=document.getElementById('ordersList');
+      if(el){
+        el.innerHTML=`<div class="eb"><i class="fas fa-lock" style="color:var(--dan)"></i><h3>Cannot load orders</h3><p>${esc(err.message||'Permission denied')}</p><p style="margin-top:.5rem;font-size:.75rem;">Code: ${esc(err.code||'unknown')}</p></div>`;
+      }
+    });
   };
-  ordersRef.on('value',ordersListener,err=>{
-    console.error('[Orders] listener error:', err.code, err.message);
-    toast('Cannot load orders: '+err.code,'err');
-    const el=document.getElementById('ordersList');
-    if(el){
-      el.innerHTML=`<div class="eb"><i class="fas fa-lock" style="color:var(--dan)"></i><h3>Cannot load orders</h3><p>${esc(err.message||'Permission denied')}</p><p style="margin-top:.5rem;font-size:.75rem;">Code: ${esc(err.code||'unknown')}</p></div>`;
-    }
-  });
+
+  ordersChildAdded=()=>rebuild();
+  ordersChildChanged=()=>rebuild();
+  ordersChildRemoved=()=>rebuild();
+
+  ordersRef.on('child_added',ordersChildAdded);
+  ordersRef.on('child_changed',ordersChildChanged);
+  ordersRef.on('child_removed',ordersChildRemoved);
+
+  // initial fetch
+  rebuild();
 }
 function detachOrders(){
-  if(ordersRef&&ordersListener){try{ordersRef.off('value',ordersListener)}catch(e){}}
-  ordersRef=null;ordersListener=null;
+  if(ordersRef){
+    try{ordersRef.off('child_added',ordersChildAdded)}catch(e){}
+    try{ordersRef.off('child_changed',ordersChildChanged)}catch(e){}
+    try{ordersRef.off('child_removed',ordersChildRemoved)}catch(e){}
+  }
+  ordersRef=null;ordersChildAdded=null;ordersChildChanged=null;ordersChildRemoved=null;
 }
 
 /* PRODUCTS */
@@ -920,7 +997,7 @@ function attachProducts(){
     else products=Object.values(raw).filter(Boolean);
     products=products.filter(p=>p&&(p.name||p.title)&&p.active!==false);
     productsById=Object.fromEntries(products.map(p=>[p.id,p]));
-    console.log('[Orders] loaded', products.length, 'products');
+    console.log('[Orders] loaded',products.length,'products');
   };
   productsRef.on('value',productsListener,err=>console.error('[Orders] products error:',err));
 }
