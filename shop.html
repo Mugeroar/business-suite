@@ -138,7 +138,7 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
 .eb p{font-size:.82rem;margin-bottom:1rem}
 .overlay{position:fixed;inset:0;background:rgba(15,15,30,.5);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto}
 .overlay.on{display:flex}
-.modal{background:#fff;border-radius:24px;max-width:640px;width:100%;box-shadow:0 40px 100px rgba(0,0,0,.35);animation:up .3s ease;margin:auto;max-height:calc(100vh - 4rem);overflow-y:auto}
+.modal{background:#fff;border-radius:24px;max-width:720px;width:100%;box-shadow:0 40px 100px rgba(0,0,0,.35);animation:up .3s ease;margin:auto;max-height:calc(100vh - 4rem);overflow-y:auto}
 .modal .mh{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 1.6rem;border-bottom:1px solid var(--bl);position:sticky;top:0;background:#fff;z-index:2;border-radius:24px 24px 0 0}
 .modal .mh h3{font-family:'Clash Display',sans-serif;font-size:1.15rem;font-weight:700;color:var(--ink);letter-spacing:-.02em}
 .modal .mh .x{width:34px;height:34px;border-radius:10px;background:#faf9f7;border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);transition:all .2s}
@@ -150,7 +150,6 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
 .fg label{display:block;font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.3px}
 .fg input,.fg textarea,.fg select{width:100%;padding:.7rem .9rem;border:1.5px solid var(--bl);border-radius:12px;font-size:.85rem;font-family:inherit;background:#faf9f7;transition:all .2s}
 .fg input:focus,.fg textarea:focus,.fg select:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.1)}
-.fg textarea{min-height:90px;resize:vertical}
 .fg .preview{margin-top:.6rem;width:100%;aspect-ratio:1;max-width:140px;border-radius:12px;background:#f4f2ef;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:1.4rem;overflow:hidden;border:1px solid var(--bl)}
 .fg .preview img{width:100%;height:100%;object-fit:cover}
 .switch{display:flex;align-items:center;gap:.6rem;cursor:pointer;user-select:none}
@@ -172,6 +171,30 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
 .chip{padding:.5rem 1rem;border:1.5px solid var(--bl);border-radius:100px;background:#fff;font-size:.78rem;font-family:'Satoshi',sans-serif;font-weight:600;color:var(--t2);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.4rem}
 .chip:hover{border-color:var(--brand)}
 .chip.on{background:var(--brand-s);border-color:var(--brand);color:var(--brand-d)}
+
+/* DESCRIPTION EDITOR */
+.desc-toolbar{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.4rem}
+.desc-toolbar button{padding:.35rem .65rem;font-size:.7rem;font-family:'Satoshi',sans-serif;font-weight:600;border:1.5px solid var(--bl);background:#fff;border-radius:9px;cursor:pointer;color:var(--t2);transition:all .2s;display:inline-flex;align-items:center;gap:.3rem}
+.desc-toolbar button:hover{border-color:var(--brand);color:var(--brand-d);background:var(--brand-s)}
+.desc-hint{font-size:.66rem;color:var(--t3);margin-top:.35rem;line-height:1.6}
+.desc-hint code{background:var(--bl);padding:.05rem .35rem;border-radius:5px;font-size:.62rem;font-family:'SF Mono',monospace;color:var(--brand-d)}
+.desc-tabs{display:flex;gap:.3rem;margin-bottom:.4rem;border-bottom:1px solid var(--bl)}
+.desc-tab{padding:.4rem .8rem;font-family:'Satoshi',sans-serif;font-size:.7rem;font-weight:600;color:var(--t3);cursor:pointer;border:none;background:transparent;border-bottom:2px solid transparent;transition:all .2s;margin-bottom:-1px}
+.desc-tab:hover{color:var(--brand)}
+.desc-tab.on{color:var(--brand-d);border-bottom-color:var(--brand)}
+.desc-preview{padding:.9rem 1rem;border:1.5px dashed var(--bl);border-radius:12px;background:#faf9f7;min-height:120px;font-size:.85rem;line-height:1.65;color:var(--t1)}
+.desc-preview p{margin:0 0 .7rem 0}
+.desc-preview p:last-child{margin-bottom:0}
+.desc-preview .pd-subhead{font-family:'Satoshi',sans-serif;font-size:.95rem;font-weight:700;color:var(--ink);margin:1rem 0 .45rem 0;letter-spacing:-.01em}
+.desc-preview .pd-subhead:first-child{margin-top:0}
+.desc-preview ul,.desc-preview ol{margin:0 0 .75rem 0;padding-left:1.3rem}
+.desc-preview ul:last-child,.desc-preview ol:last-child{margin-bottom:0}
+.desc-preview li{margin-bottom:.3rem;line-height:1.55}
+.desc-preview li::marker{color:var(--brand);font-weight:700}
+.desc-preview strong{color:var(--ink);font-weight:700}
+.desc-preview em{font-style:italic}
+.desc-preview .pd-empty{color:var(--t3);font-style:italic;font-size:.8rem}
+
 #toasts{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:.5rem}
 .tst{background:#fff;border-radius:12px;padding:.8rem 1.1rem;box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;align-items:center;gap:.6rem;font-size:.8rem;font-family:'Satoshi',sans-serif;font-weight:500;max-width:380px;border:1px solid var(--bl);animation:up .25s ease}
 .tst.suc{border-left:3px solid var(--suc)}.tst.suc i{color:var(--suc)}
@@ -321,10 +344,39 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
           <input type="url" id="pImg" placeholder="https://…" oninput="previewImg()">
           <div class="preview" id="imgPreview"><i class="fas fa-image"></i></div>
         </div>
+
         <div class="fg">
           <label>Description</label>
-          <textarea id="pDesc" placeholder="Describe this product…"></textarea>
+          <div class="desc-tabs">
+            <button type="button" class="desc-tab on" data-dtab="write" onclick="switchDescTab('write')"><i class="fas fa-pen"></i> Write</button>
+            <button type="button" class="desc-tab" data-dtab="preview" onclick="switchDescTab('preview')"><i class="fas fa-eye"></i> Preview</button>
+          </div>
+
+          <div id="descWriteWrap">
+            <div class="desc-toolbar">
+              <button type="button" onclick="insertAtCursor('- ')"><i class="fas fa-list-ul"></i> Bullet</button>
+              <button type="button" onclick="insertAtCursor('1. ')"><i class="fas fa-list-ol"></i> Numbered</button>
+              <button type="button" onclick="insertAtCursor('## ')"><i class="fas fa-heading"></i> Heading</button>
+              <button type="button" onclick="wrapSelection('**','**')"><i class="fas fa-bold"></i> Bold</button>
+              <button type="button" onclick="wrapSelection('*','*')"><i class="fas fa-italic"></i> Italic</button>
+            </div>
+            <textarea id="pDesc" placeholder="Describe this product…" style="min-height:180px;resize:vertical;font-family:'SF Mono',monospace;font-size:.8rem;line-height:1.6"></textarea>
+            <div class="desc-hint">
+              <strong>Formatting:</strong>
+              <code>- item</code> bullet •
+              <code>1. item</code> numbered •
+              <code>## Heading</code> section •
+              <code>**bold**</code> •
+              <code>*italic*</code> •
+              blank line for new paragraph
+            </div>
+          </div>
+
+          <div id="descPreviewWrap" style="display:none">
+            <div class="desc-preview" id="descPreview"></div>
+          </div>
         </div>
+
         <div class="fg">
           <label class="switch">
             <input type="checkbox" id="pActive" checked>
@@ -383,6 +435,70 @@ function hasPermission(perm){
   return currentPerms.includes(perm);
 }
 
+/* ═══════════════════ DESCRIPTION FORMATTER ═══════════════════
+   Mirrors the client shop's formatDescription() so the preview
+   inside the Shop Manager matches exactly what customers will see.
+   ═══════════════════════════════════════════════════════════ */
+function formatInline(text){
+  let out = esc(text);
+  out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  out = out.replace(/(^|[\s(])\*([^*\n]+?)\*(?=[\s).,!?]|$)/g, '$1<em>$2</em>');
+  return out;
+}
+
+function formatDescription(raw){
+  if(!raw) return '';
+  const text = String(raw).replace(/\r\n/g,'\n').trim();
+  if(!text) return '';
+
+  const lines = text.split('\n');
+  const blocks = [];
+  let para = [];
+  let list = null;
+
+  const flushPara = () => {
+    if(para.length){ blocks.push(`<p>${para.join('<br>')}</p>`); para = []; }
+  };
+  const flushList = () => {
+    if(list && list.items.length){
+      blocks.push(`<${list.type}>${list.items.map(i=>`<li>${i}</li>`).join('')}</${list.type}>`);
+      list = null;
+    }
+  };
+
+  for(const rawLine of lines){
+    const line = rawLine.replace(/\s+$/,'').replace(/^\s+/,'');
+    if(!line){ flushPara(); flushList(); continue; }
+
+    const bullet = line.match(/^[-*•·]\s+(.+)$/);
+    if(bullet){
+      flushPara();
+      if(!list || list.type!=='ul'){ flushList(); list = {type:'ul', items:[]}; }
+      list.items.push(formatInline(bullet[1]));
+      continue;
+    }
+    const num = line.match(/^\d+[.)\-]\s+(.+)$/);
+    if(num){
+      flushPara();
+      if(!list || list.type!=='ol'){ flushList(); list = {type:'ol', items:[]}; }
+      list.items.push(formatInline(num[1]));
+      continue;
+    }
+    const head = line.match(/^#{2,3}\s+(.+)$/);
+    if(head){
+      flushPara(); flushList();
+      blocks.push(`<h4 class="pd-subhead">${formatInline(head[1])}</h4>`);
+      continue;
+    }
+
+    flushList();
+    para.push(formatInline(line));
+  }
+  flushPara();
+  flushList();
+  return blocks.join('');
+}
+
 /* AUTH */
 auth.onAuthStateChanged(async u=>{
   if(!u){user=null;document.getElementById('signin').style.display='flex';document.getElementById('app').classList.remove('on');return}
@@ -408,9 +524,7 @@ window.doSignIn=async e=>{
 };
 window.doSignOut=async()=>{if(!confirm('Sign out?'))return;detach();await auth.signOut();toast('Signed out','inf')};
 
-/* ============================================================
-   GATE — accessList pattern (same as dashboard)
-   ============================================================ */
+/* ═══════════════════ GATE ═══════════════════ */
 async function gateAndLoad(){
   const load=document.getElementById('loading'),ct=document.getElementById('content'),bl=document.getElementById('blocked');
   load.style.display='block';ct.style.display='none';bl.style.display='none';
@@ -437,7 +551,6 @@ async function gateAndLoad(){
 
     accessList=[];
 
-    // Owned
     for(const [slug,b] of Object.entries(subsData)){
       if(!b||typeof b!=='object')continue;
       const ownerUid=b.uid||b.userId||'';
@@ -460,7 +573,6 @@ async function gateAndLoad(){
       }
     }
 
-    // Assigned
     for(const [slug,a] of Object.entries(assignments)){
       if(!a||a.active===false)continue;
       if(accessList.find(x=>x.slug===slug))continue;
@@ -480,7 +592,6 @@ async function gateAndLoad(){
       });
     }
 
-    // Admin fallback
     if(isAdmin && !accessList.length){
       const first=Object.keys(subsData)[0];
       if(first){
@@ -494,7 +605,6 @@ async function gateAndLoad(){
       }
     }
 
-    // Pending invites
     pendingInvites=[];
     for(const [id,i] of Object.entries(allInvites)){
       if(!i||i.status!=='pending')continue;
@@ -740,11 +850,7 @@ window.switchTab=t=>{
   document.getElementById('tabSettings').style.display=t==='settings'?'block':'none';
 };
 
-/* ============================================================
-   PRODUCTS — read/write brandinn_users/{ownerUid}/pageData
-   Uses the OWNER's uid (from currentBusiness.uid), not user.uid,
-   so assigned staff edit the correct business record.
-   ============================================================ */
+/* ═══════════════════ PRODUCTS ═══════════════════ */
 function attachProducts(){
   detach();
   const ownerUid=currentBusiness&&currentBusiness.uid;
@@ -861,6 +967,7 @@ function openProdModal(id){
   document.getElementById('prodModalTitle').innerHTML=editing?'<i class="fas fa-pen"></i> Edit Product':'<i class="fas fa-box"></i> Add Product';
   const f=document.getElementById('prodForm');f.reset();
   document.getElementById('imgPreview').innerHTML='<i class="fas fa-image"></i>';
+  switchDescTab('write');
   if(editing){
     const p=products.find(x=>x.id===id);if(!p)return;
     document.getElementById('pId').value=p.id;
@@ -876,11 +983,17 @@ function openProdModal(id){
   } else {
     document.getElementById('pId').value='';
     document.getElementById('pActive').checked=true;
+    document.getElementById('pDesc').value='';
   }
+  updateDescPreview();
   document.getElementById('prodOverlay').classList.add('on');
   setTimeout(()=>document.getElementById('pName').focus(),100);
 }
-function closeProdModal(){document.getElementById('prodOverlay').classList.remove('on')}
+
+window.closeProdModal=()=>{document.getElementById('prodOverlay').classList.remove('on')};
+window.openProdModal=openProdModal;
+window.editProduct=openProdModal;
+
 function previewImg(){
   const url=document.getElementById('pImg').value.trim();
   const el=document.getElementById('imgPreview');
@@ -888,6 +1001,47 @@ function previewImg(){
   el.innerHTML=`<img src="${esc(url)}" onerror="this.parentNode.innerHTML='<i class=\\'fas fa-image\\'></i>'">`;
 }
 
+/* DESCRIPTION EDITOR */
+window.switchDescTab=t=>{
+  document.querySelectorAll('.desc-tab').forEach(x=>x.classList.toggle('on',x.dataset.dtab===t));
+  document.getElementById('descWriteWrap').style.display = t==='write'?'block':'none';
+  document.getElementById('descPreviewWrap').style.display = t==='preview'?'block':'none';
+  if(t==='preview') updateDescPreview();
+};
+
+window.insertAtCursor=prefix=>{
+  const ta=document.getElementById('pDesc');
+  if(!ta)return;
+  const start=ta.selectionStart;
+  const end=ta.selectionEnd;
+  const val=ta.value;
+  const lineStart=val.lastIndexOf('\n', start-1)+1;
+  const newVal=val.slice(0,lineStart)+prefix+val.slice(lineStart);
+  ta.value=newVal;
+  ta.selectionStart=ta.selectionEnd=start+prefix.length;
+  ta.focus();
+};
+
+window.wrapSelection=(before,after)=>{
+  const ta=document.getElementById('pDesc');
+  if(!ta)return;
+  const start=ta.selectionStart, end=ta.selectionEnd;
+  const sel=ta.value.slice(start,end) || 'text';
+  ta.value=ta.value.slice(0,start)+before+sel+after+ta.value.slice(end);
+  ta.selectionStart=start+before.length;
+  ta.selectionEnd=start+before.length+sel.length;
+  ta.focus();
+};
+
+function updateDescPreview(){
+  const raw=document.getElementById('pDesc').value;
+  const out=document.getElementById('descPreview');
+  if(!out)return;
+  const html=formatDescription(raw);
+  out.innerHTML = html || '<div class="pd-empty">Nothing to preview yet — start typing in the Write tab.</div>';
+}
+
+/* SAVE */
 async function saveProduct(e){
   e.preventDefault();
   if(!hasPermission('shop') && currentRole!=='owner'){toast('You don\'t have permission to save products','err');return}
@@ -948,9 +1102,6 @@ async function deleteProduct(id){
   }catch(err){console.error(err);toast('Delete failed: '+(err.code||err.message),'err')}
 }
 
-window.openProdModal=openProdModal;
-window.closeProdModal=closeProdModal;
-window.editProduct=openProdModal;
 window.deleteProduct=deleteProduct;
 window.saveProduct=saveProduct;
 window.previewImg=previewImg;
@@ -1004,6 +1155,14 @@ async function saveSettings(){
 
 window.togglePM=togglePM;
 window.saveSettings=saveSettings;
+
+/* LIVE PREVIEW WIRING */
+document.addEventListener('input',e=>{
+  if(e.target && e.target.id==='pDesc'){
+    const wrap=document.getElementById('descPreviewWrap');
+    if(wrap && wrap.style.display!=='none') updateDescPreview();
+  }
+});
 
 /* SIDEBAR / MODAL */
 window.toggleSb=()=>document.getElementById('sidebar').classList.toggle('open');
