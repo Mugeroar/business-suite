@@ -91,7 +91,6 @@ header{position:fixed;top:0;left:0;right:0;height:var(--H);background:rgba(255,2
 
 .h-right{display:flex;align-items:center;gap:.5rem;flex-shrink:0;margin-left:auto}
 
-/* BIZ CHIP */
 .biz-chip{display:flex;align-items:center;gap:.5rem;padding:.3rem .7rem .3rem .35rem;background:var(--p-025);border:1px solid var(--bl);border-radius:100px;font-family:'Satoshi',sans-serif;font-size:.76rem;cursor:pointer;transition:all .15s;position:relative}
 .biz-chip:hover{border-color:var(--p-400);background:var(--p-050)}
 .biz-chip.readonly{cursor:default}
@@ -119,7 +118,6 @@ header{position:fixed;top:0;left:0;right:0;height:var(--H);background:rgba(255,2
 .biz-menu .foot-link{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:9px;text-decoration:none;color:var(--p-700);font-family:'Satoshi',sans-serif;font-weight:700;font-size:.78rem}
 .biz-menu .foot-link:hover{background:var(--p-025)}
 
-/* PROFILE */
 .profile-wrap{position:relative}
 .profile-btn{display:flex;align-items:center;gap:.5rem;padding:.25rem .6rem .25rem .3rem;background:transparent;border:1px solid transparent;border-radius:100px;cursor:pointer;transition:all .15s}
 .profile-btn:hover{background:var(--p-025);border-color:var(--bl)}
@@ -140,7 +138,6 @@ header{position:fixed;top:0;left:0;right:0;height:var(--H);background:rgba(255,2
 .pm-item.danger:hover{background:#fef2f2}
 .pm-divider{height:1px;background:var(--bl);margin:.4rem .3rem}
 
-/* MAIN */
 main{margin-left:var(--S);padding:calc(var(--H) + 1.5rem) var(--pad-x) 4rem;min-height:100vh;transition:margin-left .28s var(--ease)}
 body.sb-collapsed main{margin-left:var(--S-c)}
 .mi{width:100%;max-width:1720px;margin:0 auto}
@@ -167,7 +164,6 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .b-xs{padding:.32rem .65rem;font-size:.65rem}
 .b:disabled{opacity:.6;cursor:not-allowed}
 
-/* STATS */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
 .st{background:#fff;border:1px solid var(--bl);border-radius:14px;padding:1.15rem 1.25rem;display:flex;align-items:center;gap:.9rem;box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s}
 .st:hover{border-color:var(--p-400);box-shadow:var(--shm)}
@@ -179,7 +175,6 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .sv{font-family:'Clash Display',sans-serif;font-size:1.45rem;font-weight:700;color:var(--p-800);letter-spacing:-.03em;line-height:1.1}
 .sl-cap{font-size:.68rem;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;font-weight:600;font-family:'Satoshi',sans-serif;margin-top:.2rem}
 
-/* TABS */
 .tabs{display:flex;gap:.3rem;margin-bottom:1.3rem;border-bottom:1px solid var(--bl);flex-wrap:wrap}
 .tab{padding:.7rem 1.1rem;font-family:'Satoshi',sans-serif;font-size:.82rem;font-weight:700;color:var(--t3);cursor:pointer;border:none;background:transparent;border-bottom:2px solid transparent;transition:all .2s;margin-bottom:-1px;display:flex;align-items:center;gap:.45rem}
 .tab:hover{color:var(--p-600)}
@@ -188,7 +183,6 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .tab.on .cnt{background:var(--p-600);color:#fff}
 .tab .cnt.al{background:var(--dan);color:#fff}
 
-/* TOOLBAR */
 .toolbar{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.2rem;align-items:center}
 .toolbar .search{position:relative;flex:1;min-width:220px;max-width:420px}
 .toolbar .search i{position:absolute;left:.95rem;top:50%;transform:translateY(-50%);color:var(--t3);font-size:.8rem}
@@ -197,9 +191,10 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .toolbar select{padding:.6rem 2.2rem .6rem .9rem;border:1px solid var(--bl);border-radius:8px;font-size:.82rem;font-family:inherit;background:var(--p-025);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b7aa8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;cursor:pointer;color:var(--t1);outline:none;transition:all .2s}
 .toolbar select:focus{background:#fff;border-color:var(--p-400);box-shadow:0 0 0 3px rgba(124,58,237,.1)}
 
-/* TABLE */
-.table-wrap{background:#fff;border:1px solid var(--bl);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
-.table-head,.trow{display:grid;grid-template-columns:110px 1.6fr 140px 130px 120px 130px 120px;gap:.9rem;align-items:center;padding:.85rem 1.4rem}
+.table-wrap{background:#fff;border:1px solid var(--bl);border-radius:14px;box-shadow:var(--sh);overflow:hidden;overflow-x:auto}
+.table-head,.trow{display:grid;gap:.9rem;align-items:center;padding:.85rem 1.4rem;min-width:900px}
+.table-head{grid-template-columns:110px 1.6fr 140px 130px 120px 130px 60px}
+.trow{grid-template-columns:110px 1.6fr 140px 130px 120px 130px 60px}
 .table-head{background:var(--p-025);border-bottom:1px solid var(--bl);font-size:.63rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;font-family:'Satoshi',sans-serif}
 .trow{border-bottom:1px solid var(--bl);cursor:pointer;transition:background .15s}
 .trow:last-child{border-bottom:none}
@@ -217,32 +212,44 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .method-badge.card{background:#dbeafe;color:#1d4ed8}
 .method-badge.bank{background:var(--p-050);color:var(--p-700)}
 .method-badge.other{background:#f1f5f9;color:var(--t2)}
-.method-badge i{font-size:.5rem}
 
 .status-badge{font-size:.6rem;font-weight:800;padding:.22rem .6rem;border-radius:100px;text-transform:uppercase;letter-spacing:.3px;font-family:'Satoshi',sans-serif;white-space:nowrap;display:inline-block}
-.status-badge.paid,.status-badge.settled{background:#d1fae5;color:#047857}
-.status-badge.pending{background:var(--gold-s);color:var(--gold)}
-.status-badge.partial{background:#dbeafe;color:#1d4ed8}
+.status-badge.paid{background:#d1fae5;color:#047857}
 .status-badge.unpaid{background:#fee2e2;color:#b91c1c}
-.status-badge.refunded{background:#f1f5f9;color:var(--t2)}
+.status-badge.partial{background:#dbeafe;color:#1d4ed8}
+.status-badge.refunded{background:#f1f5f9;color:#4b5563}
+.status-badge.cancelled{background:#f1f5f9;color:#4b5563}
 
-.actions-cell{display:flex;gap:.3rem;justify-content:flex-end}
-.actions-cell button{width:30px;height:30px;border-radius:8px;background:var(--p-025);border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);font-size:.7rem;transition:all .2s}
-.actions-cell button:hover{background:var(--p-050);border-color:var(--p-400);color:var(--p-700)}
+/* order status badge (fulfillment) */
+.order-badge{font-size:.58rem;font-weight:800;padding:.18rem .5rem;border-radius:6px;text-transform:uppercase;letter-spacing:.3px;font-family:'Satoshi',sans-serif;display:inline-block;background:#f1f5f9;color:var(--t2)}
+.order-badge.pending{background:#fef3c7;color:#a16207}
+.order-badge.confirmed{background:#dbeafe;color:#1d4ed8}
+.order-badge.shipped{background:var(--p-050);color:var(--p-700)}
+.order-badge.fulfilled,.order-badge.delivered{background:#d1fae5;color:#047857}
+.order-badge.cancelled{background:#fee2e2;color:#b91c1c}
 
-/* SKELETON */
+.actions-cell{display:flex;gap:.3rem;justify-content:flex-end;position:relative}
+
+/* DOWNLOAD MENU */
+.dl-btn{width:32px;height:32px;border-radius:8px;background:var(--p-025);border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);font-size:.72rem;transition:all .2s;position:relative}
+.dl-btn:hover{background:var(--p-050);border-color:var(--p-400);color:var(--p-700)}
+.dl-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:220px;background:#fff;border:1px solid var(--bl);border-radius:10px;box-shadow:var(--shl);padding:.35rem;display:none;z-index:50}
+.dl-menu.on{display:block;animation:up .15s ease}
+.dl-menu button,.dl-menu a{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border-radius:7px;text-decoration:none;color:var(--t2);font-family:'Satoshi',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;transition:background .15s;border:none;background:transparent;width:100%;text-align:left}
+.dl-menu button:hover,.dl-menu a:hover{background:var(--p-025);color:var(--p-700)}
+.dl-menu button i,.dl-menu a i{width:16px;text-align:center;color:var(--p-500);font-size:.75rem}
+.dl-menu .sep{height:1px;background:var(--bl);margin:.3rem .2rem}
+
 .skel{background:linear-gradient(90deg,#f0eafc 0%,#f8f4ff 50%,#f0eafc 100%);background-size:400px 100%;animation:shimmer 1.4s infinite linear;border-radius:6px}
 .skel-row{display:flex;align-items:center;gap:.9rem;padding:.85rem 1.4rem;border-bottom:1px solid var(--bl)}
 .skel-line{height:11px;margin-bottom:.4rem}
 .skel-line.short{width:40%}
 
-/* EMPTY */
 .eb{text-align:center;padding:3.5rem 1.5rem;color:var(--t3)}
 .eb i{font-size:2.4rem;opacity:.3;display:block;margin-bottom:.8rem;color:var(--p-400)}
 .eb h3{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;color:var(--p-800);margin-bottom:.4rem}
 .eb p{font-size:.82rem;margin-bottom:1rem}
 
-/* DRAWER */
 .drawer-bg{position:fixed;inset:0;background:rgba(46,16,101,.5);backdrop-filter:blur(4px);z-index:1000;opacity:0;pointer-events:none;transition:opacity .25s}
 .drawer-bg.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:#fff;z-index:1001;transform:translateX(100%);transition:transform .3s var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(46,16,101,.18)}
@@ -281,8 +288,10 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .pay-item .ttl{font-weight:700;color:var(--p-800);font-family:'Satoshi',sans-serif}
 .pay-item .sub{font-size:.68rem;color:var(--t3);margin-top:.1rem}
 .pay-item .amt{font-family:'Clash Display',sans-serif;font-weight:700;font-size:.88rem;color:var(--suc);white-space:nowrap}
+.pay-item .pay-dl{display:flex;gap:.25rem;flex-shrink:0}
+.pay-item .pay-dl button{width:28px;height:28px;border-radius:7px;background:#fff;border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);font-size:.68rem;transition:all .2s}
+.pay-item .pay-dl button:hover{background:var(--p-050);border-color:var(--p-400);color:var(--p-700)}
 
-/* MODAL */
 .overlay{position:fixed;inset:0;background:rgba(46,16,101,.55);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;padding:2rem 1rem;overflow-y:auto}
 .overlay.on{display:flex}
 .modal{background:#fff;border-radius:16px;max-width:520px;width:100%;box-shadow:0 40px 100px rgba(46,16,101,.35);animation:up .25s ease;margin:auto;max-height:calc(100vh - 4rem);overflow-y:auto}
@@ -306,29 +315,6 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .chip:hover{border-color:var(--p-400);color:var(--p-700);background:var(--p-025)}
 .chip.on{background:var(--p-600);border-color:var(--p-600);color:#fff}
 
-/* INVOICE / RECEIPT SHEET */
-.doc-sheet{background:#fff;color:#1a1a1a;padding:2rem;max-width:640px;margin:0 auto;font-family:'General Sans',sans-serif}
-.doc-sheet h1{font-family:'Clash Display',sans-serif;font-size:1.8rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.2rem;color:#1a1a1a}
-.doc-sheet .doc-sub{font-size:.78rem;color:#666;margin-bottom:1.4rem}
-.doc-sheet .doc-head{display:flex;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid #e5e5e5;margin-bottom:1.2rem}
-.doc-sheet .from-to{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.4rem}
-.doc-sheet .from-to > div h4{font-family:'Satoshi',sans-serif;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#666;margin-bottom:.4rem}
-.doc-sheet .from-to > div p{font-size:.82rem;line-height:1.5;color:#1a1a1a}
-.doc-sheet table{width:100%;border-collapse:collapse;margin-bottom:1rem;font-size:.82rem}
-.doc-sheet table th{text-align:left;padding:.6rem .5rem;background:#f5f3ff;font-family:'Satoshi',sans-serif;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#4c1d95;border-bottom:1px solid #e5e5e5}
-.doc-sheet table td{padding:.6rem .5rem;border-bottom:1px solid #f0f0f0;color:#1a1a1a}
-.doc-sheet table td.rt{text-align:right}
-.doc-sheet .doc-totals{display:flex;flex-direction:column;gap:.35rem;align-items:flex-end;margin-bottom:1.2rem}
-.doc-sheet .doc-totals .row{display:flex;gap:2rem;justify-content:flex-end;font-size:.85rem;min-width:220px}
-.doc-sheet .doc-totals .row.grand{font-family:'Clash Display',sans-serif;font-size:1.15rem;font-weight:700;padding-top:.6rem;margin-top:.3rem;border-top:2px solid #4c1d95;color:#4c1d95}
-.doc-sheet .doc-footer{font-size:.75rem;color:#666;text-align:center;padding-top:1.2rem;border-top:1px solid #e5e5e5;line-height:1.6}
-.doc-sheet .stamp{display:inline-block;font-family:'Satoshi',sans-serif;font-weight:800;font-size:.7rem;letter-spacing:1px;padding:.35rem .8rem;border-radius:4px;text-transform:uppercase;margin-top:.4rem}
-.doc-sheet .stamp.paid{background:#d1fae5;color:#047857}
-.doc-sheet .stamp.unpaid{background:#fee2e2;color:#b91c1c}
-.doc-sheet .stamp.partial{background:#dbeafe;color:#1d4ed8}
-.doc-sheet .stamp.refunded{background:#f1f5f9;color:#4b5563}
-
-/* TOAST */
 #toasts{position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:.5rem}
 .tst{background:#fff;border-radius:10px;padding:.75rem 1rem;box-shadow:var(--shl);display:flex;align-items:center;gap:.6rem;font-size:.78rem;font-family:'Satoshi',sans-serif;font-weight:500;max-width:380px;border:1px solid var(--bl);animation:up .25s ease}
 .tst.suc{border-left:3px solid var(--suc)}.tst.suc i{color:var(--suc)}
@@ -348,26 +334,7 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .loading-splash i{font-size:2.4rem;color:var(--p-500)}
 .loading-splash p{color:var(--t3);font-family:'Satoshi',sans-serif;font-size:.88rem}
 
-/* PRINT */
-@media print{
-  body{background:#fff!important}
-  header,aside,.crumbs,.ph,.tabs,.toolbar,.stats,.backdrop,.drawer,.overlay,.drawer-bg,#toasts,.no-print{display:none!important}
-  main{margin:0!important;padding:0!important}
-  .mi{max-width:none!important}
-  .doc-sheet{box-shadow:none!important;padding:0!important;max-width:none!important}
-}
-
-/* RESPONSIVE */
-@media(max-width:1200px){
-  .table-head,.trow{grid-template-columns:100px 1.6fr 120px 120px 44px;gap:.7rem}
-  .table-head span:nth-child(4),.table-head span:nth-child(6),.trow .hide-lg{display:none}
-}
 @media(max-width:1024px){.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:900px){
-  .table-head{display:none}
-  .trow{grid-template-columns:90px 1fr auto;gap:.6rem;padding:.85rem 1rem;align-items:center}
-  .trow .hide-md{display:none}
-}
 @media(max-width:820px){
   aside{transform:translateX(-100%);transition:transform .3s var(--ease);box-shadow:20px 0 60px rgba(46,16,101,.18);z-index:95;width:var(--S)!important}
   aside.mobile-open{transform:translateX(0)}
@@ -397,7 +364,6 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 </div>
 
 <div id="app">
-  <!-- HEADER -->
   <header>
     <div class="hi">
       <div class="h-left">
@@ -430,7 +396,6 @@ body.sb-collapsed main{margin-left:var(--S-c)}
     </div>
   </header>
 
-  <!-- SIDEBAR -->
   <aside id="sidebar">
     <div class="sec">
       <div class="sec-head"><div class="lbl">Overview</div></div>
@@ -462,7 +427,6 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 
   <div class="backdrop" id="backdrop" onclick="closeMobileSb()"></div>
 
-  <!-- MAIN -->
   <main>
     <div class="mi">
       <div class="crumbs">
@@ -477,8 +441,6 @@ body.sb-collapsed main{margin-left:var(--S-c)}
         <div class="table-wrap">
           <div class="skel-row"><div class="skel" style="width:100px;height:11px"></div><div class="skel" style="flex:1;height:11px"></div><div class="skel" style="width:120px;height:11px"></div></div>
           <div class="skel-row"><div class="skel" style="width:100px;height:11px"></div><div class="skel" style="flex:1;height:11px"></div><div class="skel" style="width:120px;height:11px"></div></div>
-          <div class="skel-row"><div class="skel" style="width:100px;height:11px"></div><div class="skel" style="flex:1;height:11px"></div><div class="skel" style="width:120px;height:11px"></div></div>
-          <div class="skel-row"><div class="skel" style="width:100px;height:11px"></div><div class="skel" style="flex:1;height:11px"></div><div class="skel" style="width:120px;height:11px"></div></div>
         </div>
       </div>
       <div id="content" style="display:none"></div>
@@ -487,7 +449,7 @@ body.sb-collapsed main{margin-left:var(--S-c)}
   </main>
 </div>
 
-<!-- DRAWER — order payment detail -->
+<!-- DRAWER -->
 <div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
 <div class="drawer" id="drawer">
   <div class="dh">
@@ -501,7 +463,7 @@ body.sb-collapsed main{margin-left:var(--S-c)}
   <div class="df" id="drawerFooter"></div>
 </div>
 
-<!-- MODAL — record payment -->
+<!-- PAYMENT MODAL -->
 <div class="overlay" id="payOverlay">
   <div class="modal">
     <div class="mh">
@@ -510,7 +472,6 @@ body.sb-collapsed main{margin-left:var(--S-c)}
     </div>
     <div class="mb">
       <input type="hidden" id="payOrderId">
-      <input type="hidden" id="paySlug">
 
       <div style="background:var(--p-025);border-radius:12px;padding:.9rem 1rem;margin-bottom:1rem">
         <div style="font-family:'Satoshi',sans-serif;font-weight:700;font-size:.9rem;color:var(--p-800)" id="payOrderLabel">—</div>
@@ -567,46 +528,51 @@ const ROLES={
   accountant:{name:'Accountant',permissions:['dashboard','billing','support']}
 };
 
-/* STATE */
 let user=null;
-let accessList=[];
-let pendingInvites=[];
-let currentBusiness=null;
-let currentSlug=null;
-let currentRole='owner';
-let currentPerms=[];
+let accessList=[],pendingInvites=[];
+let currentBusiness=null,currentSlug=null;
+let currentRole='owner',currentPerms=[];
 let orders=[];
-let ordersRef=null, ordersChildAdded=null, ordersChildChanged=null, ordersChildRemoved=null;
-let filter={q:'',method:'all',status:'all',tab:'payments'};
+let ordersRef=null,ordersChildAdded=null,ordersChildChanged=null,ordersChildRemoved=null;
+let filter={q:'',method:'all',tab:'payments'};
 let openOrderId=null;
 let selectedMethod='mpesa';
 
 /* HELPERS */
 const toKES=v=>{if(v==null)return 0;if(typeof v==='number')return isFinite(v)?v:0;const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
 const esc=t=>{if(t==null)return'';const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
-const planName=p=>{if(!p)return'Basic';const m={basic:'Basic',standard:'Standard',complete_branding:'Complete Branding',complete_branding_800:'Complete Branding',premium:'Premium'};return m[String(p).toLowerCase()]||p.charAt(0).toUpperCase()+p.slice(1)};
 const money=n=>'KES '+(toKES(n)).toLocaleString();
+const escCSV=s=>{const str=String(s==null?'':s).replace(/"/g,'""');return /[",\n]/.test(str)?`"${str}"`:str};
 const ago=ts=>{if(!ts)return'';const s=Math.floor((Date.now()-ts)/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';const d=Math.floor(h/24);if(d<7)return d+'d ago';return new Date(ts).toLocaleDateString('en-KE',{day:'2-digit',month:'short',year:'numeric'})};
 const fmtDate=ts=>{if(!ts)return'—';const d=new Date(ts);if(isNaN(d))return'—';return d.toLocaleDateString('en-KE',{day:'2-digit',month:'short',year:'numeric'})};
 const fmtDateTime=ts=>{if(!ts)return'—';const d=new Date(ts);if(isNaN(d))return'—';return d.toLocaleString('en-KE',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})};
 const initials=n=>{if(!n)return'?';return String(n).trim().split(/\s+/).map(x=>x[0]).join('').toUpperCase().slice(0,2)};
 const shortRef=id=>'#'+(id||'').replace(/[^A-Za-z0-9]/g,'').slice(-6).toUpperCase();
-const invoiceNo=(o)=>'INV-'+((o.orderId||o.id||'').replace(/[^A-Za-z0-9]/g,'').slice(-8).toUpperCase()||Date.now().toString(36).toUpperCase());
-const receiptNo=(p,o)=>'RCP-'+((p.id||Date.now().toString(36)).toString().slice(-8).toUpperCase());
+const invoiceNo=o=>'INV-'+((o.orderId||o.id||'').replace(/[^A-Za-z0-9]/g,'').slice(-8).toUpperCase()||Date.now().toString(36).toUpperCase());
+const receiptNo=p=>'RCP-'+((p.id||Date.now().toString(36)).toString().slice(-8).toUpperCase());
 const toast=(msg,type='inf')=>{const ic={suc:'check-circle',err:'exclamation-circle',inf:'info-circle'};const el=document.createElement('div');el.className='tst '+type;el.innerHTML=`<i class="fas fa-${ic[type]}"></i><span>${esc(msg)}</span>`;document.getElementById('toasts').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},3500)};
-
 function hasPermission(perm){if(currentRole==='owner')return true;return currentPerms.includes(perm)}
 
-/* PAYMENT MATH */
+/* ============================================================
+   PAYMENT MATH — order status (fulfillment) is SEPARATE
+   from payment status. Payment status derives only from payments[].
+   ============================================================ */
 function paymentsOf(o){return Array.isArray(o.payments)?o.payments:[]}
 function totalPaid(o){return paymentsOf(o).reduce((s,p)=>s+toKES(p.amount),0)}
 function totalOf(o){return toKES(o.total)}
 function balanceOf(o){return Math.max(0,totalOf(o)-totalPaid(o))}
 function paymentStatus(o){
+  if(o.refunded)return 'refunded';
   const paid=totalPaid(o),total=totalOf(o);
+  if(total<=0)return paid>0?'paid':'unpaid';
   if(paid<=0)return 'unpaid';
   if(paid+0.01>=total)return 'paid';
   return 'partial';
+}
+function orderStatus(o){
+  const s=(o.status||'pending').toLowerCase();
+  if(['delivered','fulfilled','completed'].includes(s))return 'fulfilled';
+  return s;
 }
 
 /* SIDEBAR */
@@ -628,28 +594,19 @@ window.toggleSidebar=()=>{
 window.openMobileSb=()=>{document.getElementById('sidebar').classList.add('mobile-open');document.getElementById('backdrop').classList.add('on')};
 window.closeMobileSb=()=>{document.getElementById('sidebar').classList.remove('mobile-open');document.getElementById('backdrop').classList.remove('on')};
 
-/* MENUS */
 function closeAllMenus(except){
   ['bizMenu','profileMenu'].forEach(id=>{if(id!==except)document.getElementById(id)?.classList.remove('on')});
+  document.querySelectorAll('.dl-menu.on').forEach(el=>{if(except!=='dl')el.classList.remove('on')});
 }
 document.addEventListener('click',e=>{
   const bizWrap=document.getElementById('bizChip')?.parentNode;
   const profileWrap=document.querySelector('.profile-wrap');
   if(!(bizWrap&&bizWrap.contains(e.target)))document.getElementById('bizMenu')?.classList.remove('on');
   if(!(profileWrap&&profileWrap.contains(e.target)))document.getElementById('profileMenu')?.classList.remove('on');
+  if(!e.target.closest('.actions-cell'))document.querySelectorAll('.dl-menu.on').forEach(el=>el.classList.remove('on'));
 });
-window.toggleBizMenu=e=>{
-  e.stopPropagation();
-  const chip=document.getElementById('bizChip');
-  if(chip.classList.contains('readonly'))return;
-  closeAllMenus('bizMenu');
-  document.getElementById('bizMenu').classList.toggle('on');
-};
-window.toggleProfileMenu=e=>{
-  e.stopPropagation();
-  closeAllMenus('profileMenu');
-  document.getElementById('profileMenu').classList.toggle('on');
-};
+window.toggleBizMenu=e=>{e.stopPropagation();const chip=document.getElementById('bizChip');if(chip.classList.contains('readonly'))return;closeAllMenus('bizMenu');document.getElementById('bizMenu').classList.toggle('on')};
+window.toggleProfileMenu=e=>{e.stopPropagation();closeAllMenus('profileMenu');document.getElementById('profileMenu').classList.toggle('on')};
 
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
@@ -660,7 +617,6 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-/* PROFILE MENU */
 function renderProfileMenu(){
   const el=document.getElementById('profileMenu');if(!el)return;
   const email=user?.email||'';
@@ -680,7 +636,6 @@ function renderProfileMenu(){
   `;
 }
 
-/* AUTH */
 auth.onAuthStateChanged(async u=>{
   const splash=document.getElementById('splash');
   if(!u){window.location.replace('/');return}
@@ -699,7 +654,6 @@ window.doSignOut=async()=>{
   window.location.replace('/');
 };
 
-/* GATE */
 async function gateAndLoad(){
   const load=document.getElementById('loading'),ct=document.getElementById('content'),bl=document.getElementById('blocked');
   load.style.display='block';ct.style.display='none';bl.style.display='none';
@@ -709,7 +663,7 @@ async function gateAndLoad(){
   let isAdmin=false;
   try{isAdmin=((await db.ref('admins/'+myUid).once('value')).val()===true)}catch(e){}
 
-  const [subsSnap, myUserSnap, assignSnap, invitesSnap] = await Promise.all([
+  const [subsSnap,myUserSnap,assignSnap,invitesSnap]=await Promise.all([
     db.ref('brandinn_subdomains').once('value').catch(()=>null),
     db.ref('brandinn_users/'+myUid).once('value').catch(()=>null),
     db.ref('user_assignments/'+myUid).once('value').catch(()=>null),
@@ -755,10 +709,7 @@ async function gateAndLoad(){
     pendingInvites.push({id,...i});
   }
 
-  if(!accessList.length){
-    showBlocked('no-access','No Business Found','Your account isn\'t linked to any business yet.');
-    return;
-  }
+  if(!accessList.length){showBlocked('no-access','No Business Found','Your account isn\'t linked to any business yet.');return}
   const savedSlug=localStorage.getItem('brandinn_current_slug');
   const pick=accessList.find(x=>x.slug===urlSlug)||accessList.find(x=>x.slug===savedSlug)||accessList[0];
   currentBusiness=pick;currentSlug=pick.slug;currentRole=pick.role;currentPerms=pick.permissions||[];
@@ -767,7 +718,6 @@ async function gateAndLoad(){
     showBlocked('suspended','Business Suspended',pick.suspensionReason||'This business is currently suspended.');
     return;
   }
-
   localStorage.setItem('brandinn_current_slug',currentSlug);
 
   applyPermissions();
@@ -793,7 +743,6 @@ function applyPermissions(){
   });
 }
 
-/* SWITCHER */
 function renderSwitcher(){
   const b=currentBusiness;if(!b)return;
   const canSwitch=accessList.length>1 || pendingInvites.length>0;
@@ -839,7 +788,6 @@ function renderPendingInvitesBadge(){
   if(bubble){if(pendingInvites.length){bubble.style.display='flex';bubble.textContent=pendingInvites.length}else bubble.style.display='none'}
 }
 
-/* PAGE */
 function renderPage(){
   const ct=document.getElementById('content');
   ct.innerHTML=`
@@ -894,10 +842,9 @@ window.switchTab=t=>{
   renderTable();
 };
 
-/* ORDERS LISTENER — brandinn_orders/{slug} */
 function attachOrders(){
   detach();
-  if(!currentSlug){console.warn('[Billing] no slug');return}
+  if(!currentSlug)return;
   ordersRef=db.ref('brandinn_orders/'+currentSlug);
   const rebuild=()=>{
     ordersRef.once('value').then(snap=>{
@@ -911,14 +858,10 @@ function attachOrders(){
     }).catch(err=>{
       console.error('[Billing] orders error:',err);
       const wrap=document.getElementById('tableWrap');
-      if(wrap){
-        wrap.innerHTML=`<div class="eb"><i class="fas fa-lock" style="color:var(--dan)"></i><h3>Cannot load orders</h3><p>${esc(err.message||'Permission denied')}</p></div>`;
-      }
+      if(wrap)wrap.innerHTML=`<div class="eb"><i class="fas fa-lock" style="color:var(--dan)"></i><h3>Cannot load orders</h3><p>${esc(err.message||'Permission denied')}</p></div>`;
     });
   };
-  ordersChildAdded=rebuild;
-  ordersChildChanged=rebuild;
-  ordersChildRemoved=rebuild;
+  ordersChildAdded=rebuild;ordersChildChanged=rebuild;ordersChildRemoved=rebuild;
   ordersRef.on('child_added',ordersChildAdded);
   ordersRef.on('child_changed',ordersChildChanged);
   ordersRef.on('child_removed',ordersChildRemoved);
@@ -933,20 +876,19 @@ function detach(){
   ordersRef=null;ordersChildAdded=null;ordersChildChanged=null;ordersChildRemoved=null;
 }
 
-/* STATS */
 function updateStats(){
   const todayStart=new Date();todayStart.setHours(0,0,0,0);
   const weekStart=todayStart.getTime()-6*864e5;
   let today=0,week=0;
   orders.forEach(o=>{
     paymentsOf(o).forEach(p=>{
-      const t=p.at||p.createdAt||0;
+      const t=p.at||0;
       if(t>=todayStart.getTime())today+=toKES(p.amount);
       if(t>=weekStart)week+=toKES(p.amount);
     });
   });
   const outstanding=orders.reduce((s,o)=>s+balanceOf(o),0);
-  const unpaidCount=orders.filter(o=>balanceOf(o)>0.01&&paymentStatus(o)!=='refunded').length;
+  const unpaidCount=orders.filter(o=>balanceOf(o)>0.01).length;
 
   const sT=document.getElementById('sToday');if(sT)sT.textContent=today.toLocaleString();
   const sW=document.getElementById('sWeek');if(sW)sW.textContent=week.toLocaleString();
@@ -954,7 +896,6 @@ function updateStats(){
   const sU=document.getElementById('sUnpaid');if(sU)sU.textContent=unpaidCount;
 }
 
-/* FILTER */
 function onFilter(){
   filter.q=(document.getElementById('fSearch').value||'').toLowerCase().trim();
   filter.method=document.getElementById('fMethod').value||'all';
@@ -963,16 +904,11 @@ function onFilter(){
 
 function allPaymentsFlattened(){
   const arr=[];
-  orders.forEach(o=>{
-    paymentsOf(o).forEach(p=>{
-      arr.push({payment:p, order:o});
-    });
-  });
+  orders.forEach(o=>paymentsOf(o).forEach(p=>arr.push({payment:p,order:o})));
   arr.sort((a,b)=>(b.payment.at||0)-(a.payment.at||0));
   return arr;
 }
 
-/* TABLE */
 function renderTable(){
   const wrap=document.getElementById('tableWrap');if(!wrap)return;
   const cnt=document.getElementById('countLbl');
@@ -997,27 +933,33 @@ function renderTable(){
         <div class="table-head">
           <span>Receipt</span>
           <span>Customer</span>
-          <span class="hide-lg">Order</span>
+          <span>Order</span>
           <span>Method</span>
-          <span class="hide-lg">Date</span>
+          <span>Date</span>
           <span style="text-align:right">Amount</span>
-          <span style="text-align:right">Actions</span>
+          <span></span>
         </div>
         ${list.map(x=>{
           const o=x.order,p=x.payment;
           return `<div class="trow" onclick="openDrawer('${esc(o.orderId)}')">
-            <span class="ref">${esc(receiptNo(p,o))}</span>
+            <span class="ref">${esc(receiptNo(p))}</span>
             <div class="cust">
               <div class="nm">${esc(o.customerName||'Customer')}</div>
               <div class="ph">${esc(o.customerPhone||o.customerEmail||'—')}</div>
             </div>
-            <span class="hide-lg ref">${esc(shortRef(o.orderId))}</span>
+            <span class="ref">${esc(shortRef(o.orderId))}</span>
             <span class="method-badge ${esc(p.method||'other')}"><i class="fas fa-${methodIcon(p.method)}"></i>${esc(p.method||'other')}</span>
-            <span class="date hide-lg">${ago(p.at)}</span>
+            <span class="date">${ago(p.at)}</span>
             <span class="amount">${money(p.amount)}</span>
             <div class="actions-cell" onclick="event.stopPropagation()">
-              <button onclick="viewReceipt('${esc(o.orderId)}','${esc(p.id)}')" title="View receipt"><i class="fas fa-receipt"></i></button>
-              <button onclick="printReceipt('${esc(o.orderId)}','${esc(p.id)}')" title="Print receipt"><i class="fas fa-print"></i></button>
+              <button class="dl-btn" onclick="toggleDl(event,'dl-${esc(p.id)}')" title="Download"><i class="fas fa-download"></i></button>
+              <div class="dl-menu" id="dl-${esc(p.id)}">
+                <button onclick="downloadReceiptPDF('${esc(o.orderId)}','${esc(p.id)}')"><i class="fas fa-file-pdf"></i> Receipt (PDF)</button>
+                <button onclick="downloadReceiptPNG('${esc(o.orderId)}','${esc(p.id)}')"><i class="fas fa-file-image"></i> Receipt (PNG)</button>
+                <button onclick="downloadReceiptCSV('${esc(o.orderId)}','${esc(p.id)}')"><i class="fas fa-file-csv"></i> Receipt (CSV)</button>
+                <div class="sep"></div>
+                <button onclick="downloadInvoicePDF('${esc(o.orderId)}')"><i class="fas fa-file-pdf"></i> Invoice (PDF)</button>
+              </div>
             </div>
           </div>`;
         }).join('')}
@@ -1041,33 +983,40 @@ function renderTable(){
 
     wrap.innerHTML=`
       <div class="table-wrap">
-        <div class="table-head">
+        <div class="table-head" style="grid-template-columns:110px 1.6fr 130px 120px 120px 130px 100px 60px">
           <span>Order</span>
           <span>Customer</span>
-          <span class="hide-lg">Date</span>
-          <span class="hide-lg">Method</span>
-          <span style="text-align:right">Total</span>
+          <span>Order status</span>
+          <span>Payment</span>
+          <span>Total</span>
           <span style="text-align:right">Paid</span>
           <span style="text-align:right">Balance</span>
-          <span style="text-align:right">Actions</span>
+          <span></span>
         </div>
         ${list.map(o=>{
           const total=totalOf(o),paid=totalPaid(o),bal=balanceOf(o);
-          const stat=paymentStatus(o);
-          return `<div class="trow" style="grid-template-columns:110px 1.6fr 140px 130px 120px 120px 130px 120px" onclick="openDrawer('${esc(o.orderId)}')">
+          const pstat=paymentStatus(o);
+          const ostat=orderStatus(o);
+          return `<div class="trow" style="grid-template-columns:110px 1.6fr 130px 120px 120px 130px 100px 60px" onclick="openDrawer('${esc(o.orderId)}')">
             <span class="ref">${esc(shortRef(o.orderId))}</span>
             <div class="cust">
               <div class="nm">${esc(o.customerName||'Customer')}</div>
               <div class="ph">${esc(o.customerPhone||o.customerEmail||'—')}</div>
             </div>
-            <span class="date hide-lg">${ago(o.createdAt)}</span>
-            <span class="method-badge ${esc(o.paymentMethod||'other')}"><i class="fas fa-${methodIcon(o.paymentMethod)}"></i>${esc(o.paymentMethod||'—')}</span>
+            <span class="order-badge ${esc(ostat)}">${esc(ostat)}</span>
+            <span class="status-badge ${esc(pstat)}">${esc(pstat)}</span>
             <span class="amount">${money(total)}</span>
             <span class="amount" style="color:var(--suc)">${money(paid)}</span>
             <span class="amount" style="color:var(--dan)">${money(bal)}</span>
             <div class="actions-cell" onclick="event.stopPropagation()">
-              <button onclick="openPay('${esc(o.orderId)}')" title="Record payment"><i class="fas fa-plus"></i></button>
-              <button onclick="viewInvoice('${esc(o.orderId)}')" title="View invoice"><i class="fas fa-file-invoice"></i></button>
+              <button class="dl-btn" onclick="toggleDl(event,'dl-out-${esc(o.orderId)}')" title="Download"><i class="fas fa-download"></i></button>
+              <div class="dl-menu" id="dl-out-${esc(o.orderId)}">
+                <button onclick="openPay('${esc(o.orderId)}')"><i class="fas fa-plus"></i> Record payment</button>
+                <div class="sep"></div>
+                <button onclick="downloadInvoicePDF('${esc(o.orderId)}')"><i class="fas fa-file-pdf"></i> Invoice (PDF)</button>
+                <button onclick="downloadInvoicePNG('${esc(o.orderId)}')"><i class="fas fa-file-image"></i> Invoice (PNG)</button>
+                <button onclick="downloadInvoiceCSV('${esc(o.orderId)}')"><i class="fas fa-file-csv"></i> Invoice (CSV)</button>
+              </div>
             </div>
           </div>`;
         }).join('')}
@@ -1083,7 +1032,7 @@ function renderTable(){
       const hay=((o.customerName||'')+' '+(o.customerPhone||'')+' '+(o.orderId||'')).toLowerCase();
       return hay.includes(filter.q);
     });
-    if(cnt)cnt.textContent=`${list.length} order${list.length===1?'':'s'}`;
+    if(cnt)cnt.textContent=`${list.length} invoice${list.length===1?'':'s'}`;
 
     if(!list.length){
       wrap.innerHTML=`<div class="eb"><i class="fas fa-file-invoice"></i><h3>No orders yet</h3><p>Invoices are generated from orders.</p></div>`;
@@ -1095,27 +1044,34 @@ function renderTable(){
         <div class="table-head">
           <span>Invoice</span>
           <span>Customer</span>
-          <span class="hide-lg">Order</span>
-          <span>Status</span>
-          <span class="hide-lg">Date</span>
+          <span>Order</span>
+          <span>Order status</span>
+          <span>Payment</span>
           <span style="text-align:right">Total</span>
-          <span style="text-align:right">Actions</span>
+          <span></span>
         </div>
         ${list.map(o=>{
-          const stat=paymentStatus(o);
+          const pstat=paymentStatus(o);
+          const ostat=orderStatus(o);
           return `<div class="trow" onclick="openDrawer('${esc(o.orderId)}')">
             <span class="ref">${esc(invoiceNo(o))}</span>
             <div class="cust">
               <div class="nm">${esc(o.customerName||'Customer')}</div>
               <div class="ph">${esc(o.customerPhone||o.customerEmail||'—')}</div>
             </div>
-            <span class="hide-lg ref">${esc(shortRef(o.orderId))}</span>
-            <span class="status-badge ${esc(stat)}">${esc(stat)}</span>
-            <span class="date hide-lg">${ago(o.createdAt)}</span>
+            <span class="ref">${esc(shortRef(o.orderId))}</span>
+            <span class="order-badge ${esc(ostat)}">${esc(ostat)}</span>
+            <span class="status-badge ${esc(pstat)}">${esc(pstat)}</span>
             <span class="amount">${money(o.total)}</span>
             <div class="actions-cell" onclick="event.stopPropagation()">
-              <button onclick="viewInvoice('${esc(o.orderId)}')" title="View invoice"><i class="fas fa-file-invoice"></i></button>
-              <button onclick="printInvoice('${esc(o.orderId)}')" title="Print invoice"><i class="fas fa-print"></i></button>
+              <button class="dl-btn" onclick="toggleDl(event,'dl-inv-${esc(o.orderId)}')" title="Download"><i class="fas fa-download"></i></button>
+              <div class="dl-menu" id="dl-inv-${esc(o.orderId)}">
+                <button onclick="downloadInvoicePDF('${esc(o.orderId)}')"><i class="fas fa-file-pdf"></i> Invoice (PDF)</button>
+                <button onclick="downloadInvoicePNG('${esc(o.orderId)}')"><i class="fas fa-file-image"></i> Invoice (PNG)</button>
+                <button onclick="downloadInvoiceCSV('${esc(o.orderId)}')"><i class="fas fa-file-csv"></i> Invoice (CSV)</button>
+                <div class="sep"></div>
+                <button onclick="downloadInvoiceHTML('${esc(o.orderId)}')"><i class="fas fa-file-code"></i> Invoice (HTML)</button>
+              </div>
             </div>
           </div>`;
         }).join('')}
@@ -1134,7 +1090,14 @@ function methodIcon(m){
   return'tag';
 }
 
-/* DRAWER */
+window.toggleDl=(e,id)=>{
+  e.stopPropagation();
+  const menu=document.getElementById(id);
+  const isOpen=menu.classList.contains('on');
+  document.querySelectorAll('.dl-menu.on').forEach(el=>el.classList.remove('on'));
+  if(!isOpen)menu.classList.add('on');
+};
+
 window.openDrawer=id=>{
   const o=orders.find(x=>x.orderId===id);if(!o)return;
   openOrderId=id;
@@ -1161,7 +1124,8 @@ function refreshDrawer(){
 function drawerBodyHTML(o){
   const items=Array.isArray(o.items)?o.items:[];
   const total=totalOf(o),paid=totalPaid(o),bal=balanceOf(o);
-  const stat=paymentStatus(o);
+  const pstat=paymentStatus(o);
+  const ostat=orderStatus(o);
   const pays=paymentsOf(o).slice().sort((a,b)=>(b.at||0)-(a.at||0));
 
   return `
@@ -1171,7 +1135,8 @@ function drawerBodyHTML(o){
       ${o.customerPhone?`<div class="kv"><span class="k">Phone</span><span class="v">${esc(o.customerPhone)}</span></div>`:''}
       ${o.customerEmail?`<div class="kv"><span class="k">Email</span><span class="v">${esc(o.customerEmail)}</span></div>`:''}
       <div class="kv"><span class="k">Placed</span><span class="v">${fmtDateTime(o.createdAt)}</span></div>
-      <div class="kv"><span class="k">Status</span><span class="v"><span class="status-badge ${esc(stat)}">${esc(stat)}</span></span></div>
+      <div class="kv"><span class="k">Order status</span><span class="v"><span class="order-badge ${esc(ostat)}">${esc(ostat)}</span></span></div>
+      <div class="kv"><span class="k">Payment status</span><span class="v"><span class="status-badge ${esc(pstat)}">${esc(pstat)}</span></span></div>
     </div>
 
     <div class="dsec"><h4>Items (${items.length})</h4>
@@ -1198,7 +1163,10 @@ function drawerBodyHTML(o){
               <div class="ttl">${esc(p.method||'payment')} · ${money(p.amount)}</div>
               <div class="sub">${fmtDateTime(p.at)}${p.ref?' · ref '+esc(p.ref):''}${p.byName?' · by '+esc(p.byName):''}</div>
             </div>
-            <button class="b b-gh b-xs" onclick="viewReceipt('${esc(o.orderId)}','${esc(p.id)}')" title="Receipt"><i class="fas fa-receipt"></i></button>
+            <div class="pay-dl">
+              <button onclick="downloadReceiptPDF('${esc(o.orderId)}','${esc(p.id)}')" title="Receipt PDF"><i class="fas fa-file-pdf"></i></button>
+              <button onclick="downloadReceiptCSV('${esc(o.orderId)}','${esc(p.id)}')" title="Receipt CSV"><i class="fas fa-file-csv"></i></button>
+            </div>
           </div>
         `).join('')}
       </div>`:'<p style="font-size:.8rem;color:var(--t3)">No payments recorded yet.</p>'}
@@ -1208,14 +1176,14 @@ function drawerBodyHTML(o){
 
 function drawerFooterHTML(o){
   const bal=balanceOf(o);
+  const pays=paymentsOf(o);
   return `
     <button class="b b-pr" onclick="openPay('${esc(o.orderId)}')"><i class="fas fa-plus"></i> Record payment</button>
-    <button class="b b-gh" onclick="viewInvoice('${esc(o.orderId)}')"><i class="fas fa-file-invoice"></i> Invoice</button>
-    ${bal<=0.01?`<button class="b b-gh" onclick="viewReceipt('${esc(o.orderId)}')"><i class="fas fa-receipt"></i> Receipt</button>`:''}
+    <button class="b b-gh" onclick="downloadInvoicePDF('${esc(o.orderId)}')"><i class="fas fa-file-pdf"></i> Invoice PDF</button>
+    ${pays.length?`<button class="b b-gh" onclick="downloadReceiptPDF('${esc(o.orderId)}','${esc(pays[pays.length-1].id)}')"><i class="fas fa-file-pdf"></i> Latest receipt</button>`:''}
   `;
 }
 
-/* RECORD PAYMENT */
 window.openPay=id=>{
   const o=orders.find(x=>x.orderId===id);if(!o)return;
   const bal=balanceOf(o);
@@ -1249,16 +1217,7 @@ window.savePayment=async()=>{
   btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Saving…';
 
   const paymentId='pay_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-  const payment={
-    id:paymentId,
-    amount,
-    method:selectedMethod,
-    ref,
-    notes,
-    at:Date.now(),
-    by:user.uid,
-    byName:user.displayName||user.email||'User'
-  };
+  const payment={id:paymentId,amount,method:selectedMethod,ref,notes,at:Date.now(),by:user.uid,byName:user.displayName||user.email||'User'};
   const list=paymentsOf(o).slice();
   list.push(payment);
 
@@ -1274,269 +1233,515 @@ window.savePayment=async()=>{
   }
 };
 
-/* PRINT / VIEW */
-function buildInvoiceHTML(o){
+/* ============================================================
+   INVOICE + RECEIPT BUILDERS
+   ============================================================ */
+function buildInvoiceData(o){
   const items=Array.isArray(o.items)?o.items:[];
   const total=totalOf(o),paid=totalPaid(o),bal=balanceOf(o);
   const stat=paymentStatus(o);
   const bizName=currentBusiness.name||currentBusiness.slug||'Business';
-  const bizContact=[
-    currentBusiness.email||'',
-    currentBusiness.phone||''
-  ].filter(Boolean).join(' · ');
+  const bizContact=[currentBusiness.email||'',currentBusiness.phone||''].filter(Boolean).join(' · ');
+  return {
+    type:'invoice',
+    no:invoiceNo(o),
+    title:'Invoice',
+    bizName,bizContact,
+    customer:{
+      name:o.customerName||'Customer',
+      phone:o.customerPhone||'',
+      email:o.customerEmail||'',
+      address:o.customerAddress||''
+    },
+    orderRef:shortRef(o.orderId),
+    orderId:o.orderId,
+    orderStatus:orderStatus(o),
+    paymentStatus:stat,
+    date:fmtDate(o.createdAt),
+    items:items.map(i=>({
+      name:i.name||i.title||'Item',
+      qty:Number(i.qty||i.quantity)||1,
+      price:toKES(i.price),
+      total:toKES(i.price)*(Number(i.qty||i.quantity)||1)
+    })),
+    subtotal:toKES(o.subtotal!=null?o.subtotal:total),
+    shipping:toKES(o.shipping),
+    total,paid,balance:bal
+  };
+}
 
+function buildReceiptData(o,p){
+  const bizName=currentBusiness.name||currentBusiness.slug||'Business';
+  return {
+    type:'receipt',
+    no:receiptNo(p),
+    title:'Receipt',
+    bizName,
+    bizContact:[currentBusiness.email||'',currentBusiness.phone||''].filter(Boolean).join(' · '),
+    customer:{
+      name:o.customerName||'Customer',
+      phone:o.customerPhone||'',
+      email:o.customerEmail||''
+    },
+    orderRef:shortRef(o.orderId),
+    orderId:o.orderId,
+    date:fmtDateTime(p.at),
+    method:p.method||'—',
+    ref:p.ref||'',
+    notes:p.notes||'',
+    amount:toKES(p.amount),
+    byName:p.byName||''
+  };
+}
+
+/* ============================================================
+   DOWNLOAD — PDF (jsPDF lazy-loaded)
+   ============================================================ */
+async function ensureJsPDF(){
+  if(window.jspdf&&window.jspdf.jsPDF)return window.jspdf.jsPDF;
+  await new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    s.onload=resolve;s.onerror=reject;
+    document.head.appendChild(s);
+  });
+  return window.jspdf.jsPDF;
+}
+
+async function downloadInvoicePDF(orderId){
+  const o=orders.find(x=>x.orderId===orderId);if(!o){toast('Order not found','err');return}
+  try{
+    const jsPDF=await ensureJsPDF();
+    const data=buildInvoiceData(o);
+    const doc=makePdfDoc(jsPDF,data);
+    doc.save(safeFilename('Invoice',data.no)+'.pdf');
+    toast('Invoice PDF downloaded','suc');
+  }catch(e){
+    console.error(e);
+    toast('PDF generation failed — falling back to CSV','err');
+    downloadInvoiceCSV(orderId);
+  }
+}
+
+async function downloadReceiptPDF(orderId,paymentId){
+  const o=orders.find(x=>x.orderId===orderId);if(!o){toast('Order not found','err');return}
+  const p=paymentsOf(o).find(x=>x.id===paymentId);
+  if(!p){toast('Payment not found','err');return}
+  try{
+    const jsPDF=await ensureJsPDF();
+    const data=buildReceiptData(o,p);
+    const doc=makePdfDoc(jsPDF,data);
+    doc.save(safeFilename('Receipt',data.no)+'.pdf');
+    toast('Receipt PDF downloaded','suc');
+  }catch(e){
+    console.error(e);
+    toast('PDF generation failed — falling back to CSV','err');
+    downloadReceiptCSV(orderId,paymentId);
+  }
+}
+
+function makePdfDoc(JsPDF,data){
+  const doc=new JsPDF({unit:'pt',format:'a4'});
+  const W=doc.internal.pageSize.getWidth();
+  const M=40;
+  let y=M;
+
+  // Header
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(22);
+  doc.setTextColor(91,33,182);
+  doc.text(data.bizName,W-M,y,{align:'right'});
+  y+=22;
+  doc.setFont('helvetica','normal');
+  doc.setFontSize(9);
+  doc.setTextColor(120,120,120);
+  if(data.bizContact)doc.text(data.bizContact,W-M,y,{align:'right'});
+
+  // Title
+  y=M;
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(26);
+  doc.setTextColor(30,20,60);
+  doc.text(data.title.toUpperCase(),M,y);
+  y+=22;
+  doc.setFont('helvetica','normal');
+  doc.setFontSize(10);
+  doc.setTextColor(120,120,120);
+  doc.text(data.no,M,y);
+
+  // Divider
+  y+=14;
+  doc.setDrawColor(230,225,245);
+  doc.setLineWidth(1);
+  doc.line(M,y,W-M,y);
+  y+=24;
+
+  // Billed to / details
+  const boxW=(W-M*2)/2;
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(9);
+  doc.setTextColor(150,120,220);
+  doc.text('BILLED TO',M,y);
+  doc.text('DETAILS',M+boxW+20,y);
+  y+=14;
+  doc.setFont('helvetica','normal');
+  doc.setFontSize(10);
+  doc.setTextColor(30,20,60);
+  const custLines=[
+    data.customer.name,
+    data.customer.phone,
+    data.customer.email,
+    data.customer.address
+  ].filter(Boolean);
+  custLines.forEach((l,i)=>doc.text(String(l),M,y+i*13));
+  const detLines= data.type==='invoice' ? [
+    `Order ${data.orderRef}`,
+    `Date ${data.date}`,
+    `Order status: ${data.orderStatus}`,
+    `Payment: ${data.paymentStatus}`
+  ] : [
+    `Order ${data.orderRef}`,
+    `Date ${data.date}`,
+    `Method ${data.method}`,
+    data.ref?`Ref ${data.ref}`:''
+  ].filter(Boolean);
+  detLines.forEach((l,i)=>doc.text(String(l),M+boxW+20,y+i*13));
+  y+=Math.max(custLines.length,detLines.length)*13+20;
+
+  // Items / receipt body
+  if(data.type==='invoice'){
+    doc.setFillColor(245,243,255);
+    doc.rect(M,y-14,W-M*2,22,'F');
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(9);
+    doc.setTextColor(91,33,182);
+    doc.text('DESCRIPTION',M+8,y);
+    doc.text('QTY',W-M-160,y,{align:'right'});
+    doc.text('AMOUNT',W-M-8,y,{align:'right'});
+    y+=22;
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(10);
+    doc.setTextColor(30,20,60);
+    data.items.forEach(it=>{
+      doc.text(String(it.name).slice(0,60),M+8,y);
+      doc.text(String(it.qty),W-M-160,y,{align:'right'});
+      doc.text('KES '+it.total.toLocaleString(),W-M-8,y,{align:'right'});
+      y+=16;
+      doc.setDrawColor(240,238,250);
+      doc.line(M,y-6,W-M,y-6);
+    });
+    y+=20;
+    // Totals
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(10);
+    doc.setTextColor(90,74,122);
+    doc.text('Subtotal',W-M-160,y);doc.text('KES '+data.subtotal.toLocaleString(),W-M-8,y,{align:'right'});y+=14;
+    if(data.shipping>0){doc.text('Shipping',W-M-160,y);doc.text('KES '+data.shipping.toLocaleString(),W-M-8,y,{align:'right'});y+=14;}
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(12);
+    doc.setTextColor(30,20,60);
+    doc.text('Total',W-M-160,y);doc.text('KES '+data.total.toLocaleString(),W-M-8,y,{align:'right'});y+=18;
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(10);
+    doc.setTextColor(16,185,129);
+    doc.text('Paid',W-M-160,y);doc.text('KES '+data.paid.toLocaleString(),W-M-8,y,{align:'right'});y+=14;
+    if(data.balance>0.01){
+      doc.setTextColor(239,68,68);
+      doc.text('Balance due',W-M-160,y);doc.text('KES '+data.balance.toLocaleString(),W-M-8,y,{align:'right'});y+=14;
+    }
+  } else {
+    doc.setFillColor(245,243,255);
+    doc.rect(M,y-14,W-M*2,22,'F');
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(9);
+    doc.setTextColor(91,33,182);
+    doc.text('DESCRIPTION',M+8,y);
+    doc.text('AMOUNT',W-M-8,y,{align:'right'});
+    y+=22;
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(10);
+    doc.setTextColor(30,20,60);
+    doc.text('Payment for order '+data.orderRef,M+8,y);
+    doc.text('KES '+data.amount.toLocaleString(),W-M-8,y,{align:'right'});
+    y+=24;
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(12);
+    doc.text('Total received',W-M-160,y);
+    doc.text('KES '+data.amount.toLocaleString(),W-M-8,y,{align:'right'});
+    y+=18;
+  }
+
+  // Stamp
+  y+=10;
+  const stampText=data.type==='invoice'?String(data.paymentStatus||'').toUpperCase():'PAID';
+  const stampColors={PAID:[16,185,129],PARTIAL:[37,99,235],UNPAID:[220,38,38],REFUNDED:[100,116,139]};
+  const c=stampColors[stampText]||[100,116,139];
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(11);
+  doc.setTextColor(c[0],c[1],c[2]);
+  doc.text(stampText,W/2,y,{align:'center'});
+
+  // Footer
+  const H=doc.internal.pageSize.getHeight();
+  doc.setDrawColor(230,225,245);
+  doc.line(M,H-70,W-M,H-70);
+  doc.setFont('helvetica','normal');
+  doc.setFontSize(9);
+  doc.setTextColor(140,140,140);
+  doc.text('Thank you for your business.',W/2,H-50,{align:'center'});
+  doc.text(data.bizName,W/2,H-36,{align:'center'});
+
+  return doc;
+}
+
+/* ============================================================
+   DOWNLOAD — PNG (via canvas rendering of an HTML string)
+   ============================================================ */
+async function downloadPNG(htmlBuilder,filename){
+  try{
+    const html2canvas=await ensureHtml2Canvas();
+    const host=document.createElement('div');
+    host.style.cssText='position:fixed;left:-99999px;top:0;background:#fff;width:700px;padding:0;';
+    host.innerHTML=htmlBuilder();
+    document.body.appendChild(host);
+    await new Promise(r=>setTimeout(r,50));
+    const canvas=await html2canvas(host.firstElementChild,{scale:2,backgroundColor:'#ffffff',logging:false});
+    host.remove();
+    const url=canvas.toDataURL('image/png');
+    triggerDownload(url,filename+'.png');
+    toast('PNG downloaded','suc');
+  }catch(e){
+    console.error(e);
+    toast('PNG failed — falling back to PDF','err');
+  }
+}
+async function ensureHtml2Canvas(){
+  if(window.html2canvas)return window.html2canvas;
+  await new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    s.onload=resolve;s.onerror=reject;
+    document.head.appendChild(s);
+  });
+  return window.html2canvas;
+}
+window.downloadInvoicePNG=orderId=>{
+  const o=orders.find(x=>x.orderId===orderId);if(!o)return;
+  const data=buildInvoiceData(o);
+  downloadPNG(()=>docHTML(data),safeFilename('Invoice',data.no));
+};
+window.downloadReceiptPNG=(orderId,paymentId)=>{
+  const o=orders.find(x=>x.orderId===orderId);if(!o)return;
+  const p=paymentsOf(o).find(x=>x.id===paymentId);if(!p)return;
+  const data=buildReceiptData(o,p);
+  downloadPNG(()=>docHTML(data),safeFilename('Receipt',data.no));
+};
+
+/* ============================================================
+   DOWNLOAD — CSV
+   ============================================================ */
+window.downloadInvoiceCSV=orderId=>{
+  const o=orders.find(x=>x.orderId===orderId);if(!o)return;
+  const data=buildInvoiceData(o);
+  const rows=[
+    ['Invoice',data.no],
+    ['Date',data.date],
+    ['Business',data.bizName],
+    ['Customer',data.customer.name],
+    ['Phone',data.customer.phone],
+    ['Email',data.customer.email],
+    ['Order',data.orderRef],
+    ['Order status',data.orderStatus],
+    ['Payment status',data.paymentStatus],
+    [],
+    ['Description','Qty','Price','Amount']
+  ];
+  data.items.forEach(it=>rows.push([it.name,it.qty,it.price,it.total]));
+  rows.push([]);
+  rows.push(['Subtotal','','',data.subtotal]);
+  if(data.shipping>0)rows.push(['Shipping','','',data.shipping]);
+  rows.push(['Total','','',data.total]);
+  rows.push(['Paid','','',data.paid]);
+  rows.push(['Balance','','',data.balance]);
+  const csv=rows.map(r=>r.map(escCSV).join(',')).join('\n');
+  triggerDownload('data:text/csv;charset=utf-8,'+encodeURIComponent(csv),safeFilename('Invoice',data.no)+'.csv');
+  toast('Invoice CSV downloaded','suc');
+};
+window.downloadReceiptCSV=(orderId,paymentId)=>{
+  const o=orders.find(x=>x.orderId===orderId);if(!o)return;
+  const p=paymentsOf(o).find(x=>x.id===paymentId);if(!p)return;
+  const data=buildReceiptData(o,p);
+  const rows=[
+    ['Receipt',data.no],
+    ['Date',data.date],
+    ['Business',data.bizName],
+    ['Customer',data.customer.name],
+    ['Phone',data.customer.phone],
+    ['Order',data.orderRef],
+    ['Method',data.method],
+    ['Reference',data.ref],
+    ['Amount',data.amount],
+    ['Recorded by',data.byName]
+  ];
+  const csv=rows.map(r=>r.map(escCSV).join(',')).join('\n');
+  triggerDownload('data:text/csv;charset=utf-8,'+encodeURIComponent(csv),safeFilename('Receipt',data.no)+'.csv');
+  toast('Receipt CSV downloaded','suc');
+};
+
+/* ============================================================
+   DOWNLOAD — self-contained HTML
+   ============================================================ */
+window.downloadInvoiceHTML=orderId=>{
+  const o=orders.find(x=>x.orderId===orderId);if(!o)return;
+  const data=buildInvoiceData(o);
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(data.no)}</title><style>${docCSS()}</style></head><body>${docHTML(data)}</body></html>`;
+  triggerDownload('data:text/html;charset=utf-8,'+encodeURIComponent(html),safeFilename('Invoice',data.no)+'.html');
+  toast('Invoice HTML downloaded','suc');
+};
+
+/* ============================================================
+   DOC HTML + CSS (also used for PNG)
+   ============================================================ */
+function docCSS(){
   return `
-    <div class="doc-sheet">
-      <div class="doc-head">
-        <div>
-          <h1>${esc(bizName)}</h1>
-          <div class="doc-sub">${esc(bizContact||'')}</div>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Helvetica',Arial,sans-serif;background:#fff;color:#1a1a1a;padding:0}
+    .doc{background:#fff;padding:36px;max-width:640px;margin:0 auto}
+    .doc h1{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:2px;color:#1a1a1a}
+    .doc .sub{font-size:11px;color:#888;margin-bottom:20px}
+    .doc .head{display:flex;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid #e5e5e5;margin-bottom:18px}
+    .doc .head .biz{max-width:50%}
+    .doc .head .title{text-align:right}
+    .doc .head .title h1{font-size:20px}
+    .doc .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:20px}
+    .doc .grid h4{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:#8b7aa8;margin-bottom:6px}
+    .doc .grid p{font-size:12px;line-height:1.6;color:#1a1a1a}
+    .doc table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:12px}
+    .doc table th{text-align:left;padding:8px;background:#f5f3ff;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:#5b21b6;border-bottom:1px solid #e5e5e5}
+    .doc table td{padding:8px;border-bottom:1px solid #f0f0f0;color:#1a1a1a}
+    .doc table td.rt{text-align:right}
+    .doc .totals{display:flex;flex-direction:column;gap:4px;align-items:flex-end;margin-bottom:14px}
+    .doc .totals .row{display:flex;gap:32px;justify-content:flex-end;font-size:12px;min-width:240px}
+    .doc .totals .row.grand{font-size:15px;font-weight:700;padding-top:8px;margin-top:4px;border-top:2px solid #5b21b6;color:#5b21b6}
+    .doc .stamp{display:inline-block;font-weight:800;font-size:10px;letter-spacing:1.2px;padding:6px 14px;border-radius:4px;text-transform:uppercase;margin:8px auto}
+    .doc .stamp.paid{background:#d1fae5;color:#047857}
+    .doc .stamp.unpaid{background:#fee2e2;color:#b91c1c}
+    .doc .stamp.partial{background:#dbeafe;color:#1d4ed8}
+    .doc .stamp.refunded{background:#f1f5f9;color:#4b5563}
+    .doc .stamp-wrap{text-align:center;margin:14px 0}
+    .doc .foot{font-size:10px;color:#888;text-align:center;padding-top:16px;border-top:1px solid #e5e5e5;line-height:1.6}
+  `;
+}
+function docHTML(data){
+  if(data.type==='invoice'){
+    return `<div class="doc">
+      <div class="head">
+        <div class="biz">
+          <h1>${esc(data.bizName)}</h1>
+          <div class="sub">${esc(data.bizContact||'')}</div>
         </div>
-        <div style="text-align:right">
-          <h1 style="font-size:1.3rem">INVOICE</h1>
-          <div class="doc-sub">${esc(invoiceNo(o))}</div>
+        <div class="title">
+          <h1>INVOICE</h1>
+          <div class="sub">${esc(data.no)}</div>
         </div>
       </div>
-
-      <div class="from-to">
+      <div class="grid">
         <div>
           <h4>Billed to</h4>
-          <p>
-            <strong>${esc(o.customerName||'Customer')}</strong><br>
-            ${o.customerPhone?esc(o.customerPhone)+'<br>':''}
-            ${o.customerEmail?esc(o.customerEmail)+'<br>':''}
-            ${o.customerAddress?esc(o.customerAddress):''}
-          </p>
+          <p><strong>${esc(data.customer.name)}</strong><br>${data.customer.phone?esc(data.customer.phone)+'<br>':''}${data.customer.email?esc(data.customer.email)+'<br>':''}${esc(data.customer.address||'')}</p>
         </div>
         <div>
           <h4>Details</h4>
-          <p>
-            Order: <strong>${esc(shortRef(o.orderId))}</strong><br>
-            Date: ${fmtDate(o.createdAt)}<br>
-            Method: ${esc(o.paymentMethod||'—')}
-          </p>
+          <p>Order: <strong>${esc(data.orderRef)}</strong><br>Date: ${esc(data.date)}<br>Order status: ${esc(data.orderStatus)}<br>Payment: ${esc(data.paymentStatus)}</p>
         </div>
       </div>
-
       <table>
-        <thead>
-          <tr>
-            <th style="width:60%">Description</th>
-            <th style="width:15%;text-align:right">Qty</th>
-            <th style="width:25%;text-align:right">Amount</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${items.map(i=>{
-            const qty=Number(i.qty||i.quantity)||1;
-            const price=toKES(i.price);
-            return `<tr><td>${esc(i.name||i.title||'Item')}</td><td class="rt">${qty}</td><td class="rt">${money(price*qty)}</td></tr>`;
-          }).join('')}
-        </tbody>
+        <thead><tr><th style="width:60%">Description</th><th style="width:15%;text-align:right">Qty</th><th style="width:25%;text-align:right">Amount</th></tr></thead>
+        <tbody>${data.items.map(it=>`<tr><td>${esc(it.name)}</td><td class="rt">${it.qty}</td><td class="rt">KES ${it.total.toLocaleString()}</td></tr>`).join('')}</tbody>
       </table>
-
-      <div class="doc-totals">
-        <div class="row"><span>Subtotal</span><span>${money(o.subtotal!=null?o.subtotal:total)}</span></div>
-        ${o.shipping?`<div class="row"><span>Shipping</span><span>${money(o.shipping)}</span></div>`:''}
-        <div class="row grand"><span>Total</span><span>${money(total)}</span></div>
-        ${paid>0?`<div class="row"><span>Paid</span><span>${money(paid)}</span></div>`:''}
-        ${bal>0.01?`<div class="row"><span>Balance due</span><span>${money(bal)}</span></div>`:''}
+      <div class="totals">
+        <div class="row"><span>Subtotal</span><span>KES ${data.subtotal.toLocaleString()}</span></div>
+        ${data.shipping>0?`<div class="row"><span>Shipping</span><span>KES ${data.shipping.toLocaleString()}</span></div>`:''}
+        <div class="row grand"><span>Total</span><span>KES ${data.total.toLocaleString()}</span></div>
+        <div class="row"><span>Paid</span><span>KES ${data.paid.toLocaleString()}</span></div>
+        ${data.balance>0.01?`<div class="row"><span>Balance due</span><span>KES ${data.balance.toLocaleString()}</span></div>`:''}
       </div>
-
-      <div style="text-align:center">
-        <span class="stamp ${esc(stat)}">${esc(stat)}</span>
-      </div>
-
-      <div class="doc-footer">
-        Thank you for your business.<br>
-        For questions about this invoice, contact ${esc(bizName)}.
-      </div>
-    </div>
-  `;
-}
-
-function buildReceiptHTML(o,p){
-  if(!p){
-    const pays=paymentsOf(o);
-    p=pays[pays.length-1]||{amount:0,method:o.paymentMethod||'—',at:Date.now()};
+      <div class="stamp-wrap"><span class="stamp ${esc(data.paymentStatus)}">${esc(data.paymentStatus)}</span></div>
+      <div class="foot">Thank you for your business.<br>${esc(data.bizName)}</div>
+    </div>`;
   }
-  const bizName=currentBusiness.name||currentBusiness.slug||'Business';
-  return `
-    <div class="doc-sheet">
-      <div class="doc-head">
-        <div>
-          <h1>${esc(bizName)}</h1>
-          <div class="doc-sub">Payment receipt</div>
-        </div>
-        <div style="text-align:right">
-          <h1 style="font-size:1.3rem">RECEIPT</h1>
-          <div class="doc-sub">${esc(receiptNo(p,o))}</div>
-        </div>
+  return `<div class="doc">
+    <div class="head">
+      <div class="biz">
+        <h1>${esc(data.bizName)}</h1>
+        <div class="sub">Payment receipt</div>
       </div>
-
-      <div class="from-to">
-        <div>
-          <h4>Received from</h4>
-          <p>
-            <strong>${esc(o.customerName||'Customer')}</strong><br>
-            ${o.customerPhone?esc(o.customerPhone)+'<br>':''}
-            ${o.customerEmail?esc(o.customerEmail):''}
-          </p>
-        </div>
-        <div>
-          <h4>Payment details</h4>
-          <p>
-            Date: <strong>${fmtDateTime(p.at)}</strong><br>
-            Method: ${esc(p.method||'—')}<br>
-            ${p.ref?'Ref: '+esc(p.ref):''}
-          </p>
-        </div>
-      </div>
-
-      <table>
-        <thead>
-          <tr>
-            <th style="width:60%">Description</th>
-            <th style="width:40%;text-align:right">Amount</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Payment for order ${esc(shortRef(o.orderId))}</td><td class="rt">${money(p.amount)}</td></tr>
-        </tbody>
-      </table>
-
-      <div class="doc-totals">
-        <div class="row grand"><span>Total received</span><span>${money(p.amount)}</span></div>
-      </div>
-
-      <div style="text-align:center">
-        <span class="stamp paid">PAID</span>
-      </div>
-
-      <div class="doc-footer">
-        Thank you for your payment.<br>
-        This is an official receipt from ${esc(bizName)}.
+      <div class="title">
+        <h1>RECEIPT</h1>
+        <div class="sub">${esc(data.no)}</div>
       </div>
     </div>
-  `;
-}
-
-window.viewInvoice=id=>{
-  const o=orders.find(x=>x.orderId===id);if(!o)return;
-  openPrint(buildInvoiceHTML(o),'Invoice · '+invoiceNo(o));
-};
-window.printInvoice=id=>{
-  const o=orders.find(x=>x.orderId===id);if(!o)return;
-  openPrint(buildInvoiceHTML(o),'Invoice · '+invoiceNo(o),true);
-};
-window.viewReceipt=(id,pid)=>{
-  const o=orders.find(x=>x.orderId===id);if(!o)return;
-  let p=null;
-  if(pid)p=paymentsOf(o).find(x=>x.id===pid);
-  if(!p){const list=paymentsOf(o);p=list[list.length-1]}
-  if(!p){toast('No payment to receipt','err');return}
-  openPrint(buildReceiptHTML(o,p),'Receipt · '+receiptNo(p,o));
-};
-window.printReceipt=(id,pid)=>{
-  const o=orders.find(x=>x.orderId===id);if(!o)return;
-  let p=null;
-  if(pid)p=paymentsOf(o).find(x=>x.id===pid);
-  if(!p){const list=paymentsOf(o);p=list[list.length-1]}
-  if(!p){toast('No payment to receipt','err');return}
-  openPrint(buildReceiptHTML(o,p),'Receipt · '+receiptNo(p,o),true);
-};
-
-function openPrint(html,title,autoPrint){
-  const w=window.open('','_blank','width=800,height=900');
-  if(!w){toast('Allow pop-ups to view invoice','err');return}
-  w.document.write(`
-    <!DOCTYPE html><html><head>
-    <meta charset="UTF-8">
-    <title>${esc(title)}</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@400;500;600;700;800&family=General+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      *{margin:0;padding:0;box-sizing:border-box}
-      body{font-family:'General Sans',sans-serif;background:#f5f3ff;padding:2rem;color:#1a1a1a;-webkit-font-smoothing:antialiased}
-      .doc-sheet{background:#fff;padding:2.5rem;max-width:700px;margin:0 auto;box-shadow:0 12px 40px rgba(46,16,101,.15);border-radius:14px}
-      .doc-sheet h1{font-family:'Clash Display',sans-serif;font-size:1.8rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.2rem;color:#1a1a1a}
-      .doc-sheet .doc-sub{font-size:.78rem;color:#666;margin-bottom:1.4rem}
-      .doc-sheet .doc-head{display:flex;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid #e5e5e5;margin-bottom:1.2rem}
-      .doc-sheet .from-to{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.4rem}
-      .doc-sheet .from-to > div h4{font-family:'Satoshi',sans-serif;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#666;margin-bottom:.4rem}
-      .doc-sheet .from-to > div p{font-size:.82rem;line-height:1.55;color:#1a1a1a}
-      .doc-sheet table{width:100%;border-collapse:collapse;margin-bottom:1rem;font-size:.82rem}
-      .doc-sheet table th{text-align:left;padding:.6rem .5rem;background:#f5f3ff;font-family:'Satoshi',sans-serif;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#4c1d95;border-bottom:1px solid #e5e5e5}
-      .doc-sheet table td{padding:.6rem .5rem;border-bottom:1px solid #f0f0f0;color:#1a1a1a}
-      .doc-sheet table td.rt{text-align:right}
-      .doc-sheet .doc-totals{display:flex;flex-direction:column;gap:.35rem;align-items:flex-end;margin-bottom:1.2rem}
-      .doc-sheet .doc-totals .row{display:flex;gap:2rem;justify-content:flex-end;font-size:.85rem;min-width:220px}
-      .doc-sheet .doc-totals .row.grand{font-family:'Clash Display',sans-serif;font-size:1.15rem;font-weight:700;padding-top:.6rem;margin-top:.3rem;border-top:2px solid #4c1d95;color:#4c1d95}
-      .doc-sheet .doc-footer{font-size:.75rem;color:#666;text-align:center;padding-top:1.2rem;border-top:1px solid #e5e5e5;line-height:1.6}
-      .doc-sheet .stamp{display:inline-block;font-family:'Satoshi',sans-serif;font-weight:800;font-size:.72rem;letter-spacing:1px;padding:.4rem .9rem;border-radius:5px;text-transform:uppercase;margin-top:.4rem}
-      .doc-sheet .stamp.paid{background:#d1fae5;color:#047857}
-      .doc-sheet .stamp.unpaid{background:#fee2e2;color:#b91c1c}
-      .doc-sheet .stamp.partial{background:#dbeafe;color:#1d4ed8}
-      .doc-sheet .stamp.refunded{background:#f1f5f9;color:#4b5563}
-      .tools{text-align:center;margin-bottom:1.2rem}
-      .tools button{padding:.6rem 1.4rem;background:#5b21b6;color:#fff;border:none;border-radius:8px;font-family:'Satoshi',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;margin:0 .3rem}
-      .tools button.gh{background:#fff;color:#4c1d95;border:1px solid #e9e3f5}
-      @media print{body{background:#fff;padding:0}.tools{display:none}.doc-sheet{box-shadow:none;padding:0;border-radius:0}}
-    </style>
-    </head><body>
-    <div class="tools no-print">
-      <button onclick="window.print()"><i class="fas fa-print"></i> Print / Save PDF</button>
-      <button class="gh" onclick="window.close()">Close</button>
+    <div class="grid">
+      <div>
+        <h4>Received from</h4>
+        <p><strong>${esc(data.customer.name)}</strong><br>${data.customer.phone?esc(data.customer.phone)+'<br>':''}${data.customer.email?esc(data.customer.email):''}</p>
+      </div>
+      <div>
+        <h4>Payment details</h4>
+        <p>Date: <strong>${esc(data.date)}</strong><br>Method: ${esc(data.method)}<br>${data.ref?'Ref: '+esc(data.ref):''}</p>
+      </div>
     </div>
-    ${html}
-    ${autoPrint?`<script>setTimeout(()=>window.print(),400)<\/script>`:''}
-    </body></html>
-  `);
-  w.document.close();
+    <table>
+      <thead><tr><th style="width:60%">Description</th><th style="width:40%;text-align:right">Amount</th></tr></thead>
+      <tbody><tr><td>Payment for order ${esc(data.orderRef)}</td><td class="rt">KES ${data.amount.toLocaleString()}</td></tr></tbody>
+    </table>
+    <div class="totals">
+      <div class="row grand"><span>Total received</span><span>KES ${data.amount.toLocaleString()}</span></div>
+    </div>
+    <div class="stamp-wrap"><span class="stamp paid">PAID</span></div>
+    <div class="foot">Thank you for your payment.<br>${esc(data.bizName)}</div>
+  </div>`;
 }
 
-/* EXPORT */
+/* ============================================================
+   Generic download + filename
+   ============================================================ */
+function triggerDownload(href,filename){
+  const a=document.createElement('a');
+  a.href=href;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+}
+function safeFilename(prefix,no){
+  return `${prefix}-${String(no||'').replace(/[^\w\-]+/g,'_')}-${new Date().toISOString().slice(0,10)}`;
+}
+
+/* ============================================================
+   EXPORT ALL CSV
+   ============================================================ */
 window.exportCSV=()=>{
   let rows=[];
   if(filter.tab==='payments'){
     rows=[['Receipt','Order','Customer','Phone','Method','Reference','Amount','Recorded At','Recorded By']];
     allPaymentsFlattened().forEach(({payment:p,order:o})=>{
-      rows.push([
-        receiptNo(p,o),o.orderId||'',o.customerName||'',o.customerPhone||'',
-        p.method||'',p.ref||'',toKES(p.amount),
-        p.at?new Date(p.at).toISOString():'',
-        p.byName||''
-      ]);
+      rows.push([receiptNo(p),o.orderId||'',o.customerName||'',o.customerPhone||'',p.method||'',p.ref||'',toKES(p.amount),p.at?new Date(p.at).toISOString():'',p.byName||'']);
     });
   } else if(filter.tab==='outstanding'){
-    rows=[['Order','Customer','Phone','Total','Paid','Balance','Status']];
+    rows=[['Order','Customer','Phone','Order status','Payment status','Total','Paid','Balance']];
     orders.filter(o=>balanceOf(o)>0.01).forEach(o=>{
-      rows.push([
-        o.orderId||'',o.customerName||'',o.customerPhone||'',
-        toKES(o.total),totalPaid(o),balanceOf(o),paymentStatus(o)
-      ]);
+      rows.push([o.orderId||'',o.customerName||'',o.customerPhone||'',orderStatus(o),paymentStatus(o),toKES(o.total),totalPaid(o),balanceOf(o)]);
     });
   } else {
-    rows=[['Invoice','Order','Customer','Phone','Total','Paid','Balance','Status','Date']];
+    rows=[['Invoice','Order','Customer','Phone','Order status','Payment status','Total','Paid','Balance','Date']];
     orders.forEach(o=>{
-      rows.push([
-        invoiceNo(o),o.orderId||'',o.customerName||'',o.customerPhone||'',
-        toKES(o.total),totalPaid(o),balanceOf(o),paymentStatus(o),
-        o.createdAt?new Date(o.createdAt).toISOString():''
-      ]);
+      rows.push([invoiceNo(o),o.orderId||'',o.customerName||'',o.customerPhone||'',orderStatus(o),paymentStatus(o),toKES(o.total),totalPaid(o),balanceOf(o),o.createdAt?new Date(o.createdAt).toISOString():'']);
     });
   }
   if(!rows.length||rows.length===1){toast('Nothing to export','err');return}
-  const csv=rows.map(row=>row.map(v=>{
-    const s=String(v==null?'':v).replace(/"/g,'""');
-    return /[",\n]/.test(s)?`"${s}"`:s;
-  }).join(',')).join('\n');
+  const csv=rows.map(r=>r.map(escCSV).join(',')).join('\n');
   const blob=new Blob([csv],{type:'text/csv'});
   const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download=`billing-${currentSlug}-${filter.tab}-${new Date().toISOString().slice(0,10)}.csv`;
-  document.body.appendChild(a);a.click();a.remove();
-  URL.revokeObjectURL(url);
+  triggerDownload(url,`billing-${currentSlug}-${filter.tab}-${new Date().toISOString().slice(0,10)}.csv`);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
   toast('Exported '+Math.max(0,rows.length-1)+' rows','suc');
 };
 
