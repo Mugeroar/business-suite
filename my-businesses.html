@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#7c3aed">
-<title>My Businesses · BrandInn Suite</title>
-<link rel="icon" href="https://i.postimg.cc/rFfXDj3L/kazinni-removebg-preview-1.png">
+<meta name="theme-color" content="#5b21b6">
+<title>My Businesses — BrandInn Suite</title>
+<link rel="icon" href="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@400;500;600;700;800;900&family=General+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
@@ -13,231 +14,348 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--brand:#7c3aed;--brand-d:#5b21b6;--brand-s:#ede9fe;--grad:linear-gradient(135deg,#7c3aed,#a855f7,#c084fc);--ink:#0f0f1e;--t1:#1a1a2e;--t2:#4a5568;--t3:#718096;--bl:#e9ecef;--suc:#10b981;--warn:#f59e0b;--dan:#ef4444;--gold:#ca8a04;--gold-s:#fef3c7;--sh:0 4px 6px -1px rgba(0,0,0,.05);--shb:0 12px 36px rgba(124,58,237,.25);--H:76px;--S:240px}
-body{font-family:'General Sans',sans-serif;background:linear-gradient(180deg,#faf5ff,#fff 15%,#faf9f7);color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased}
+:root{
+  --p-900:#2e1065;--p-800:#3b0764;--p-700:#4c1d95;--p-600:#5b21b6;--p-500:#6d28d9;
+  --p-400:#7c3aed;--p-300:#8b5cf6;--p-200:#a855f7;--p-100:#c084fc;
+  --p-050:#ede9fe;--p-025:#f5f3ff;
+  --ink:#1a0f2e;--t1:#2e1065;--t2:#5b4a7a;--t3:#8b7aa8;
+  --bl:rgba(124,58,237,.14);--bl-solid:#e9e3f5;
+  --suc:#10b981;--warn:#f59e0b;--dan:#ef4444;--gold:#ca8a04;--gold-s:#fef3c7;
+  --grad:linear-gradient(135deg,#5b21b6,#7c3aed 50%,#a855f7);
+  --grad-soft:linear-gradient(135deg,#ede9fe,#f5f3ff);
+  --sh:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.03);
+  --shm:0 4px 16px rgba(91,33,182,.06);
+  --shl:0 12px 40px rgba(46,16,101,.15);
+  --H:64px;
+  --S:248px;
+  --S-c:72px;
+  --pad-x:clamp(1.25rem,2.5vw,2.5rem);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'General Sans',sans-serif;background:#faf8ff;color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
 
-/* SIGN-IN */
-#signin{position:fixed;inset:0;z-index:5e3;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:linear-gradient(135deg,#1e1b4b,#4c1d95 50%,#7c3aed);overflow:hidden}
-#signin::before{content:'';position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(192,132,252,.35),transparent 65%);top:-250px;left:-200px}
-.sc{position:relative;z-index:2;background:#fff;border-radius:32px;padding:2.6rem 2.3rem;max-width:400px;width:100%;box-shadow:0 40px 100px rgba(0,0,0,.4);animation:up .5s ease}
-.sc .b-icon{width:68px;height:68px;border-radius:20px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1rem;box-shadow:var(--shb)}
-.sc h1{font-family:'Clash Display',sans-serif;font-size:1.5rem;font-weight:700;text-align:center;letter-spacing:-.03em;margin-bottom:.2rem}
-.sc .sub{font-size:.82rem;color:var(--t3);text-align:center;margin-bottom:1.8rem}
-.sc label{display:block;font-size:.7rem;font-weight:700;color:var(--t2);margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.3px}
-.sc input{width:100%;padding:.8rem 1rem;border:1.5px solid var(--bl);border-radius:12px;font-size:.9rem;font-family:inherit;background:#faf9f7;margin-bottom:.9rem;transition:all .2s}
-.sc input:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.1)}
-.sc button{width:100%;padding:.9rem;background:var(--grad);color:#fff;border:none;border-radius:100px;font-weight:700;font-size:.9rem;font-family:'Satoshi',sans-serif;cursor:pointer;box-shadow:var(--shb);transition:all .25s;display:flex;align-items:center;justify-content:center;gap:.5rem}
-.sc button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 18px 48px rgba(124,58,237,.35)}
-.sc button:disabled{opacity:.6;cursor:not-allowed}
-.sc .foot{text-align:center;font-size:.72rem;color:var(--t3);margin-top:1.3rem;padding-top:1.3rem;border-top:1px solid var(--bl)}
-.sc .foot strong{color:var(--brand-d)}
-
-/* APP */
 #app{display:none;min-height:100vh}
 #app.on{display:block}
-header{position:fixed;top:0;left:0;right:0;height:var(--H);background:rgba(255,255,255,.98);backdrop-filter:blur(25px);border-bottom:1px solid rgba(124,58,237,.08);z-index:9;display:flex;align-items:center;padding:0 2rem}
-.hi{width:100%;max-width:1600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.hl{display:flex;align-items:center;gap:.7rem;text-decoration:none;flex-shrink:0}
-.hl .li{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 6px 18px rgba(124,58,237,.3)}
-.hl .lt{display:flex;flex-direction:column;line-height:1}
-.hl .lt .m{font-family:'Clash Display',sans-serif;font-size:1.15rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.4px}
-.hl .lt .s{font-size:.55rem;font-weight:700;color:var(--brand-d);letter-spacing:1.6px;text-transform:uppercase;margin-top:3px;font-family:'Satoshi',sans-serif}
-.hr{display:flex;align-items:center;gap:.7rem}
-
-/* BIZ CHIP */
-.biz-chip{display:flex;align-items:center;gap:.55rem;padding:.35rem .8rem .35rem .4rem;background:#faf9f7;border:1px solid var(--bl);border-radius:100px;font-family:'Satoshi',sans-serif;font-size:.78rem;max-width:280px}
-.biz-chip .av{width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;overflow:hidden}
-.biz-chip .av img{width:100%;height:100%;object-fit:cover}
-.biz-chip .nm{font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
-.biz-chip .pl{font-size:.58rem;padding:.1rem .5rem;border-radius:20px;background:var(--brand-s);color:var(--brand-d);font-weight:700;text-transform:uppercase;letter-spacing:.3px;flex-shrink:0}
 
 /* SIDEBAR */
-aside{position:fixed;top:var(--H);left:0;bottom:0;width:var(--S);background:#fff;border-right:1px solid var(--bl);padding:1.4rem .8rem;overflow-y:auto;z-index:8}
-.sec{margin-bottom:1.4rem}
-.lbl{font-size:.6rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1.2px;padding:0 .8rem;margin-bottom:.45rem;font-family:'Satoshi',sans-serif}
-.sl{display:flex;align-items:center;gap:.7rem;padding:.55rem .8rem;border-radius:11px;text-decoration:none;color:var(--t2);font-family:'Satoshi',sans-serif;font-size:.8rem;font-weight:600;transition:all .15s;margin-bottom:2px}
-.sl i{font-size:.82rem;width:18px;text-align:center;color:var(--t3);transition:color .15s}
-.sl:hover{background:var(--brand-s);color:var(--brand-d)}
-.sl:hover i{color:var(--brand)}
-.sl.on{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.3)}
+aside{position:fixed;top:var(--H);left:0;bottom:0;width:var(--S);background:#fff;border-right:1px solid var(--bl);padding:1.1rem .8rem 1.5rem;overflow-y:auto;overflow-x:hidden;z-index:80;transition:width .28s var(--ease)}
+aside::-webkit-scrollbar{width:6px}
+aside::-webkit-scrollbar-thumb{background:var(--bl);border-radius:100px}
+aside.collapsed{width:var(--S-c);padding-left:.55rem;padding-right:.55rem}
+
+.sec{margin-bottom:1.2rem}
+.sec-head{display:flex;align-items:center;justify-content:space-between;padding:0 .7rem;margin-bottom:.5rem;min-height:22px}
+.lbl{font-size:.58rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1.3px;font-family:'Satoshi',sans-serif;white-space:nowrap;transition:opacity .15s}
+aside.collapsed .lbl{opacity:0;pointer-events:none;width:0;overflow:hidden}
+
+.sl{position:relative;display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem;border-radius:9px;text-decoration:none;color:var(--t2);font-family:'Satoshi',sans-serif;font-size:.82rem;font-weight:600;transition:background .15s,color .15s;margin-bottom:2px;white-space:nowrap}
+.sl i{font-size:.88rem;width:20px;text-align:center;color:var(--t3);transition:color .15s;flex-shrink:0}
+.sl .label{transition:opacity .15s}
+.sl:hover{background:var(--p-025);color:var(--p-700)}
+.sl:hover i{color:var(--p-500)}
+.sl.on{background:var(--p-600);color:#fff;box-shadow:0 4px 12px rgba(91,33,182,.22)}
 .sl.on i{color:#fff}
-.sl .bdg{margin-left:auto;font-size:.58rem;font-weight:700;padding:.1rem .45rem;border-radius:20px;background:rgba(0,0,0,.06);color:var(--t3);font-family:'Satoshi',sans-serif}
-.sl.on .bdg{background:rgba(255,255,255,.25);color:#fff}
+.sl .bdg{margin-left:auto;font-size:.55rem;font-weight:800;padding:.1rem .42rem;border-radius:100px;background:var(--p-050);color:var(--p-700);font-family:'Satoshi',sans-serif;flex-shrink:0}
+.sl.on .bdg{background:rgba(255,255,255,.22);color:#fff}
 .sl .bdg.al{background:var(--dan);color:#fff}
+aside.collapsed .sl .label,
+aside.collapsed .sl .bdg{opacity:0;pointer-events:none;width:0;overflow:hidden}
+
+aside.collapsed .sl:hover::after{content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);background:var(--p-800);color:#fff;font-size:.72rem;font-weight:600;padding:.4rem .7rem;border-radius:7px;white-space:nowrap;z-index:100;box-shadow:var(--shl);pointer-events:none}
+aside.collapsed .sl:hover::before{content:'';position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);border:6px solid transparent;border-right-color:var(--p-800);z-index:100;pointer-events:none}
+
+.sb-foot{margin-top:auto;padding:.9rem .7rem 0;border-top:1px solid var(--bl);position:sticky;bottom:0;background:#fff}
+.sb-toggle{display:flex;align-items:center;gap:.7rem;padding:.55rem .75rem;border-radius:9px;background:transparent;border:1px solid var(--bl);color:var(--t2);font-family:'Satoshi',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;width:100%;transition:all .15s}
+.sb-toggle:hover{border-color:var(--p-400);background:var(--p-025);color:var(--p-700)}
+.sb-toggle i{font-size:.8rem;width:20px;text-align:center;transition:transform .28s var(--ease)}
+aside.collapsed .sb-toggle i{transform:rotate(180deg)}
+aside.collapsed .sb-toggle .label{opacity:0;width:0;overflow:hidden}
+aside.collapsed .sb-toggle{justify-content:center;padding:.55rem}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;height:var(--H);background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bl);z-index:90;display:flex;align-items:center;padding:0 var(--pad-x)}
+.hi{width:100%;display:flex;align-items:center;gap:1rem}
+.h-left{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.menu-toggle{width:36px;height:36px;border-radius:9px;background:transparent;border:1px solid transparent;display:none;align-items:center;justify-content:center;cursor:pointer;color:var(--p-700);font-size:.95rem;transition:background .15s}
+.menu-toggle:hover{background:var(--p-025)}
+.hl{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex-shrink:0}
+.hl .li{width:36px;height:36px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#fff;border:1px solid var(--bl)}
+.hl .li img{width:100%;height:100%;object-fit:cover;display:block}
+.hl .lt{display:flex;flex-direction:column;line-height:1}
+.hl .lt .m{font-family:'Clash Display',sans-serif;font-size:1.05rem;font-weight:700;color:var(--p-700);letter-spacing:-.3px}
+.hl .lt .s{font-size:.5rem;font-weight:800;color:var(--p-400);letter-spacing:1.8px;text-transform:uppercase;margin-top:2px;font-family:'Satoshi',sans-serif}
+
+.h-right{display:flex;align-items:center;gap:.5rem;flex-shrink:0;margin-left:auto}
+
+/* BIZ CHIP */
+.biz-chip{display:flex;align-items:center;gap:.5rem;padding:.3rem .7rem .3rem .35rem;background:var(--p-025);border:1px solid var(--bl);border-radius:100px;font-family:'Satoshi',sans-serif;font-size:.76rem;cursor:pointer;transition:all .15s;position:relative}
+.biz-chip:hover{border-color:var(--p-400);background:var(--p-050)}
+.biz-chip.readonly{cursor:default}
+.biz-chip.readonly:hover{border-color:var(--bl);background:var(--p-025)}
+.biz-chip .av{width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;flex-shrink:0;overflow:hidden}
+.biz-chip .av img{width:100%;height:100%;object-fit:cover}
+.biz-chip .nm{font-weight:700;color:var(--p-800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.biz-chip .pl{font-size:.55rem;padding:.08rem .45rem;border-radius:100px;background:var(--p-600);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.3px;flex-shrink:0}
+.biz-chip .chev{font-size:.55rem;color:var(--t3);flex-shrink:0}
+.biz-chip .inv-bubble{position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;background:var(--dan);color:#fff;font-size:.5rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff}
+
+.biz-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:300px;max-width:360px;background:#fff;border:1px solid var(--bl);border-radius:14px;box-shadow:var(--shl);padding:.5rem;display:none;z-index:95;max-height:440px;overflow-y:auto}
+.biz-menu.on{display:block;animation:up .2s ease}
+.biz-menu .sh{padding:.5rem .8rem .35rem;font-size:.6rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1px;font-family:'Satoshi',sans-serif}
+.biz-menu .it{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:9px;cursor:pointer;transition:background .15s;text-decoration:none;color:inherit}
+.biz-menu .it:hover{background:var(--p-025)}
+.biz-menu .it.current{background:var(--p-050);box-shadow:inset 0 0 0 1.5px var(--p-400)}
+.biz-menu .it .av{width:32px;height:32px;border-radius:9px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;overflow:hidden}
+.biz-menu .it .av img{width:100%;height:100%;object-fit:cover}
+.biz-menu .it .inf{flex:1;min-width:0}
+.biz-menu .it .nm{font-size:.8rem;font-weight:700;color:var(--p-800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Satoshi',sans-serif}
+.biz-menu .it .rl{font-size:.62rem;color:var(--t3);font-family:'Satoshi',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-top:.1rem}
+.biz-menu .it .ck{color:var(--p-500);font-size:.75rem;flex-shrink:0}
+.biz-menu .divider{height:1px;background:var(--bl);margin:.4rem .3rem}
+.biz-menu .foot-link{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:9px;text-decoration:none;color:var(--p-700);font-family:'Satoshi',sans-serif;font-weight:700;font-size:.78rem}
+.biz-menu .foot-link:hover{background:var(--p-025)}
+.biz-menu .invite-item{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:9px;background:#fffbeb;border:1px solid #fde68a;margin:.3rem .2rem;text-decoration:none;color:inherit}
+.biz-menu .invite-item .dot{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ca8a04);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0}
+.biz-menu .invite-item .inf{flex:1;min-width:0}
+.biz-menu .invite-item .nm{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.78rem;color:#78350f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.biz-menu .invite-item .rl{font-size:.6rem;color:#92400e;font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-top:.1rem}
+
+/* PROFILE */
+.profile-wrap{position:relative}
+.profile-btn{display:flex;align-items:center;gap:.5rem;padding:.25rem .6rem .25rem .3rem;background:transparent;border:1px solid transparent;border-radius:100px;cursor:pointer;transition:all .15s}
+.profile-btn:hover{background:var(--p-025);border-color:var(--bl)}
+.profile-btn .av{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;font-family:'Satoshi',sans-serif;flex-shrink:0}
+.profile-btn .nm{font-family:'Satoshi',sans-serif;font-size:.78rem;font-weight:700;color:var(--p-800);max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-btn .chev{font-size:.55rem;color:var(--t3)}
+.profile-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:260px;background:#fff;border:1px solid var(--bl);border-radius:14px;box-shadow:var(--shl);padding:.5rem;display:none;z-index:95}
+.profile-menu.on{display:block;animation:up .2s ease}
+.pm-header{padding:.8rem .9rem;border-bottom:1px solid var(--bl);margin-bottom:.4rem}
+.pm-header .nm{font-family:'Satoshi',sans-serif;font-size:.85rem;font-weight:800;color:var(--p-800)}
+.pm-header .em{font-size:.7rem;color:var(--t3);font-family:'Satoshi',sans-serif;margin-top:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-item{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem;border-radius:9px;text-decoration:none;color:var(--t2);font-family:'Satoshi',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:background .15s;border:none;background:transparent;width:100%;text-align:left}
+.pm-item:hover{background:var(--p-025);color:var(--p-700)}
+.pm-item i{font-size:.8rem;width:18px;text-align:center;color:var(--t3)}
+.pm-item:hover i{color:var(--p-500)}
+.pm-item.danger{color:var(--dan)}
+.pm-item.danger i{color:var(--dan)}
+.pm-item.danger:hover{background:#fef2f2}
+.pm-divider{height:1px;background:var(--bl);margin:.4rem .3rem}
 
 /* MAIN */
-main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:100vh}
-.mi{max-width:1200px;margin:0 auto}
-.ph{margin-bottom:1.4rem}
-.ph h1{font-family:'Clash Display',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-bottom:.15rem}
+main{margin-left:var(--S);padding:calc(var(--H) + 1.5rem) var(--pad-x) 4rem;min-height:100vh;transition:margin-left .28s var(--ease)}
+body.sb-collapsed main{margin-left:var(--S-c)}
+.mi{width:100%;max-width:1400px;margin:0 auto}
+
+.crumbs{display:flex;align-items:center;gap:.5rem;font-family:'Satoshi',sans-serif;font-size:.75rem;color:var(--t3);margin-bottom:1rem}
+.crumbs a{color:var(--t3);text-decoration:none;transition:color .15s}
+.crumbs a:hover{color:var(--p-600)}
+.crumbs i{font-size:.6rem;color:var(--t3)}
+.crumbs .current{color:var(--p-700);font-weight:700}
+
+.ph{margin-bottom:1.5rem}
+.ph h1{font-family:'Clash Display',sans-serif;font-size:1.75rem;font-weight:700;letter-spacing:-.03em;color:var(--p-800);margin-bottom:.2rem}
 .ph p{font-size:.85rem;color:var(--t3)}
 
-/* BTNS */
-.b{padding:.65rem 1.4rem;border:none;border-radius:100px;font-weight:600;font-size:.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;transition:all .25s;font-family:'Satoshi',sans-serif;text-decoration:none}
-.b-pr{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.3)}
-.b-pr:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(124,58,237,.4)}
-.b-gh{background:transparent;border:1.5px solid var(--bl);color:var(--t2)}
-.b-gh:hover{border-color:var(--brand);color:var(--brand)}
-.b-sm{padding:.4rem .9rem;font-size:.7rem}
+.b{padding:.6rem 1.25rem;border:none;border-radius:8px;font-weight:700;font-size:.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;transition:all .2s;font-family:'Satoshi',sans-serif;text-decoration:none}
+.b-pr{background:var(--p-600);color:#fff}
+.b-pr:hover{background:var(--p-700)}
+.b-gh{background:transparent;border:1px solid var(--bl);color:var(--p-700)}
+.b-gh:hover{border-color:var(--p-400);background:var(--p-025)}
+.b-dn{background:transparent;border:1px solid rgba(239,68,68,.4);color:var(--dan)}
+.b-dn:hover{background:var(--dan);color:#fff;border-color:var(--dan)}
+.b-sm{padding:.45rem .9rem;font-size:.72rem}
 .b:disabled{opacity:.6;cursor:not-allowed}
 
 /* SECTION */
 .section{margin-bottom:2rem}
 .section-h{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
-.section-h h2{font-family:'Satoshi',sans-serif;font-size:.95rem;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:.5rem}
-.section-h h2 i{color:var(--brand)}
-.section-h .count{font-size:.65rem;font-weight:700;padding:.15rem .55rem;border-radius:20px;background:var(--brand-s);color:var(--brand-d);font-family:'Satoshi',sans-serif}
+.section-h h2{font-family:'Satoshi',sans-serif;font-size:.95rem;font-weight:800;color:var(--p-800);display:flex;align-items:center;gap:.5rem}
+.section-h h2 i{color:var(--p-500)}
+.section-h .count{font-size:.65rem;font-weight:800;padding:.15rem .55rem;border-radius:100px;background:var(--p-050);color:var(--p-700);font-family:'Satoshi',sans-serif}
 
 /* BIZ CARDS */
-.biz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
-.biz-card{background:#fff;border:1px solid var(--bl);border-radius:18px;padding:1.2rem 1.3rem;box-shadow:var(--sh);transition:all .25s;display:flex;gap:1rem;align-items:flex-start;cursor:pointer;text-decoration:none;color:inherit;position:relative}
-.biz-card:hover{transform:translateY(-3px);box-shadow:var(--shb);border-color:rgba(124,58,237,.3)}
-.biz-card.active{border-color:var(--brand);border-width:2px;background:linear-gradient(135deg,#faf5ff,#fff)}
-.biz-card.active::after{content:'CURRENT';position:absolute;top:.7rem;right:.7rem;background:var(--brand);color:#fff;font-size:.55rem;font-weight:800;padding:.2rem .55rem;border-radius:20px;letter-spacing:.4px;font-family:'Satoshi',sans-serif}
+.biz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.biz-card{background:#fff;border:1px solid var(--bl);border-radius:14px;padding:1.2rem 1.3rem;box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s;display:flex;gap:1rem;align-items:flex-start;cursor:pointer;text-decoration:none;color:inherit;position:relative}
+.biz-card:hover{border-color:var(--p-400);box-shadow:var(--shm)}
+.biz-card.active{border-color:var(--p-600);border-width:2px;background:var(--p-025)}
+.biz-card.active::after{content:'CURRENT';position:absolute;top:.7rem;right:.7rem;background:var(--p-600);color:#fff;font-size:.55rem;font-weight:800;padding:.2rem .55rem;border-radius:6px;letter-spacing:.4px;font-family:'Satoshi',sans-serif}
 
-.biz-card .av{width:52px;height:52px;border-radius:14px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Clash Display',sans-serif;font-size:1.3rem;font-weight:800;flex-shrink:0;overflow:hidden}
+.biz-card .av{width:52px;height:52px;border-radius:12px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Clash Display',sans-serif;font-size:1.25rem;font-weight:700;flex-shrink:0;overflow:hidden}
 .biz-card .av img{width:100%;height:100%;object-fit:cover}
 .biz-card .info{flex:1;min-width:0}
-.biz-card .nm{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.98rem;color:var(--ink);margin-bottom:.25rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.biz-card .nm{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.98rem;color:var(--p-800);margin-bottom:.25rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding-right:70px}
 .biz-card .slug{font-size:.68rem;color:var(--t3);font-family:monospace;margin-bottom:.6rem}
-.biz-card .meta{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
-.biz-card .meta span{font-size:.62rem;font-weight:700;padding:.2rem .6rem;border-radius:20px;text-transform:uppercase;letter-spacing:.3px;font-family:'Satoshi',sans-serif}
+.biz-card .meta{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.biz-card .meta span{font-size:.6rem;font-weight:800;padding:.2rem .55rem;border-radius:100px;text-transform:uppercase;letter-spacing:.3px;font-family:'Satoshi',sans-serif}
 .biz-card .role-owner{background:var(--gold-s);color:var(--gold)}
-.biz-card .role-manager{background:var(--brand-s);color:var(--brand-d)}
+.biz-card .role-manager{background:var(--p-050);color:var(--p-700)}
 .biz-card .role-operator{background:#fef3c7;color:#b45309}
 .biz-card .role-staff{background:#dbeafe;color:#1d4ed8}
 .biz-card .role-accountant{background:#f1f5f9;color:var(--t2)}
-.biz-card .status-active{background:#d1fae5;color:#065f46}
-.biz-card .status-suspended{background:#fee2e2;color:#991b1b}
+.biz-card .status-active{background:#d1fae5;color:#047857}
+.biz-card .status-suspended{background:#fee2e2;color:#b91c1c}
+.biz-card .assigned-chip{background:var(--p-025);color:var(--t2)}
 .biz-card .open-arrow{position:absolute;bottom:.9rem;right:1rem;color:var(--t3);font-size:.75rem;transition:all .2s}
-.biz-card:hover .open-arrow{color:var(--brand);transform:translateX(3px)}
+.biz-card:hover .open-arrow{color:var(--p-600);transform:translateX(3px)}
 
 /* INVITE CARDS */
-.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
-.inv-card{background:linear-gradient(135deg,#fffbeb,#fff);border:1.5px solid #fde68a;border-radius:18px;padding:1.3rem 1.4rem;box-shadow:0 6px 20px rgba(202,138,4,.08);display:flex;flex-direction:column;gap:.9rem}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1rem}
+.inv-card{background:linear-gradient(135deg,#fffbeb,#fff);border:1px solid #fde68a;border-radius:14px;padding:1.3rem 1.4rem;box-shadow:0 2px 12px rgba(202,138,4,.08);display:flex;flex-direction:column;gap:.9rem}
 .inv-card .inv-top{display:flex;gap:.9rem;align-items:flex-start}
-.inv-card .av{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#ca8a04);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Clash Display',sans-serif;font-size:1.2rem;font-weight:800;flex-shrink:0}
+.inv-card .av{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#ca8a04);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Clash Display',sans-serif;font-size:1.2rem;font-weight:700;flex-shrink:0}
 .inv-card .inv-info{flex:1;min-width:0}
 .inv-card .inv-nm{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.98rem;color:#78350f;margin-bottom:.2rem}
-.inv-card .inv-meta{font-size:.72rem;color:#92400e;line-height:1.5}
-.inv-card .inv-role{font-size:.65rem;font-weight:800;padding:.22rem .6rem;border-radius:20px;background:#fef3c7;color:#78350f;text-transform:uppercase;letter-spacing:.3px;font-family:'Satoshi',sans-serif;align-self:flex-start}
-.inv-card .expires{font-size:.68rem;color:#92400e;font-weight:600}
+.inv-card .inv-meta{font-size:.72rem;color:#92400e;line-height:1.55}
+.inv-card .inv-meta strong{color:#78350f;font-weight:700}
+.inv-card .inv-role{font-size:.62rem;font-weight:800;padding:.22rem .6rem;border-radius:100px;background:#fef3c7;color:#78350f;text-transform:uppercase;letter-spacing:.3px;font-family:'Satoshi',sans-serif;align-self:flex-start}
+.inv-card .expires{font-size:.68rem;color:#92400e;font-weight:600;display:inline-flex;align-items:center;gap:.3rem}
 .inv-card .acts{display:flex;gap:.5rem}
 .inv-card .acts .b{flex:1;justify-content:center}
 
+/* SKELETON */
+.skel{background:linear-gradient(90deg,#f0eafc 0%,#f8f4ff 50%,#f0eafc 100%);background-size:400px 100%;animation:shimmer 1.4s infinite linear;border-radius:6px}
+.skel-biz{background:#fff;border:1px solid var(--bl);border-radius:14px;padding:1.2rem 1.3rem;display:flex;gap:1rem;align-items:flex-start}
+.skel-av{width:52px;height:52px;border-radius:12px;flex-shrink:0}
+.skel-body{flex:1}
+.skel-line{height:12px;margin-bottom:.5rem}
+.skel-line.short{width:40%}
+
 /* EMPTY */
-.eb{text-align:center;padding:2.5rem 1.5rem;border:1px dashed var(--bl);border-radius:16px;background:#faf9f7;color:var(--t3)}
-.eb i{font-size:2rem;opacity:.35;display:block;margin-bottom:.6rem;color:var(--brand)}
+.eb{text-align:center;padding:2.5rem 1.5rem;border:1px dashed var(--bl);border-radius:14px;background:var(--p-025);color:var(--t3)}
+.eb i{font-size:2rem;opacity:.35;display:block;margin-bottom:.6rem;color:var(--p-400)}
 .eb p{font-size:.82rem}
 
-/* LOADING */
-.loading{text-align:center;padding:3rem 1rem;color:var(--t3)}
-.loading i{font-size:2rem;color:var(--brand);animation:spin 1s linear infinite;display:block;margin-bottom:.8rem}
-
 /* TOAST */
-#toasts{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:.5rem}
-.tst{background:#fff;border-radius:12px;padding:.8rem 1.1rem;box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;align-items:center;gap:.6rem;font-size:.8rem;font-family:'Satoshi',sans-serif;font-weight:500;max-width:380px;border:1px solid var(--bl);animation:up .25s ease}
+#toasts{position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:.5rem}
+.tst{background:#fff;border-radius:10px;padding:.75rem 1rem;box-shadow:var(--shl);display:flex;align-items:center;gap:.6rem;font-size:.78rem;font-family:'Satoshi',sans-serif;font-weight:500;max-width:380px;border:1px solid var(--bl);animation:up .25s ease}
 .tst.suc{border-left:3px solid var(--suc)}.tst.suc i{color:var(--suc)}
 .tst.err{border-left:3px solid var(--dan)}.tst.err i{color:var(--dan)}
-.tst.inf{border-left:3px solid var(--brand)}.tst.inf i{color:var(--brand)}
+.tst.inf{border-left:3px solid var(--p-500)}.tst.inf i{color:var(--p-500)}
 
-/* BLOCKED */
-.blocked{max-width:560px;margin:5rem auto;text-align:center;padding:2.8rem 2rem;background:#fff;border:1px solid var(--bl);border-radius:26px;box-shadow:var(--sh);animation:up .4s ease}
-.blocked i.big{font-size:2.8rem;color:var(--warn);display:block;margin-bottom:.9rem}
-.blocked h2{font-family:'Clash Display',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:-.025em;margin-bottom:.5rem}
+.blocked{max-width:560px;margin:5rem auto;text-align:center;padding:2.8rem 2rem;background:#fff;border:1px solid var(--bl);border-radius:20px;box-shadow:var(--shm)}
+.blocked i.big{font-size:2.6rem;color:var(--warn);display:block;margin-bottom:.9rem}
+.blocked h2{font-family:'Clash Display',sans-serif;font-size:1.35rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.5rem;color:var(--p-800)}
 .blocked p{color:var(--t3);font-size:.88rem;margin-bottom:1.3rem;line-height:1.6}
 
+.backdrop{position:fixed;inset:0;background:rgba(46,16,101,.4);backdrop-filter:blur(2px);z-index:85;opacity:0;pointer-events:none;transition:opacity .25s}
+.backdrop.on{opacity:1;pointer-events:auto}
+
+.loading-splash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;background:#faf8ff;z-index:200}
+.loading-splash i{font-size:2.4rem;color:var(--p-500)}
+.loading-splash p{color:var(--t3);font-family:'Satoshi',sans-serif;font-size:.88rem}
+
 /* RESPONSIVE */
-@media(max-width:768px){
-    :root{--S:0}
-    aside{transform:translateX(-100%);transition:transform .3s;box-shadow:20px 0 60px rgba(0,0,0,.15);z-index:9}
-    aside.open{transform:translateX(0)}
-    main{margin-left:0;padding:calc(var(--H) + 1rem) 1rem 3rem}
-    .ph h1{font-size:1.4rem}
-    .biz-chip .nm{max-width:80px}
-    .menu-toggle{display:flex!important}
-    .biz-grid,.inv-grid{grid-template-columns:1fr}
+@media(max-width:820px){
+  aside{transform:translateX(-100%);transition:transform .3s var(--ease);box-shadow:20px 0 60px rgba(46,16,101,.18);z-index:95;width:var(--S)!important}
+  aside.mobile-open{transform:translateX(0)}
+  main{margin-left:0!important;padding:calc(var(--H) + 1.25rem) var(--pad-x) 2rem}
+  .menu-toggle{display:flex}
+  .biz-chip .nm{max-width:80px}
+  .biz-chip .pl{display:none}
+  .biz-menu{right:-20px;min-width:280px}
+  .hl .lt{display:none}
+  .profile-btn .nm,.profile-btn .chev{display:none}
+  .biz-grid,.inv-grid{grid-template-columns:1fr}
+  .biz-card .nm{padding-right:0}
+  .biz-card.active::after{position:static;display:inline-block;margin-bottom:.4rem}
 }
-@media(min-width:769px){.menu-toggle{display:none!important}}
-.menu-toggle{width:40px;height:40px;border-radius:11px;background:#faf9f7;border:1px solid var(--bl);display:none;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);font-size:.95rem}
 </style>
 </head>
 <body>
 <div id="toasts"></div>
 
-<div id="signin">
-  <div class="sc">
-    <div class="b-icon"><i class="fas fa-store"></i></div>
-    <h1>BrandInn Suite</h1>
-    <p class="sub">Manage your business from one place</p>
-    <form id="sform" onsubmit="doSignIn(event)">
-      <label>Email</label>
-      <input type="email" id="loginEmail" placeholder="you@business.com" required autocomplete="email">
-      <label>Password</label>
-      <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password">
-      <button type="submit" id="sBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
-    </form>
-    <div class="foot">
-      <i class="fas fa-shield-alt" style="color:var(--brand)"></i>
-      Contact <strong>business.brandinn@gmail.com</strong> for access
-    </div>
-  </div>
+<div class="loading-splash" id="splash">
+  <i class="fas fa-circle-notch" style="animation:spin 1s linear infinite"></i>
+  <p>Loading your businesses…</p>
 </div>
 
 <div id="app">
+  <!-- HEADER -->
   <header>
     <div class="hi">
-      <div style="display:flex;align-items:center;gap:.7rem;">
-        <button class="menu-toggle" onclick="toggleSb()"><i class="fas fa-bars"></i></button>
+      <div class="h-left">
+        <button class="menu-toggle" onclick="openMobileSb()" aria-label="Open menu"><i class="fas fa-bars"></i></button>
         <a href="/" class="hl">
-          <div class="li"><i class="fas fa-store"></i></div>
-          <div class="lt">
-            <span class="m">BrandInn</span>
-            <span class="s">Suite</span>
-          </div>
+          <div class="li"><img src="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp" alt="BrandInn Suite"></div>
+          <div class="lt"><span class="m">BrandInn</span><span class="s">Suite</span></div>
         </a>
       </div>
-      <div class="hr">
-        <div class="biz-chip" id="bizChip">
-          <div class="av" id="bizAv">B</div>
-          <span class="nm" id="bizNm">Loading…</span>
-          <span class="pl" id="bizPl" style="display:none;">—</span>
+      <div class="h-right">
+        <div style="position:relative">
+          <div class="biz-chip readonly" id="bizChip" onclick="toggleBizMenu(event)">
+            <div class="av" id="bizAv">B</div>
+            <span class="nm" id="bizNm">Loading…</span>
+            <span class="pl" id="bizPl" style="display:none;">—</span>
+            <i class="fas fa-chevron-down chev" id="bizChev" style="display:none"></i>
+            <span class="inv-bubble" id="invBubble" style="display:none;">0</span>
+          </div>
+          <div class="biz-menu" id="bizMenu"></div>
         </div>
-        <button class="b b-gh b-sm" onclick="doSignOut()"><i class="fas fa-sign-out-alt"></i> Out</button>
+        <div class="profile-wrap">
+          <button class="profile-btn" onclick="toggleProfileMenu(event)">
+            <div class="av" id="profileAv">?</div>
+            <span class="nm" id="profileNm">Account</span>
+            <i class="fas fa-chevron-down chev"></i>
+          </button>
+          <div class="profile-menu" id="profileMenu"></div>
+        </div>
       </div>
     </div>
   </header>
 
+  <!-- SIDEBAR -->
   <aside id="sidebar">
     <div class="sec">
-      <div class="lbl">Overview</div>
-      <a href="/" class="sl"><i class="fas fa-chart-pie"></i>Dashboard</a>
-      <a href="/orders.html" class="sl"><i class="fas fa-receipt"></i>Orders</a>
-      <a href="/inquiries.html" class="sl"><i class="fas fa-envelope"></i>Inquiries</a>
+      <div class="sec-head"><div class="lbl">Overview</div></div>
+      <a href="/dashboard.html" class="sl" data-tip="Dashboard"><i class="fas fa-chart-pie"></i><span class="label">Dashboard</span></a>
+      <a href="/orders.html" class="sl" data-tip="Orders"><i class="fas fa-receipt"></i><span class="label">Orders</span></a>
+      <a href="/inquiries.html" class="sl" data-tip="Inquiries"><i class="fas fa-envelope"></i><span class="label">Inquiries</span></a>
     </div>
     <div class="sec">
-      <div class="lbl">Shop</div>
-      <a href="/shop.html" class="sl"><i class="fas fa-box"></i>Shop Manager</a>
-      <a href="/inventory.html" class="sl"><i class="fas fa-warehouse"></i>Inventory</a>
-      <a href="/reviews.html" class="sl"><i class="fas fa-star"></i>Reviews</a>
-      <a href="/profile.html" class="sl"><i class="fas fa-store"></i>Business Profile</a>
+      <div class="sec-head"><div class="lbl">Shop</div></div>
+      <a href="/shop.html" class="sl" data-tip="Shop Manager" data-perm="shop"><i class="fas fa-box"></i><span class="label">Shop Manager</span></a>
+      <a href="/inventory.html" class="sl" data-tip="Inventory" data-perm="inventory"><i class="fas fa-warehouse"></i><span class="label">Inventory</span></a>
+      <a href="/reviews.html" class="sl" data-tip="Reviews" data-perm="reviews"><i class="fas fa-star"></i><span class="label">Reviews</span></a>
+      <a href="/profile.html" class="sl" data-tip="Business Profile" data-perm="profile"><i class="fas fa-store"></i><span class="label">Business Profile</span></a>
     </div>
     <div class="sec">
-      <div class="lbl">Account</div>
-      <a href="/my-businesses.html" class="sl on"><i class="fas fa-briefcase"></i>My Businesses<span class="bdg al" id="sbInvites" style="display:none">0</span></a>
-      <a href="/billing.html" class="sl"><i class="fas fa-credit-card"></i>Billing</a>
-      <a href="/team.html" class="sl"><i class="fas fa-users"></i>Team</a>
-      <a href="mailto:business.brandinn@gmail.com" class="sl"><i class="fas fa-headset"></i>Support</a>
+      <div class="sec-head"><div class="lbl">Account</div></div>
+      <a href="/my-businesses.html" class="sl on" data-tip="My Businesses"><i class="fas fa-briefcase"></i><span class="label">My Businesses</span><span class="bdg al" id="sbInvites" style="display:none">0</span></a>
+      <a href="/billing.html" class="sl" data-tip="Billing" data-perm="billing"><i class="fas fa-credit-card"></i><span class="label">Billing</span></a>
+      <a href="/team.html" class="sl" data-tip="Team" data-perm="team"><i class="fas fa-users"></i><span class="label">Team</span></a>
+      <a href="mailto:business.brandinn@gmail.com" class="sl" data-tip="Support"><i class="fas fa-headset"></i><span class="label">Support</span></a>
+    </div>
+    <div class="sb-foot">
+      <button class="sb-toggle" id="sbToggle" onclick="toggleSidebar()">
+        <i class="fas fa-chevron-left"></i>
+        <span class="label">Collapse</span>
+      </button>
     </div>
   </aside>
 
+  <div class="backdrop" id="backdrop" onclick="closeMobileSb()"></div>
+
+  <!-- MAIN -->
   <main>
-    <div class="mi" id="mainInner">
-      <div id="loading" class="loading">
-        <i class="fas fa-circle-notch"></i>
-        <p>Loading your businesses…</p>
+    <div class="mi">
+      <div class="crumbs">
+        <a href="/">BrandInn</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="/dashboard.html">Dashboard</a>
+        <i class="fas fa-chevron-right"></i>
+        <span class="current">My Businesses</span>
+      </div>
+
+      <div id="loading" style="padding:1.5rem 0;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem">
+          <div class="skel-biz"><div class="skel skel-av"></div><div class="skel-body"><div class="skel skel-line"></div><div class="skel skel-line short"></div></div></div>
+          <div class="skel-biz"><div class="skel skel-av"></div><div class="skel-body"><div class="skel skel-line"></div><div class="skel skel-line short"></div></div></div>
+          <div class="skel-biz"><div class="skel skel-av"></div><div class="skel-body"><div class="skel skel-line"></div><div class="skel skel-line short"></div></div></div>
+        </div>
       </div>
       <div id="content" style="display:none"></div>
       <div id="blocked" style="display:none"></div>
@@ -246,6 +364,9 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.6rem) 2rem 4rem;min-height:1
 </div>
 
 <script>
+/* ============================================================
+   FIREBASE
+   ============================================================ */
 const firebaseConfig={apiKey:"AIzaSyC7kppUyHUaPzeLBV62NEZWuHiuz1Kz0mA",authDomain:"mugera-e51cc.firebaseapp.com",databaseURL:"https://mugera-e51cc-default-rtdb.europe-west1.firebasedatabase.app",projectId:"mugera-e51cc"};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
@@ -253,52 +374,109 @@ auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 
 /* ROLES */
 const ROLES={
-  owner:{name:'Owner'},
-  manager:{name:'Manager'},
-  operator:{name:'Operator'},
-  staff:{name:'Staff'},
-  accountant:{name:'Accountant'}
+  owner:{name:'Owner',permissions:['dashboard','orders','orders.create','orders.status','inquiries','shop','inventory','reviews','profile','billing','team','support']},
+  manager:{name:'Manager',permissions:['dashboard','orders','orders.create','orders.status','inquiries','shop','inventory','reviews','profile','support']},
+  operator:{name:'Operator',permissions:['dashboard','orders','orders.create','orders.status','inquiries','support']},
+  staff:{name:'Staff',permissions:['dashboard','orders','orders.status','inquiries','reviews','support']},
+  accountant:{name:'Accountant',permissions:['dashboard','billing','support']}
 };
 
 /* STATE */
 let user=null;
-let allBusinesses=[];   // [{slug, name, logo, role, status, assignedAt, current}]
-let pendingInvites=[];  // [{id, slug, businessName, role, invitedBy, expiresAt}]
+let allBusinesses=[];
+let pendingInvites=[];
 let activeSlug=null;
 
 /* HELPERS */
 const esc=t=>{if(t==null)return'';const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
 const initials=n=>{if(!n)return'?';return String(n).trim().split(/\s+/).map(x=>x[0]).join('').toUpperCase().slice(0,2)};
-const ago=ts=>{if(!ts)return'';const s=Math.floor((Date.now()-ts)/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';const d=Math.floor(h/24);if(d<7)return d+'d ago';return new Date(ts).toLocaleDateString('en-KE',{day:'2-digit',month:'short'})};
-const fmtDate=ts=>ts?new Date(ts).toLocaleDateString('en-KE',{day:'2-digit',month:'short',year:'numeric'}):'—';
+const ago=ts=>{if(!ts)return'';const s=Math.floor((Date.now()-ts)/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';const d=Math.floor(h/24);if(d<7)return d+'d ago';if(d<30)return Math.floor(d/7)+'w ago';return new Date(ts).toLocaleDateString('en-KE',{day:'2-digit',month:'short'})};
 const toast=(msg,type='inf')=>{const ic={suc:'check-circle',err:'exclamation-circle',inf:'info-circle'};const el=document.createElement('div');el.className='tst '+type;el.innerHTML=`<i class="fas fa-${ic[type]}"></i><span>${esc(msg)}</span>`;document.getElementById('toasts').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},3500)};
+
+/* SIDEBAR */
+const SB_KEY='brandinn_sb_collapsed';
+function initSidebar(){
+  const collapsed=localStorage.getItem(SB_KEY)==='1';
+  if(collapsed && window.innerWidth>820){
+    document.body.classList.add('sb-collapsed');
+    document.getElementById('sidebar').classList.add('collapsed');
+  }
+}
+window.toggleSidebar=()=>{
+  const sb=document.getElementById('sidebar');
+  const collapsed=sb.classList.toggle('collapsed');
+  document.body.classList.toggle('sb-collapsed',collapsed);
+  localStorage.setItem(SB_KEY,collapsed?'1':'0');
+  document.getElementById('sbToggle').querySelector('.label').textContent=collapsed?'Expand':'Collapse';
+};
+window.openMobileSb=()=>{document.getElementById('sidebar').classList.add('mobile-open');document.getElementById('backdrop').classList.add('on')};
+window.closeMobileSb=()=>{document.getElementById('sidebar').classList.remove('mobile-open');document.getElementById('backdrop').classList.remove('on')};
+
+/* MENUS */
+function closeAllMenus(except){
+  ['bizMenu','profileMenu'].forEach(id=>{if(id!==except)document.getElementById(id)?.classList.remove('on')});
+}
+document.addEventListener('click',e=>{
+  const bizWrap=document.getElementById('bizChip')?.parentNode;
+  const profileWrap=document.querySelector('.profile-wrap');
+  if(!(bizWrap&&bizWrap.contains(e.target)))document.getElementById('bizMenu')?.classList.remove('on');
+  if(!(profileWrap&&profileWrap.contains(e.target)))document.getElementById('profileMenu')?.classList.remove('on');
+});
+window.toggleBizMenu=e=>{
+  e.stopPropagation();
+  const chip=document.getElementById('bizChip');
+  if(chip.classList.contains('readonly'))return;
+  closeAllMenus('bizMenu');
+  document.getElementById('bizMenu').classList.toggle('on');
+};
+window.toggleProfileMenu=e=>{
+  e.stopPropagation();
+  closeAllMenus('profileMenu');
+  document.getElementById('profileMenu').classList.toggle('on');
+};
+
+/* KEYBOARD */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeAllMenus();closeMobileSb()}
+});
+
+/* PROFILE MENU */
+function renderProfileMenu(){
+  const el=document.getElementById('profileMenu');if(!el)return;
+  const email=user?.email||'';
+  const name=user?.displayName||email.split('@')[0]||'Account';
+  document.getElementById('profileAv').textContent=initials(name);
+  document.getElementById('profileNm').textContent=name;
+  el.innerHTML=`
+    <div class="pm-header"><div class="nm">${esc(name)}</div><div class="em">${esc(email)}</div></div>
+    <a href="/profile.html" class="pm-item"><i class="fas fa-user"></i> Business Profile</a>
+    <a href="/team.html" class="pm-item"><i class="fas fa-users"></i> Team</a>
+    <a href="/billing.html" class="pm-item"><i class="fas fa-credit-card"></i> Billing</a>
+    <div class="pm-divider"></div>
+    <a href="/my-businesses.html" class="pm-item"><i class="fas fa-briefcase"></i> Switch Business</a>
+    <a href="mailto:business.brandinn@gmail.com" class="pm-item"><i class="fas fa-headset"></i> Support</a>
+    <div class="pm-divider"></div>
+    <button class="pm-item danger" onclick="doSignOut()"><i class="fas fa-sign-out-alt"></i> Sign out</button>
+  `;
+}
 
 /* AUTH */
 auth.onAuthStateChanged(async u=>{
-  if(!u){user=null;document.getElementById('signin').style.display='flex';document.getElementById('app').classList.remove('on');return}
+  const splash=document.getElementById('splash');
+  if(!u){window.location.replace('/');return}
   user=u;
-  document.getElementById('signin').style.display='none';
+  if(splash)splash.style.display='none';
   document.getElementById('app').classList.add('on');
-  await loadAll();
+  initSidebar();
+  renderProfileMenu();
+  try{await loadAll()}catch(e){console.error('[MyBiz] auth error:',e);toast('Could not load businesses','err')}
 });
 
-window.doSignIn=async e=>{
-  e.preventDefault();
-  const btn=document.getElementById('sBtn');
-  const em=document.getElementById('loginEmail').value.trim();
-  const pw=document.getElementById('loginPass').value;
-  if(!em||!pw){toast('Enter email and password','err');return}
-  btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Signing in...';
-  try{await auth.signInWithEmailAndPassword(em,pw);toast('Welcome back!','suc')}
-  catch(err){let m=err.message.replace('Firebase: ','').replace(/\(auth\/.*\)\.?/,'').trim();
-    if(err.code==='auth/user-not-found')m='No account found';
-    else if(err.code==='auth/wrong-password')m='Incorrect password';
-    else if(err.code==='auth/invalid-credential')m='Invalid email or password';
-    else if(err.code==='auth/too-many-requests')m='Too many attempts. Try later.';
-    toast(m,'err')}
-  finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-sign-in-alt"></i> Sign In'}
+window.doSignOut=async()=>{
+  if(!confirm('Sign out?'))return;
+  await auth.signOut();
+  window.location.replace('/');
 };
-window.doSignOut=async()=>{if(!confirm('Sign out?'))return;await auth.signOut();toast('Signed out','inf')};
 
 /* LOAD EVERYTHING */
 async function loadAll(){
@@ -307,121 +485,142 @@ async function loadAll(){
   const bl=document.getElementById('blocked');
   loading.style.display='block';ct.style.display='none';bl.style.display='none';
 
-  try{
-    const myUid=user.uid;
-    const myEmail=(user.email||'').toLowerCase();
+  const myUid=user.uid;
+  const myEmail=(user.email||'').toLowerCase();
 
-    // Fetch everything in parallel
-    const [subsSnap, myUserSnap, assignsSnap, invitesSnap, adminSnap] = await Promise.all([
-      db.ref('brandinn_subdomains').once('value').catch(()=>null),
-      db.ref('brandinn_users/'+myUid).once('value').catch(()=>null),
-      db.ref('user_assignments/'+myUid).once('value').catch(()=>null),
-      db.ref('staff_invites').once('value').catch(()=>null),
-      db.ref('admins/'+myUid).once('value').catch(()=>null)
-    ]);
+  const [subsSnap, myUserSnap, assignsSnap, invitesSnap, adminSnap] = await Promise.all([
+    db.ref('brandinn_subdomains').once('value').catch(()=>null),
+    db.ref('brandinn_users/'+myUid).once('value').catch(()=>null),
+    db.ref('user_assignments/'+myUid).once('value').catch(()=>null),
+    db.ref('staff_invites').once('value').catch(()=>null),
+    db.ref('admins/'+myUid).once('value').catch(()=>null)
+  ]);
 
-    const subsData=(subsSnap&&subsSnap.val())||{};
-    const myUserRec=(myUserSnap&&myUserSnap.val())||null;
-    const assignments=(assignsSnap&&assignsSnap.val())||{};
-    const allInvites=(invitesSnap&&invitesSnap.val())||{};
-    const isAdmin=(adminSnap&&adminSnap.val())===true;
+  const subsData=(subsSnap&&subsSnap.val())||{};
+  const myUserRec=(myUserSnap&&myUserSnap.val())||null;
+  const assignments=(assignsSnap&&assignsSnap.val())||{};
+  const allInvites=(invitesSnap&&invitesSnap.val())||{};
+  const isAdmin=(adminSnap&&adminSnap.val())===true;
 
-    activeSlug=localStorage.getItem('brandinn_current_slug')||null;
+  activeSlug=localStorage.getItem('brandinn_current_slug')||null;
 
-    // Build owned list
-    const owned=[];
-    for(const [slug,b] of Object.entries(subsData)){
-      if(!b||typeof b!=='object')continue;
-      const ownerUid=b.uid||b.userId||'';
-      const ownerEmail=(b.email||b.userEmail||'').toLowerCase();
-      const matchUid=ownerUid&&ownerUid===myUid;
-      const matchEmail=ownerEmail&&ownerEmail===myEmail;
-      const matchUser=myUserRec&&(myUserRec.subdomain===slug||(myUserRec.businessName&&(myUserRec.businessName===b.businessName||myUserRec.businessName===b.name)));
-      if(matchUid||matchEmail||matchUser){
-        owned.push({
-          slug,
-          name: b.businessName||b.name||slug,
-          logo: b.logo||'',
-          role: 'owner',
-          status: b.status||'active',
-          assignedAt: null
-        });
-      }
-    }
-
-    // Build assigned list (excluding any already owned)
-    const assigned=[];
-    for(const [slug,a] of Object.entries(assignments)){
-      if(!a||a.active===false)continue;
-      if(owned.find(o=>o.slug===slug))continue;
-      const b=subsData[slug]||{};
-      assigned.push({
+  // Build owned list
+  const owned=[];
+  for(const [slug,b] of Object.entries(subsData)){
+    if(!b||typeof b!=='object')continue;
+    const ownerUid=b.uid||b.userId||'';
+    const ownerEmail=(b.email||b.userEmail||'').toLowerCase();
+    const matchUid=ownerUid&&ownerUid===myUid;
+    const matchEmail=ownerEmail&&ownerEmail===myEmail;
+    const matchUser=myUserRec&&(myUserRec.subdomain===slug||(myUserRec.businessName&&(myUserRec.businessName===b.businessName||myUserRec.businessName===b.name)));
+    if(matchUid||matchEmail||matchUser){
+      owned.push({
         slug,
         name: b.businessName||b.name||slug,
         logo: b.logo||'',
-        role: a.role||'operator',
+        role: 'owner',
         status: b.status||'active',
-        assignedAt: a.assignedAt||null,
-        assignedBy: a.assignedByName||null
+        assignedAt: null
       });
     }
-
-    // Build pending invites (for this email)
-    pendingInvites=[];
-    for(const [id,i] of Object.entries(allInvites)){
-      if(!i||i.status!=='pending')continue;
-      if((i.invitedEmail||'').toLowerCase()!==myEmail)continue;
-      if(i.expiresAt && i.expiresAt<Date.now())continue;
-      pendingInvites.push({id,...i});
-    }
-
-    // Set current = activeSlug if valid, else first owned, else first assigned
-    const allAccessible=[...owned,...assigned];
-    if(!activeSlug || !allAccessible.find(x=>x.slug===activeSlug)){
-      activeSlug=allAccessible[0]?.slug||null;
-      if(activeSlug)localStorage.setItem('brandinn_current_slug',activeSlug);
-    }
-
-    // Mark current
-    allBusinesses=[
-      ...owned.map(o=>({...o,current:o.slug===activeSlug})),
-      ...assigned.map(a=>({...a,current:a.slug===activeSlug}))
-    ];
-
-    // Update sidebar badge
-    const badge=document.getElementById('sbInvites');
-    if(badge){
-      if(pendingInvites.length){badge.style.display='inline-block';badge.textContent=pendingInvites.length;}
-      else badge.style.display='none';
-    }
-
-    // Render the current business chip
-    const currentBiz=allBusinesses.find(x=>x.current);
-    renderChip(currentBiz);
-
-    // If nothing at all, show blocked
-    if(!allBusinesses.length && !pendingInvites.length){
-      showBlocked();
-      return;
-    }
-
-    loading.style.display='none';
-    ct.style.display='block';
-    renderContent(owned, assigned);
-  }catch(e){
-    console.error('[MyBiz] load error:',e);
-    loading.innerHTML=`<i class="fas fa-exclamation-triangle" style="color:var(--dan)"></i><p>Could not load your businesses.</p>`;
   }
+
+  // Admin fallback — if admin owns nothing, show everything
+  if(isAdmin && !owned.length){
+    for(const [slug,b] of Object.entries(subsData)){
+      if(!b||typeof b!=='object')continue;
+      owned.push({
+        slug,
+        name: b.businessName||b.name||slug,
+        logo: b.logo||'',
+        role: 'owner',
+        status: b.status||'active',
+        assignedAt: null,
+        isAdmin:true
+      });
+    }
+  }
+
+  // Build assigned list (excluding any already owned)
+  const assigned=[];
+  for(const [slug,a] of Object.entries(assignments)){
+    if(!a||a.active===false)continue;
+    if(owned.find(o=>o.slug===slug))continue;
+    const b=subsData[slug]||{};
+    assigned.push({
+      slug,
+      name: b.businessName||b.name||slug,
+      logo: b.logo||'',
+      role: a.role||'operator',
+      status: b.status||'active',
+      assignedAt: a.assignedAt||null,
+      assignedBy: a.assignedByName||null
+    });
+  }
+
+  // Build pending invites (for this email)
+  pendingInvites=[];
+  for(const [id,i] of Object.entries(allInvites)){
+    if(!i||i.status!=='pending')continue;
+    if((i.invitedEmail||'').toLowerCase()!==myEmail)continue;
+    if(i.expiresAt && i.expiresAt<Date.now())continue;
+    pendingInvites.push({id,...i});
+  }
+
+  // Set current
+  const allAccessible=[...owned,...assigned];
+  if(!activeSlug || !allAccessible.find(x=>x.slug===activeSlug)){
+    activeSlug=allAccessible[0]?.slug||null;
+    if(activeSlug)localStorage.setItem('brandinn_current_slug',activeSlug);
+  }
+
+  allBusinesses=[
+    ...owned.map(o=>({...o,current:o.slug===activeSlug})),
+    ...assigned.map(a=>({...a,current:a.slug===activeSlug}))
+  ];
+
+  // Sidebar badge
+  const badge=document.getElementById('sbInvites');
+  if(badge){
+    if(pendingInvites.length){badge.style.display='inline-block';badge.textContent=pendingInvites.length;}
+    else badge.style.display='none';
+  }
+
+  // Invite bubble on chip
+  const bubble=document.getElementById('invBubble');
+  if(bubble){
+    if(pendingInvites.length){bubble.style.display='flex';bubble.textContent=pendingInvites.length;}
+    else bubble.style.display='none';
+  }
+
+  // Render current business chip
+  const currentBiz=allBusinesses.find(x=>x.current);
+  renderChip(currentBiz);
+  renderBizMenu();
+
+  // If nothing at all, show blocked
+  if(!allBusinesses.length && !pendingInvites.length){
+    showBlocked();
+    return;
+  }
+
+  loading.style.display='none';
+  ct.style.display='block';
+  renderContent(owned, assigned);
 }
 
 function renderChip(b){
   const av=document.getElementById('bizAv');
   const nm=document.getElementById('bizNm');
   const pl=document.getElementById('bizPl');
+  const chip=document.getElementById('bizChip');
+  const chev=document.getElementById('bizChev');
   if(!b){
     av.textContent='B';
     nm.textContent='No business';
     pl.style.display='none';
+    chip.classList.add('readonly');
+    chev.style.display='none';
     return;
   }
   if(b.logo){av.innerHTML=`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${b.name.charAt(0).toUpperCase()}'">`}
@@ -429,7 +628,34 @@ function renderChip(b){
   nm.textContent=b.name;
   pl.style.display='inline-block';
   pl.textContent=(ROLES[b.role]?.name||b.role).toUpperCase();
+  const canSwitch=allBusinesses.length>1 || pendingInvites.length>0;
+  chip.classList.toggle('readonly',!canSwitch);
+  chev.style.display=canSwitch?'inline-block':'none';
 }
+
+function renderBizMenu(){
+  const el=document.getElementById('bizMenu');if(!el)return;
+  const owned=allBusinesses.filter(x=>x.role==='owner');
+  const assigned=allBusinesses.filter(x=>x.role!=='owner');
+  let html='';
+  if(owned.length){html+=`<div class="sh">Businesses you own</div>`+owned.map(bizMenuItem).join('')}
+  if(assigned.length){html+=`<div class="sh" style="margin-top:.3rem">Businesses you manage</div>`+assigned.map(bizMenuItem).join('')}
+  if(pendingInvites.length){
+    html+=`<div class="divider"></div><div class="sh">Pending invites (${pendingInvites.length})</div>`;
+    html+=pendingInvites.slice(0,3).map(i=>`<a class="invite-item" href="/my-businesses.html"><div class="dot"><i class="fas fa-envelope"></i></div><div class="inf"><div class="nm">${esc(i.businessName||i.slug)}</div><div class="rl">${esc(ROLES[i.role]?.name||i.role)}</div></div></a>`).join('');
+  }
+  html+=`<div class="divider"></div><a class="foot-link" href="/my-businesses.html"><i class="fas fa-briefcase"></i> Manage my businesses</a>`;
+  el.innerHTML=html;
+}
+function bizMenuItem(b){
+  const isCurrent=b.slug===activeSlug;
+  return `<a class="it ${isCurrent?'current':''}" href="/dashboard.html?slug=${encodeURIComponent(b.slug)}" onclick="switchTo(event,'${esc(b.slug)}')">
+    <div class="av">${b.logo?`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${esc(initials(b.name))}'">`:esc(initials(b.name))}</div>
+    <div class="inf"><div class="nm">${esc(b.name)}</div><div class="rl">${esc(ROLES[b.role]?.name||b.role)}</div></div>
+    ${isCurrent?`<i class="fas fa-check ck"></i>`:''}
+  </a>`;
+}
+window.switchTo=(e,slug)=>{localStorage.setItem('brandinn_current_slug',slug)};
 
 function showBlocked(){
   document.getElementById('loading').style.display='none';
@@ -437,7 +663,7 @@ function showBlocked(){
   const bl=document.getElementById('blocked');
   bl.style.display='block';
   bl.innerHTML=`<div class="blocked">
-    <i class="fas fa-lock big" style="color:var(--warn)"></i>
+    <i class="fas fa-lock big"></i>
     <h2>No businesses yet</h2>
     <p>You don't own or have access to any business on BrandInn yet. If you were recently invited, check your email for the invite link.</p>
     <a href="mailto:business.brandinn@gmail.com" class="b b-pr"><i class="fas fa-envelope"></i> Contact Support</a>
@@ -501,7 +727,8 @@ function bizCardHTML(b){
   const roleLabel=ROLES[b.role]?.name||b.role;
   const statusClass=(b.status||'active').toLowerCase()==='active'?'status-active':'status-suspended';
   const assignedLine=b.assignedAt?`Added ${ago(b.assignedAt)}`:'';
-  return `<a class="biz-card ${b.current?'active':''}" href="/?slug=${encodeURIComponent(b.slug)}" onclick="pickBusiness(event,'${esc(b.slug)}')">
+  const isCurrent=b.slug===activeSlug;
+  return `<a class="biz-card ${isCurrent?'active':''}" href="/dashboard.html?slug=${encodeURIComponent(b.slug)}" onclick="pickBusiness(event,'${esc(b.slug)}')">
     <div class="av">${b.logo?`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${esc(initials(b.name))}'">`:esc(initials(b.name))}</div>
     <div class="info">
       <div class="nm">${esc(b.name)}</div>
@@ -509,7 +736,7 @@ function bizCardHTML(b){
       <div class="meta">
         <span class="role-${esc(b.role)}">${esc(roleLabel)}</span>
         <span class="${statusClass}">${esc(b.status||'active')}</span>
-        ${assignedLine?`<span style="background:#f1f5f9;color:var(--t2)">${esc(assignedLine)}</span>`:''}
+        ${assignedLine?`<span class="assigned-chip">${esc(assignedLine)}</span>`:''}
       </div>
       <div class="open-arrow"><i class="fas fa-arrow-right"></i></div>
     </div>
@@ -526,7 +753,7 @@ function inviteCardHTML(i){
       <div class="inv-info">
         <div class="inv-nm">${esc(i.businessName||i.slug)}</div>
         <div class="inv-meta">
-          Invited by ${esc(i.invitedByName||'a business owner')}<br>
+          Invited by <strong>${esc(i.invitedByName||'a business owner')}</strong><br>
           <span class="expires"><i class="fas fa-clock"></i> ${esc(expiryLine)}</span>
         </div>
       </div>
@@ -541,7 +768,6 @@ function inviteCardHTML(i){
 
 /* ACTIONS */
 window.pickBusiness=(e,slug)=>{
-  // Let the default link navigate; just remember the choice
   localStorage.setItem('brandinn_current_slug',slug);
 };
 
@@ -554,7 +780,6 @@ window.acceptInvite=async id=>{
     const myUid=user.uid;
     const now=Date.now();
 
-    // 1. Create the assignment in user_assignments
     await db.ref('user_assignments/'+myUid+'/'+inv.slug).set({
       role: inv.role||'operator',
       permissions: Array.isArray(inv.permissions)?inv.permissions:undefined,
@@ -564,7 +789,6 @@ window.acceptInvite=async id=>{
       assignedByName: inv.invitedByName||null
     });
 
-    // 2. Add to business_staff (mirror)
     try{
       await db.ref('business_staff/'+inv.slug+'/'+myUid).set({
         uid: myUid,
@@ -578,18 +802,16 @@ window.acceptInvite=async id=>{
       });
     }catch(e){console.warn('[MyBiz] business_staff mirror failed:',e)}
 
-    // 3. Mark the invite accepted
     await db.ref('staff_invites/'+id).update({
       status: 'accepted',
       acceptedBy: myUid,
       acceptedAt: now
     });
 
-    // 4. Set as current business
     localStorage.setItem('brandinn_current_slug',inv.slug);
 
     toast('Invitation accepted','suc');
-    setTimeout(()=>{window.location.href='/?slug='+encodeURIComponent(inv.slug)},600);
+    setTimeout(()=>{window.location.href='/dashboard.html?slug='+encodeURIComponent(inv.slug)},600);
   }catch(e){
     console.error('[MyBiz] accept error:',e);
     toast('Could not accept: '+(e.message||'unknown'),'err');
@@ -611,16 +833,6 @@ window.declineInvite=async id=>{
     console.error(e);toast('Could not decline','err');
   }
 };
-
-/* SIDEBAR */
-window.toggleSb=()=>document.getElementById('sidebar').classList.toggle('open');
-document.addEventListener('click',e=>{
-  const sb=document.getElementById('sidebar');
-  const mt=document.querySelector('.menu-toggle');
-  if(window.innerWidth<=768&&sb.classList.contains('open')&&!sb.contains(e.target)&&!mt.contains(e.target)){
-    sb.classList.remove('open');
-  }
-});
 </script>
 </body>
 </html>
