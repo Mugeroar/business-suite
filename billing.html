@@ -42,7 +42,6 @@ body{font-family:'General Sans',sans-serif;background:#faf8ff;color:var(--t1);mi
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes up{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
-@keyframes drawerIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
 
 #app{display:none;min-height:100vh}
 #app.on{display:block}
@@ -166,7 +165,7 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .b-xs{padding:.32rem .65rem;font-size:.65rem}
 .b:disabled{opacity:.6;cursor:not-allowed}
 
-/* STATS — no hover transforms, fixed widths */
+/* STATS */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
 .st{background:#fff;border:1px solid var(--bl);border-radius:14px;padding:1.15rem 1.25rem;display:flex;align-items:center;gap:.9rem;box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s;min-width:0}
 .st:hover{border-color:var(--p-400);box-shadow:var(--shm)}
@@ -179,7 +178,7 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .sv{font-family:'Clash Display',sans-serif;font-size:1.45rem;font-weight:700;color:var(--p-800);letter-spacing:-.03em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sl-cap{font-size:.68rem;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;font-weight:600;font-family:'Satoshi',sans-serif;margin-top:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* TABS — fixed height, no content push */
+/* TABS */
 .tabs{display:flex;gap:.3rem;margin-bottom:1.3rem;border-bottom:1px solid var(--bl);flex-wrap:wrap}
 .tab{padding:.7rem 1.1rem;height:var(--tab-h);font-family:'Satoshi',sans-serif;font-size:.82rem;font-weight:700;color:var(--t3);cursor:pointer;border:none;background:transparent;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;margin-bottom:-1px;display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}
 .tab:hover{color:var(--p-600)}
@@ -188,7 +187,7 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .tab.on .cnt{background:var(--p-600);color:#fff}
 .tab .cnt.al{background:var(--dan);color:#fff}
 
-/* TOOLBAR — no reflow */
+/* TOOLBAR */
 .toolbar{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.2rem;align-items:center}
 .toolbar .search{position:relative;flex:1;min-width:220px;max-width:420px}
 .toolbar .search i{position:absolute;left:.95rem;top:50%;transform:translateY(-50%);color:var(--t3);font-size:.8rem;pointer-events:none}
@@ -198,19 +197,20 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .toolbar select:focus{background:#fff;border-color:var(--p-400);box-shadow:0 0 0 3px rgba(124,58,237,.1)}
 .toolbar .count-label{margin-left:auto;font-size:.78rem;color:var(--t3);white-space:nowrap}
 
-/* TABLE — explicit fixed columns */
-.table-wrap{background:#fff;border:1px solid var(--bl);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
+/* TABLE — no overflow:hidden so dropdown portals still work */
+.table-wrap{background:#fff;border:1px solid var(--bl);border-radius:14px;box-shadow:var(--sh);overflow:visible;position:relative}
 .table-head,.trow{display:grid;gap:.9rem;align-items:center;padding:.85rem 1.4rem;min-width:0}
-/* payments: receipt | customer | order | method | date | amount | actions */
-.table-head.cols-pay,.trow.cols-pay{grid-template-columns:130px minmax(0,1.6fr) 100px 110px 110px 130px 48px}
-/* outstanding: order | customer | order-status | payment | total | paid | balance | actions */
-.table-head.cols-out,.trow.cols-out{grid-template-columns:100px minmax(0,1.6fr) 110px 100px 110px 110px 110px 48px}
-/* invoices: invoice | customer | order | order-status | payment | total | actions */
-.table-head.cols-inv,.trow.cols-inv{grid-template-columns:130px minmax(0,1.6fr) 100px 110px 100px 130px 48px}
-.table-head{background:var(--p-025);border-bottom:1px solid var(--bl);font-size:.63rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;font-family:'Satoshi',sans-serif}
-.trow{border-bottom:1px solid var(--bl);cursor:pointer;transition:background .15s}
-.trow:last-child{border-bottom:none}
+.table-head{background:var(--p-025);border-bottom:1px solid var(--bl);font-size:.63rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;font-family:'Satoshi',sans-serif;border-radius:14px 14px 0 0}
+.trow{border-bottom:1px solid var(--bl);cursor:pointer;transition:background .15s;position:relative}
+.trow:last-child{border-bottom:none;border-radius:0 0 14px 14px}
 .trow:hover{background:var(--p-025)}
+
+/* payment cols */
+.table-head.cols-pay,.trow.cols-pay{grid-template-columns:130px minmax(0,1.6fr) 100px 110px 110px 130px 48px}
+/* outstanding cols */
+.table-head.cols-out,.trow.cols-out{grid-template-columns:100px minmax(0,1.6fr) 110px 100px 110px 110px 110px 48px}
+/* invoice cols */
+.table-head.cols-inv,.trow.cols-inv{grid-template-columns:130px minmax(0,1.6fr) 100px 110px 100px 130px 48px}
 
 .ref{font-family:'SF Mono',Menlo,monospace;font-size:.72rem;color:var(--p-600);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .cust{display:flex;flex-direction:column;gap:.15rem;min-width:0;overflow:hidden}
@@ -241,20 +241,31 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .actions-cell{display:flex;gap:.3rem;justify-content:flex-end;position:relative;min-width:0}
 .dl-btn{width:32px;height:32px;border-radius:8px;background:var(--p-025);border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);font-size:.72rem;transition:background .15s,border-color .15s,color .15s;flex-shrink:0}
 .dl-btn:hover{background:var(--p-050);border-color:var(--p-400);color:var(--p-700)}
-.dl-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:220px;background:#fff;border:1px solid var(--bl);border-radius:10px;box-shadow:var(--shl);padding:.35rem;display:none;z-index:50}
-.dl-menu.on{display:block;animation:up .15s ease}
-.dl-menu button{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border-radius:7px;color:var(--t2);font-family:'Satoshi',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;transition:background .15s;border:none;background:transparent;width:100%;text-align:left}
-.dl-menu button:hover{background:var(--p-025);color:var(--p-700)}
-.dl-menu button i{width:16px;text-align:center;color:var(--p-500);font-size:.75rem}
-.dl-menu .sep{height:1px;background:var(--bl);margin:.3rem .2rem}
 
-/* SKELETON */
+/* ── PORTAL DROPDOWN (fixed, unclipped) ── */
+.dl-portal{
+  position:fixed;min-width:240px;background:#fff;border:1px solid var(--bl);border-radius:10px;
+  box-shadow:0 20px 50px rgba(46,16,101,.22);padding:.35rem;display:none;z-index:9999;
+  animation:up .15s ease;max-height:70vh;overflow-y:auto;
+}
+.dl-portal.on{display:block}
+.dl-portal .item{
+  display:flex;align-items:center;gap:.65rem;padding:.6rem .75rem;border-radius:7px;
+  color:var(--t2);font-family:'Satoshi',sans-serif;font-size:.78rem;font-weight:600;
+  cursor:pointer;transition:background .12s;border:none;background:transparent;width:100%;text-align:left;
+}
+.dl-portal .item:hover{background:var(--p-025);color:var(--p-700)}
+.dl-portal .item i{width:16px;text-align:center;color:var(--p-500);font-size:.78rem;flex-shrink:0}
+.dl-portal .item.danger i{color:var(--dan)}
+.dl-portal .item.danger:hover{background:#fef2f2;color:var(--dan)}
+.dl-portal .sep{height:1px;background:var(--bl);margin:.3rem .2rem}
+.dl-portal .grp{padding:.5rem .75rem .3rem;font-size:.58rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;font-family:'Satoshi',sans-serif}
+
 .skel{background:linear-gradient(90deg,#f0eafc 0%,#f8f4ff 50%,#f0eafc 100%);background-size:400px 100%;animation:shimmer 1.4s infinite linear;border-radius:6px}
 .skel-row{display:flex;align-items:center;gap:.9rem;padding:.85rem 1.4rem;border-bottom:1px solid var(--bl)}
 .skel-row:last-child{border-bottom:none}
 .skel-line{height:11px}
 
-/* EMPTY */
 .eb{text-align:center;padding:3.5rem 1.5rem;color:var(--t3)}
 .eb i{font-size:2.4rem;opacity:.3;display:block;margin-bottom:.8rem;color:var(--p-400)}
 .eb h3{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;color:var(--p-800);margin-bottom:.4rem}
@@ -326,7 +337,6 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .chip:hover{border-color:var(--p-400);color:var(--p-700);background:var(--p-025)}
 .chip.on{background:var(--p-600);border-color:var(--p-600);color:#fff}
 
-/* TOASTS */
 #toasts{position:fixed;top:calc(var(--H) + 1rem);right:1.25rem;z-index:9999;display:flex;flex-direction:column;gap:.5rem;pointer-events:none}
 .tst{background:#fff;border-radius:10px;padding:.75rem 1rem;box-shadow:var(--shl);display:flex;align-items:center;gap:.6rem;font-size:.78rem;font-family:'Satoshi',sans-serif;font-weight:500;max-width:380px;border:1px solid var(--bl);animation:up .25s ease;pointer-events:auto}
 .tst.suc{border-left:3px solid var(--suc)}.tst.suc i{color:var(--suc)}
@@ -346,209 +356,79 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .loading-splash i{font-size:2.4rem;color:var(--p-500)}
 .loading-splash p{color:var(--t3);font-family:'Satoshi',sans-serif;font-size:.88rem}
 
-/* ═══════════════════════════════════════════════════════════
-   DOCUMENT DESIGN — invoices & receipts
-   ═══════════════════════════════════════════════════════════ */
+/* DOC RENDER HOST */
 .doc-render{
-  position:fixed;left:-99999px;top:0;width:794px;height:1123px;background:#fff;
-  font-family:'General Sans','Helvetica',Arial,sans-serif;
-  color:#0f0f1e;
+  position:fixed;left:-99999px;top:0;width:794px;background:#fff;
+  font-family:'General Sans','Helvetica',Arial,sans-serif;color:#0f0f1e;
 }
 .doc-render *{box-sizing:border-box}
 .doc-page{
-  background:#fff;
-  width:100%;
-  padding:56px 56px 40px;
-  display:flex;
-  flex-direction:column;
-  min-height:1123px;
+  background:#fff;width:100%;padding:56px 56px 40px;
+  display:flex;flex-direction:column;min-height:1123px;
 }
 /* header */
-.doc-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:32px;
-  padding-bottom:28px;
-  border-bottom:2px solid #0f0f1e;
-  margin-bottom:32px;
-}
+.doc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;padding-bottom:28px;border-bottom:2px solid #0f0f1e;margin-bottom:32px}
 .doc-top .brand{display:flex;flex-direction:column;gap:8px;max-width:60%}
-.doc-top .brand .logo{
-  width:56px;height:56px;border-radius:14px;
-  background:linear-gradient(135deg,#5b21b6,#7c3aed 50%,#a855f7);
-  display:flex;align-items:center;justify-content:center;color:#fff;
-  font-family:'Clash Display',sans-serif;font-weight:700;font-size:24px;
-  overflow:hidden;flex-shrink:0;
-}
+.doc-top .brand .logo{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#5b21b6,#7c3aed 50%,#a855f7);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Clash Display',sans-serif;font-weight:700;font-size:24px;overflow:hidden;flex-shrink:0}
 .doc-top .brand .logo img{width:100%;height:100%;object-fit:cover}
-.doc-top .brand .name{
-  font-family:'Clash Display',sans-serif;
-  font-size:24px;font-weight:700;letter-spacing:-.02em;color:#0f0f1e;line-height:1.1;
-  word-break:break-word;
-}
-.doc-top .brand .meta{
-  font-size:11px;color:#666;line-height:1.7;white-space:pre-line;
-}
-.doc-top .doc-id{
-  text-align:right;display:flex;flex-direction:column;gap:6px;flex-shrink:0;
-}
-.doc-top .doc-id .type{
-  font-family:'Clash Display',sans-serif;
-  font-size:32px;font-weight:700;letter-spacing:.02em;
-  color:#5b21b6;line-height:1;text-transform:uppercase;
-}
-.doc-top .doc-id .no{
-  font-family:'SF Mono',Menlo,monospace;font-size:12px;color:#666;
-  letter-spacing:.4px;
-}
-.doc-top .doc-id .date{
-  font-size:12px;color:#0f0f1e;font-weight:600;
-}
-.doc-top .doc-id .stamp{
-  display:inline-block;padding:6px 14px;border-radius:6px;
-  font-family:'Satoshi',sans-serif;font-size:10px;font-weight:800;
-  letter-spacing:1.2px;text-transform:uppercase;margin-top:4px;
-  align-self:flex-end;
-}
+.doc-top .brand .name{font-family:'Clash Display',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.02em;color:#0f0f1e;line-height:1.1;word-break:break-word}
+.doc-top .brand .meta{font-size:11px;color:#666;line-height:1.7;white-space:pre-line}
+.doc-top .doc-id{text-align:right;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.doc-top .doc-id .type{font-family:'Clash Display',sans-serif;font-size:32px;font-weight:700;letter-spacing:.02em;color:#5b21b6;line-height:1;text-transform:uppercase}
+.doc-top .doc-id .no{font-family:'SF Mono',Menlo,monospace;font-size:12px;color:#666;letter-spacing:.4px}
+.doc-top .doc-id .date{font-size:12px;color:#0f0f1e;font-weight:600}
+.doc-top .doc-id .stamp{display:inline-block;padding:6px 14px;border-radius:6px;font-family:'Satoshi',sans-serif;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-top:4px;align-self:flex-end}
 .doc-top .doc-id .stamp.paid{background:#d1fae5;color:#047857}
 .doc-top .doc-id .stamp.partial{background:#dbeafe;color:#1d4ed8}
 .doc-top .doc-id .stamp.unpaid{background:#fee2e2;color:#b91c1c}
 .doc-top .doc-id .stamp.refunded{background:#f1f5f9;color:#4b5563}
 
-/* meta grid */
-.doc-meta{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:32px;
-  margin-bottom:32px;
-}
-.doc-meta .block h5{
-  font-family:'Satoshi',sans-serif;
-  font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;
-  color:#8b7aa8;margin-bottom:8px;
-}
-.doc-meta .block p{
-  font-size:13px;line-height:1.7;color:#0f0f1e;white-space:pre-line;
-}
+.doc-meta{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:32px}
+.doc-meta .block h5{font-family:'Satoshi',sans-serif;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#8b7aa8;margin-bottom:8px}
+.doc-meta .block p{font-size:13px;line-height:1.7;color:#0f0f1e;white-space:pre-line}
 .doc-meta .block p strong{font-weight:700;color:#0f0f1e}
 .doc-meta .block p .sub{color:#666;font-weight:400}
 
-/* items table */
-.doc-items{
-  width:100%;border-collapse:collapse;margin-bottom:28px;
-}
-.doc-items thead th{
-  text-align:left;
-  padding:10px 12px;
-  background:#f5f3ff;
-  font-family:'Satoshi',sans-serif;
-  font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;
-  color:#5b21b6;
-  border-top:1px solid #e9e3f5;
-  border-bottom:1px solid #e9e3f5;
-}
-.doc-items thead th.num{text-align:right;width:110px}
+.doc-items{width:100%;border-collapse:collapse;margin-bottom:28px}
+.doc-items thead th{text-align:left;padding:10px 12px;background:#f5f3ff;font-family:'Satoshi',sans-serif;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#5b21b6;border-top:1px solid #e9e3f5;border-bottom:1px solid #e9e3f5}
+.doc-items thead th.num{text-align:right;width:120px}
 .doc-items thead th.qty{text-align:right;width:60px}
-.doc-items tbody td{
-  padding:14px 12px;font-size:13px;color:#0f0f1e;
-  border-bottom:1px solid #f0eef8;
-  vertical-align:top;
-}
+.doc-items thead th.price{text-align:right;width:110px}
+.doc-items tbody td{padding:14px 12px;font-size:13px;color:#0f0f1e;border-bottom:1px solid #f0eef8;vertical-align:top}
 .doc-items tbody tr:nth-child(even) td{background:#faf8ff}
 .doc-items tbody td.num{text-align:right;font-weight:600;white-space:nowrap}
 .doc-items tbody td.qty{text-align:right;color:#666}
-.doc-items tbody td .desc{
-  font-size:11px;color:#8b7aa8;margin-top:2px;line-height:1.5;
-}
+.doc-items tbody td.price{text-align:right;color:#4a5568;white-space:nowrap}
+.doc-items tbody td .desc{font-size:11px;color:#8b7aa8;margin-top:2px;line-height:1.5}
 .doc-items tbody td .name{font-weight:700}
 .doc-items tbody tr:last-child td{border-bottom:1px solid #e9e3f5}
 
-/* totals */
-.doc-totals{
-  display:flex;justify-content:flex-end;margin-bottom:36px;
-}
-.doc-totals .inner{
-  width:320px;
-  display:flex;flex-direction:column;gap:8px;
-}
-.doc-totals .row{
-  display:flex;justify-content:space-between;gap:16px;font-size:13px;
-  color:#4a5568;
-}
-.doc-totals .row span:last-child{
-  color:#0f0f1e;font-weight:600;
-}
-.doc-totals .row.grand{
-  padding-top:12px;margin-top:6px;
-  border-top:2px solid #0f0f1e;
-  font-family:'Clash Display',sans-serif;
-  font-size:20px;font-weight:700;letter-spacing:-.02em;
-  color:#0f0f1e;
-}
+.doc-totals{display:flex;justify-content:flex-end;margin-bottom:36px}
+.doc-totals .inner{width:340px;display:flex;flex-direction:column;gap:8px}
+.doc-totals .row{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:#4a5568}
+.doc-totals .row span:last-child{color:#0f0f1e;font-weight:600}
+.doc-totals .row.grand{padding-top:12px;margin-top:6px;border-top:2px solid #0f0f1e;font-family:'Clash Display',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.02em;color:#0f0f1e}
 .doc-totals .row.grand span:last-child{color:#5b21b6;font-weight:700}
 .doc-totals .row.paid span:last-child{color:#047857}
 .doc-totals .row.balance span:last-child{color:#b91c1c}
-.doc-totals .row.balance{
-  padding-top:10px;margin-top:4px;border-top:1px dashed #e9e3f5;
-  font-family:'Clash Display',sans-serif;font-size:15px;font-weight:700;
-  color:#0f0f1e;
-}
+.doc-totals .row.balance{padding-top:10px;margin-top:4px;border-top:1px dashed #e9e3f5;font-family:'Clash Display',sans-serif;font-size:15px;font-weight:700;color:#0f0f1e}
 
-/* payment strip for receipt */
-.doc-payment-strip{
-  display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;
-  background:#e9e3f5;border-radius:10px;overflow:hidden;
-  margin-bottom:32px;
-}
-.doc-payment-strip .cell{
-  background:#faf8ff;padding:16px 18px;
-}
-.doc-payment-strip .cell .lbl{
-  font-family:'Satoshi',sans-serif;
-  font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;
-  color:#8b7aa8;margin-bottom:6px;
-}
-.doc-payment-strip .cell .val{
-  font-family:'Clash Display',sans-serif;
-  font-size:16px;font-weight:700;color:#0f0f1e;letter-spacing:-.02em;
-  word-break:break-word;
-}
+.doc-payment-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#e9e3f5;border-radius:10px;overflow:hidden;margin-bottom:28px}
+.doc-payment-strip .cell{background:#faf8ff;padding:16px 18px}
+.doc-payment-strip .cell .lbl{font-family:'Satoshi',sans-serif;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#8b7aa8;margin-bottom:6px}
+.doc-payment-strip .cell .val{font-family:'Clash Display',sans-serif;font-size:16px;font-weight:700;color:#0f0f1e;letter-spacing:-.02em;word-break:break-word}
 .doc-payment-strip .cell .val.small{font-size:13px;font-family:'General Sans',sans-serif;font-weight:600}
 
-/* signature area */
-.doc-sign{
-  display:grid;grid-template-columns:1fr 1fr;gap:56px;
-  margin-top:auto;margin-bottom:32px;padding-top:24px;
-}
-.doc-sign .line{
-  border-top:1px solid #0f0f1e;padding-top:8px;
-  font-family:'Satoshi',sans-serif;
-  font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;
-  color:#8b7aa8;
-}
-.doc-sign .line .sub{
-  font-family:'General Sans',sans-serif;
-  font-weight:400;text-transform:none;letter-spacing:0;
-  font-size:11px;color:#666;margin-top:4px;
-}
+.doc-sign{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:auto;margin-bottom:32px;padding-top:24px}
+.doc-sign .line{border-top:1px solid #0f0f1e;padding-top:8px;font-family:'Satoshi',sans-serif;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#8b7aa8}
+.doc-sign .line .sub{font-family:'General Sans',sans-serif;font-weight:400;text-transform:none;letter-spacing:0;font-size:11px;color:#666;margin-top:4px}
 
-/* footer */
-.doc-footer{
-  padding-top:20px;border-top:1px solid #e9e3f5;
-  display:flex;justify-content:space-between;gap:24px;align-items:flex-end;
-  font-size:11px;color:#8b7aa8;line-height:1.6;
-}
+.doc-footer{padding-top:20px;border-top:1px solid #e9e3f5;display:flex;justify-content:space-between;gap:24px;align-items:flex-end;font-size:11px;color:#8b7aa8;line-height:1.6}
 .doc-footer .col{max-width:60%}
 .doc-footer .col strong{color:#0f0f1e;font-weight:700}
 .doc-footer .col.right{text-align:right;max-width:40%}
-.doc-footer .col.right .thanks{
-  font-family:'Clash Display',sans-serif;
-  font-size:14px;font-weight:700;color:#5b21b6;letter-spacing:-.01em;
-  margin-bottom:4px;text-transform:none;
-}
+.doc-footer .col.right .thanks{font-family:'Clash Display',sans-serif;font-size:14px;font-weight:700;color:#5b21b6;letter-spacing:-.01em;margin-bottom:4px;text-transform:none}
 
-/* RESPONSIVE */
 @media(max-width:1200px){
   .table-head.cols-pay,.trow.cols-pay{grid-template-columns:110px minmax(0,1.4fr) 90px 100px 100px 120px 44px}
   .table-head.cols-out,.trow.cols-out{grid-template-columns:90px minmax(0,1.4fr) 100px 90px 100px 100px 100px 44px}
@@ -556,7 +436,6 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 }
 @media(max-width:1024px){
   .stats{grid-template-columns:repeat(2,1fr)}
-  /* hide "order" and "date" columns on tables via nth-child */
   .table-head.cols-pay > *:nth-child(3),.trow.cols-pay > *:nth-child(3),
   .table-head.cols-pay > *:nth-child(5),.trow.cols-pay > *:nth-child(5),
   .table-head.cols-inv > *:nth-child(3),.trow.cols-inv > *:nth-child(3),
@@ -581,7 +460,6 @@ body.sb-collapsed main{margin-left:var(--S-c)}
   .drawer{width:100%}
   .fg.row{grid-template-columns:1fr}
   .modal{border-radius:14px}
-  /* collapse to card layout */
   .table-head{display:none}
   .trow{grid-template-columns:1fr auto !important;gap:.5rem;padding:1rem 1.1rem}
   .trow > *{grid-column:auto}
@@ -687,6 +565,9 @@ body.sb-collapsed main{margin-left:var(--S-c)}
   </main>
 </div>
 
+<!-- PORTAL DROPDOWN -->
+<div class="dl-portal" id="dlPortal"></div>
+
 <div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
 <div class="drawer" id="drawer">
   <div class="dh">
@@ -766,12 +647,9 @@ let ordersRef=null,ordersChildAdded=null,ordersChildChanged=null,ordersChildRemo
 let filter={q:'',method:'all',tab:'payments'};
 let openOrderId=null;
 let selectedMethod='mpesa';
-
-/* ── stabile state caches ── */
 let lastStats={today:-1,week:-1,out:-1,unpaid:-1,payCnt:-1,outCnt:-1};
-let renderedRows=new Map(); // key -> node for potential diffing
-let currentTabKey='';      // detects tab switch
-let currentFilterKey='';   // detects filter change
+let currentFilterKey='';
+let openPortalId=null;
 
 const toKES=v=>{if(v==null)return 0;if(typeof v==='number')return isFinite(v)?v:0;const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
 const esc=t=>{if(t==null)return'';const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
@@ -806,6 +684,18 @@ function orderStatus(o){
   return s;
 }
 
+/* normalize items — handles multiple shapes */
+function itemsOf(o){
+  const raw=Array.isArray(o.items)?o.items:[];
+  return raw.map(i=>{
+    const qty=Number(i.qty||i.quantity||i.count)||1;
+    const price=toKES(i.price!=null?i.price:i.unitPrice);
+    const name=i.name||i.title||i.productName||'Item';
+    const desc=i.description||i.desc||i.variant||'';
+    return {name,desc,qty,price,total:price*qty};
+  });
+}
+
 /* SIDEBAR */
 const SB_KEY='brandinn_sb_collapsed';
 function initSidebar(){
@@ -825,32 +715,103 @@ window.toggleSidebar=()=>{
 window.openMobileSb=()=>{document.getElementById('sidebar').classList.add('mobile-open');document.getElementById('backdrop').classList.add('on')};
 window.closeMobileSb=()=>{document.getElementById('sidebar').classList.remove('mobile-open');document.getElementById('backdrop').classList.remove('on')};
 
-function closeAllMenus(except){
-  ['bizMenu','profileMenu'].forEach(id=>{if(id!==except)document.getElementById(id)?.classList.remove('on')});
-  document.querySelectorAll('.dl-menu.on').forEach(el=>{if(except!=='dl')el.classList.remove('on')});
+/* ── PORTAL DROPDOWN ── */
+function closePortal(){
+  const portal=document.getElementById('dlPortal');
+  portal.classList.remove('on');
+  portal.innerHTML='';
+  openPortalId=null;
 }
+function positionPortal(anchorRect){
+  const portal=document.getElementById('dlPortal');
+  portal.classList.add('on');
+  // measure after visible
+  const w=portal.offsetWidth;
+  const h=portal.offsetHeight;
+  const pad=8;
+  let left=anchorRect.right-w;
+  let top=anchorRect.bottom+6;
+  if(left<pad)left=pad;
+  if(left+w>window.innerWidth-pad)left=window.innerWidth-pad-w;
+  if(top+h>window.innerHeight-pad)top=anchorRect.top-h-6;
+  if(top<pad)top=pad;
+  portal.style.left=left+'px';
+  portal.style.top=top+'px';
+}
+window.openDownloadMenu=(e,orderId,paymentId)=>{
+  e.stopPropagation();
+  const btn=e.currentTarget;
+  if(openPortalId===orderId+':'+(paymentId||'')){closePortal();return}
+  closePortal();
+  openPortalId=orderId+':'+(paymentId||'');
+
+  const o=orders.find(x=>x.orderId===orderId);if(!o)return;
+  const p=paymentId?paymentsOf(o).find(x=>x.id===paymentId):null;
+  const bal=balanceOf(o);
+
+  let html='';
+  html+=`<div class="grp">Actions</div>`;
+  html+=`<button class="item" onclick="portalOpenOrder('${esc(orderId)}')"><i class="fas fa-external-link-alt"></i> Open order</button>`;
+  if(bal>0.01){
+    html+=`<button class="item" onclick="portalRecordPay('${esc(orderId)}')"><i class="fas fa-plus-circle"></i> Record payment</button>`;
+  }
+  if(p && p.ref){
+    html+=`<button class="item" onclick="portalCopy('${esc(p.ref)}')"><i class="fas fa-copy"></i> Copy ref · ${esc(p.ref)}</button>`;
+  }
+
+  html+=`<div class="sep"></div><div class="grp">Receipt</div>`;
+  if(p){
+    html+=`<button class="item" onclick="portalRun('downloadReceiptPDF','${esc(orderId)}','${esc(p.id)}')"><i class="fas fa-file-pdf"></i> Receipt · PDF</button>`;
+    html+=`<button class="item" onclick="portalRun('downloadReceiptPNG','${esc(orderId)}','${esc(p.id)}')"><i class="fas fa-file-image"></i> Receipt · PNG</button>`;
+    html+=`<button class="item" onclick="portalRun('downloadReceiptCSV','${esc(orderId)}','${esc(p.id)}')"><i class="fas fa-file-csv"></i> Receipt · CSV</button>`;
+  } else {
+    html+=`<button class="item" disabled style="opacity:.5;cursor:not-allowed"><i class="fas fa-file-pdf"></i> Receipt · (no payment)</button>`;
+  }
+
+  html+=`<div class="sep"></div><div class="grp">Invoice</div>`;
+  html+=`<button class="item" onclick="portalRun('downloadInvoicePDF','${esc(orderId)}')"><i class="fas fa-file-pdf"></i> Invoice · PDF</button>`;
+  html+=`<button class="item" onclick="portalRun('downloadInvoicePNG','${esc(orderId)}')"><i class="fas fa-file-image"></i> Invoice · PNG</button>`;
+  html+=`<button class="item" onclick="portalRun('downloadInvoiceCSV','${esc(orderId)}')"><i class="fas fa-file-csv"></i> Invoice · CSV</button>`;
+  html+=`<button class="item" onclick="portalRun('downloadInvoiceHTML','${esc(orderId)}')"><i class="fas fa-file-code"></i> Invoice · HTML</button>`;
+
+  html+=`<div class="sep"></div><div class="grp">Statement</div>`;
+  html+=`<button class="item" onclick="portalRun('downloadStatementPDF','${esc(orderId)}')"><i class="fas fa-file-invoice-dollar"></i> Full statement · PDF</button>`;
+
+  const portal=document.getElementById('dlPortal');
+  portal.innerHTML=html;
+  positionPortal(btn.getBoundingClientRect());
+};
+window.portalOpenOrder=id=>{closePortal();openDrawer(id)};
+window.portalRecordPay=id=>{closePortal();openPay(id)};
+window.portalCopy=ref=>{navigator.clipboard.writeText(ref).then(()=>{toast('Copied '+ref,'suc');closePortal()}).catch(()=>toast('Copy failed','err'))};
+window.portalRun=(fn,...args)=>{
+  closePortal();
+  const f=window[fn];
+  if(typeof f==='function')f(...args);
+  else toast('Unavailable','err');
+};
+
+/* close portal on any outside interaction */
 document.addEventListener('pointerdown',e=>{
   const bizWrap=document.getElementById('bizChip')?.parentNode;
   const profileWrap=document.querySelector('.profile-wrap');
   if(!(bizWrap&&bizWrap.contains(e.target)))document.getElementById('bizMenu')?.classList.remove('on');
   if(!(profileWrap&&profileWrap.contains(e.target)))document.getElementById('profileMenu')?.classList.remove('on');
-  if(!e.target.closest('.actions-cell'))document.querySelectorAll('.dl-menu.on').forEach(el=>el.classList.remove('on'));
+  const portal=document.getElementById('dlPortal');
+  if(portal.classList.contains('on')&&!portal.contains(e.target)&&!e.target.closest('.dl-btn'))closePortal();
 });
-window.toggleBizMenu=e=>{e.stopPropagation();const chip=document.getElementById('bizChip');if(chip.classList.contains('readonly'))return;closeAllMenus('bizMenu');document.getElementById('bizMenu').classList.toggle('on')};
-window.toggleProfileMenu=e=>{e.stopPropagation();closeAllMenus('profileMenu');document.getElementById('profileMenu').classList.toggle('on')};
-window.toggleDl=(e,id)=>{
-  e.stopPropagation();
-  const menu=document.getElementById(id);
-  const wasOpen=menu.classList.contains('on');
-  document.querySelectorAll('.dl-menu.on').forEach(el=>el.classList.remove('on'));
-  if(!wasOpen)menu.classList.add('on');
-};
+window.addEventListener('resize',()=>{if(document.getElementById('dlPortal').classList.contains('on'))closePortal()});
+window.addEventListener('scroll',()=>{if(document.getElementById('dlPortal').classList.contains('on'))closePortal()},true);
+
+window.toggleBizMenu=e=>{e.stopPropagation();const chip=document.getElementById('bizChip');if(chip.classList.contains('readonly'))return;const el=document.getElementById('bizMenu');const wasOpen=el.classList.contains('on');document.querySelectorAll('.biz-menu.on').forEach(m=>m.classList.remove('on'));if(!wasOpen)el.classList.add('on')};
+window.toggleProfileMenu=e=>{e.stopPropagation();const el=document.getElementById('profileMenu');const wasOpen=el.classList.contains('on');document.querySelectorAll('.profile-menu.on').forEach(m=>m.classList.remove('on'));if(!wasOpen)el.classList.add('on')};
 
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
     if(document.getElementById('payOverlay').classList.contains('on'))closePay();
     else closeDrawer();
-    closeAllMenus();
+    closePortal();
+    document.querySelectorAll('.biz-menu.on,.profile-menu.on').forEach(m=>m.classList.remove('on'));
     closeMobileSb();
   }
 });
@@ -1026,7 +987,6 @@ function renderPendingInvitesBadge(){
   if(bubble){if(pendingInvites.length){bubble.style.display='flex';bubble.textContent=pendingInvites.length}else bubble.style.display='none'}
 }
 
-/* ── PAGE RENDER (once) ── */
 function renderPage(){
   const ct=document.getElementById('content');
   ct.innerHTML=`
@@ -1076,7 +1036,8 @@ function renderTabs(){
 window.switchTab=t=>{
   filter.tab=t;
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
-  currentTabKey=''; // force re-render of table body
+  currentFilterKey='';
+  closePortal();
   renderTable();
 };
 
@@ -1114,7 +1075,6 @@ function detach(){
   ordersRef=null;ordersChildAdded=null;ordersChildChanged=null;ordersChildRemoved=null;
 }
 
-/* ── STATS (only update changed text) ── */
 function updateStats(){
   const todayStart=new Date();todayStart.setHours(0,0,0,0);
   const weekStart=todayStart.getTime()-6*864e5;
@@ -1138,6 +1098,7 @@ function updateStats(){
 function onFilter(){
   filter.q=(document.getElementById('fSearch').value||'').toLowerCase().trim();
   filter.method=document.getElementById('fMethod').value||'all';
+  closePortal();
   renderTable();
 }
 
@@ -1148,7 +1109,6 @@ function allPaymentsFlattened(){
   return arr;
 }
 
-/* ── TABLE RENDER ── */
 function renderTable(){
   const wrap=document.getElementById('tableWrap');if(!wrap)return;
   const cnt=document.getElementById('countLbl');
@@ -1170,15 +1130,6 @@ function renderTable(){
     if(!list.length){
       wrap.innerHTML=`<div class="eb"><i class="fas fa-money-bill-wave"></i><h3>No payments yet</h3><p>Payments recorded against orders will appear here.</p><a href="/orders.html" class="b b-pr"><i class="fas fa-receipt"></i> View orders</a></div>`;
       return;
-    }
-
-    // If it's the same filter/tab, only update row content without rebuilding container
-    if(!needsFullRender){
-      const existing=wrap.querySelector('.table-wrap');
-      if(existing && existing.dataset.tab==='payments'){
-        updatePaymentRows(existing,list);
-        return;
-      }
     }
 
     wrap.innerHTML=`
@@ -1229,7 +1180,6 @@ function renderTable(){
     return;
   }
 
-  /* INVOICES */
   if(filter.tab==='invoices'){
     let list=orders.slice();
     if(filter.q)list=list.filter(o=>{
@@ -1261,30 +1211,6 @@ function renderTable(){
   }
 }
 
-function updatePaymentRows(container,list){
-  // Lightweight: only update if the count changed
-  const existingRows=container.querySelectorAll('.trow.cols-pay');
-  if(existingRows.length!==list.length){
-    const head=container.querySelector('.table-head');
-    container.innerHTML='';
-    container.appendChild(head);
-    list.forEach(x=>{
-      const tmp=document.createElement('div');
-      tmp.innerHTML=paymentRowHTML(x).trim();
-      container.appendChild(tmp.firstElementChild);
-    });
-    return;
-  }
-  // Same count — assume data may have changed; update text-based bits
-  list.forEach((x,i)=>{
-    const row=existingRows[i];
-    if(!row)return;
-    const o=x.order,p=x.payment;
-    const amountEl=row.querySelector('.amount');
-    if(amountEl)amountEl.textContent=money(p.amount);
-  });
-}
-
 function paymentRowHTML(x){
   const o=x.order,p=x.payment;
   return `<div class="trow cols-pay" onclick="openDrawer('${esc(o.orderId)}')">
@@ -1298,14 +1224,7 @@ function paymentRowHTML(x){
     <span class="date">${ago(p.at)}</span>
     <span class="amount">${money(p.amount)}</span>
     <div class="actions-cell" onclick="event.stopPropagation()">
-      <button class="dl-btn" onclick="toggleDl(event,'dl-${esc(p.id)}')" title="Download"><i class="fas fa-download"></i></button>
-      <div class="dl-menu" id="dl-${esc(p.id)}">
-        <button onclick="downloadReceiptPDF('${esc(o.orderId)}','${esc(p.id)}')"><i class="fas fa-file-pdf"></i> Receipt (PDF)</button>
-        <button onclick="downloadReceiptPNG('${esc(o.orderId)}','${esc(p.id)}')"><i class="fas fa-file-image"></i> Receipt (PNG)</button>
-        <button onclick="downloadReceiptCSV('${esc(o.orderId)}','${esc(p.id)}')"><i class="fas fa-file-csv"></i> Receipt (CSV)</button>
-        <div class="sep"></div>
-        <button onclick="downloadInvoicePDF('${esc(o.orderId)}')"><i class="fas fa-file-pdf"></i> Invoice (PDF)</button>
-      </div>
+      <button class="dl-btn" onclick="openDownloadMenu(event,'${esc(o.orderId)}','${esc(p.id)}')" title="Actions"><i class="fas fa-ellipsis-h"></i></button>
     </div>
   </div>`;
 }
@@ -1326,14 +1245,7 @@ function outstandingRowHTML(o){
     <span class="amount" style="color:var(--suc)">${money(paid)}</span>
     <span class="amount" style="color:var(--dan)">${money(bal)}</span>
     <div class="actions-cell" onclick="event.stopPropagation()">
-      <button class="dl-btn" onclick="toggleDl(event,'dl-out-${esc(o.orderId)}')" title="Download"><i class="fas fa-download"></i></button>
-      <div class="dl-menu" id="dl-out-${esc(o.orderId)}">
-        <button onclick="openPay('${esc(o.orderId)}')"><i class="fas fa-plus"></i> Record payment</button>
-        <div class="sep"></div>
-        <button onclick="downloadInvoicePDF('${esc(o.orderId)}')"><i class="fas fa-file-pdf"></i> Invoice (PDF)</button>
-        <button onclick="downloadInvoicePNG('${esc(o.orderId)}')"><i class="fas fa-file-image"></i> Invoice (PNG)</button>
-        <button onclick="downloadInvoiceCSV('${esc(o.orderId)}')"><i class="fas fa-file-csv"></i> Invoice (CSV)</button>
-      </div>
+      <button class="dl-btn" onclick="openDownloadMenu(event,'${esc(o.orderId)}')" title="Actions"><i class="fas fa-ellipsis-h"></i></button>
     </div>
   </div>`;
 }
@@ -1352,14 +1264,7 @@ function invoiceRowHTML(o){
     <span class="status-badge ${esc(pstat)}">${esc(pstat)}</span>
     <span class="amount">${money(o.total)}</span>
     <div class="actions-cell" onclick="event.stopPropagation()">
-      <button class="dl-btn" onclick="toggleDl(event,'dl-inv-${esc(o.orderId)}')" title="Download"><i class="fas fa-download"></i></button>
-      <div class="dl-menu" id="dl-inv-${esc(o.orderId)}">
-        <button onclick="downloadInvoicePDF('${esc(o.orderId)}')"><i class="fas fa-file-pdf"></i> Invoice (PDF)</button>
-        <button onclick="downloadInvoicePNG('${esc(o.orderId)}')"><i class="fas fa-file-image"></i> Invoice (PNG)</button>
-        <button onclick="downloadInvoiceCSV('${esc(o.orderId)}')"><i class="fas fa-file-csv"></i> Invoice (CSV)</button>
-        <div class="sep"></div>
-        <button onclick="downloadInvoiceHTML('${esc(o.orderId)}')"><i class="fas fa-file-code"></i> Invoice (HTML)</button>
-      </div>
+      <button class="dl-btn" onclick="openDownloadMenu(event,'${esc(o.orderId)}')" title="Actions"><i class="fas fa-ellipsis-h"></i></button>
     </div>
   </div>`;
 }
@@ -1402,7 +1307,7 @@ function refreshDrawer(){
 }
 
 function drawerBodyHTML(o){
-  const items=Array.isArray(o.items)?o.items:[];
+  const items=itemsOf(o);
   const total=totalOf(o),paid=totalPaid(o),bal=balanceOf(o);
   const pstat=paymentStatus(o);
   const ostat=orderStatus(o);
@@ -1420,11 +1325,12 @@ function drawerBodyHTML(o){
     </div>
 
     <div class="dsec"><h4>Items (${items.length})</h4>
-      ${items.map(i=>{
-        const qty=Number(i.qty||i.quantity)||1;
-        const price=toKES(i.price);
-        return `<div class="kv"><span class="k">${esc(i.name||i.title||'Item')} × ${qty}</span><span class="v">${money(price*qty)}</span></div>`;
-      }).join('')}
+      ${items.map(i=>`
+        <div class="kv">
+          <span class="k">${esc(i.name)} × ${i.qty}<br><span style="font-size:.68rem;opacity:.7">${money(i.price)} each${i.desc?' · '+esc(i.desc):''}</span></span>
+          <span class="v">${money(i.total)}</span>
+        </div>
+      `).join('')}
       <div class="totals">
         <div class="row"><span class="k">Subtotal</span><span>${money(o.subtotal!=null?o.subtotal:total)}</span></div>
         ${o.shipping?`<div class="row"><span class="k">Shipping</span><span>${money(o.shipping)}</span></div>`:''}
@@ -1514,10 +1420,10 @@ window.savePayment=async()=>{
 };
 
 /* ═══════════════════════════════════════════════════════════
-   DOCUMENT BUILDERS — invoices & receipts
+   DOCUMENT BUILDERS — itemized invoices & receipts
    ═══════════════════════════════════════════════════════════ */
 function buildInvoiceData(o){
-  const items=Array.isArray(o.items)?o.items:[];
+  const items=itemsOf(o);
   const total=totalOf(o),paid=totalPaid(o),bal=balanceOf(o);
   return {
     type:'invoice',
@@ -1537,16 +1443,11 @@ function buildInvoiceData(o){
     orderStatus:orderStatus(o),
     paymentStatus:paymentStatus(o),
     date:fmtDate(o.createdAt),
-    items:items.map(i=>({
-      name:i.name||i.title||'Item',
-      desc:i.description||i.desc||'',
-      qty:Number(i.qty||i.quantity)||1,
-      price:toKES(i.price),
-      total:toKES(i.price)*(Number(i.qty||i.quantity)||1)
-    })),
+    items,
     subtotal:toKES(o.subtotal!=null?o.subtotal:total),
     shipping:toKES(o.shipping),
-    total,paid,balance:bal
+    total,paid,balance:bal,
+    payments:paymentsOf(o).slice().sort((a,b)=>(a.at||0)-(b.at||0))
   };
 }
 
@@ -1571,16 +1472,12 @@ function buildReceiptData(o,p){
     notes:p.notes||'',
     amount:toKES(p.amount),
     byName:p.byName||'',
-    /* order context for receipt */
+    items:itemsOf(o),
     orderTotal:toKES(o.total),
     orderPaid:totalPaid(o),
-    orderBalance:balanceOf(o)
+    orderBalance:balanceOf(o),
+    paymentCount:paymentsOf(o).length
   };
-}
-
-/* ── Document HTML (used for on-screen PNG/HTML download) ── */
-function docHTML(data){
-  return data.type==='invoice' ? invoiceDocHTML(data) : receiptDocHTML(data);
 }
 
 function invoiceDocHTML(d){
@@ -1623,6 +1520,7 @@ ${d.customer.address?`<span class="sub">${esc(d.customer.address)}</span>`:''}
         <tr>
           <th>Item</th>
           <th class="qty">Qty</th>
+          <th class="price">Unit price</th>
           <th class="num">Amount</th>
         </tr>
       </thead>
@@ -1634,6 +1532,7 @@ ${d.customer.address?`<span class="sub">${esc(d.customer.address)}</span>`:''}
               ${it.desc?`<div class="desc">${esc(it.desc)}</div>`:''}
             </td>
             <td class="qty">${it.qty}</td>
+            <td class="price">KES ${it.price.toLocaleString()}</td>
             <td class="num">KES ${it.total.toLocaleString()}</td>
           </tr>
         `).join('')}
@@ -1642,13 +1541,21 @@ ${d.customer.address?`<span class="sub">${esc(d.customer.address)}</span>`:''}
 
     <div class="doc-totals">
       <div class="inner">
-        <div class="row"><span>Subtotal</span><span>KES ${d.subtotal.toLocaleString()}</span></div>
+        <div class="row"><span>Subtotal (${d.items.length} item${d.items.length===1?'':'s'})</span><span>KES ${d.subtotal.toLocaleString()}</span></div>
         ${d.shipping>0?`<div class="row"><span>Shipping</span><span>KES ${d.shipping.toLocaleString()}</span></div>`:''}
         <div class="row grand"><span>Total</span><span>KES ${d.total.toLocaleString()}</span></div>
         ${d.paid>0?`<div class="row paid"><span>Paid</span><span>KES ${d.paid.toLocaleString()}</span></div>`:''}
         ${d.balance>0.01?`<div class="row balance"><span>Balance due</span><span>KES ${d.balance.toLocaleString()}</span></div>`:''}
       </div>
     </div>
+
+    ${d.payments.length?`
+    <div class="doc-meta" style="margin-top:8px">
+      <div class="block" style="grid-column:1/-1">
+        <h5>Payments received</h5>
+        <p>${d.payments.map(p=>`<span class="sub">${esc(fmtDate(p.at))} · ${esc((p.method||'').toUpperCase())}${p.ref?' · '+esc(p.ref):''} · KES ${toKES(p.amount).toLocaleString()}</span>`).join('')}</p>
+      </div>
+    </div>`:''}
 
     <div class="doc-sign">
       <div class="line">Received by<div class="sub">Customer signature</div></div>
@@ -1695,7 +1602,7 @@ ${d.customer.email?`<span class="sub">${esc(d.customer.email)}</span>`:''}
       <div class="block">
         <h5>For</h5>
         <p><strong>Order ${esc(d.orderRef)}</strong>
-<span class="sub">Amount paid: KES ${d.amount.toLocaleString()}</span>
+<span class="sub">Payment ${d.paymentCount} of order</span>
         </p>
       </div>
     </div>
@@ -1710,35 +1617,46 @@ ${d.customer.email?`<span class="sub">${esc(d.customer.email)}</span>`:''}
         <div class="val small">${esc(d.ref||'—')}</div>
       </div>
       <div class="cell">
-        <div class="lbl">Amount</div>
+        <div class="lbl">Amount received</div>
         <div class="val">KES ${d.amount.toLocaleString()}</div>
       </div>
     </div>
 
+    <h4 style="font-family:'Satoshi',sans-serif;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#8b7aa8;margin-bottom:8px">Items on this order</h4>
     <table class="doc-items">
       <thead>
         <tr>
-          <th>Description</th>
+          <th>Item</th>
+          <th class="qty">Qty</th>
+          <th class="price">Unit price</th>
           <th class="num">Amount</th>
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>
-            <div class="name">Payment for order ${esc(d.orderRef)}</div>
-            <div class="desc">Received with thanks</div>
-          </td>
-          <td class="num">KES ${d.amount.toLocaleString()}</td>
-        </tr>
+        ${d.items.map(it=>`
+          <tr>
+            <td>
+              <div class="name">${esc(it.name)}</div>
+              ${it.desc?`<div class="desc">${esc(it.desc)}</div>`:''}
+            </td>
+            <td class="qty">${it.qty}</td>
+            <td class="price">KES ${it.price.toLocaleString()}</td>
+            <td class="num">KES ${it.total.toLocaleString()}</td>
+          </tr>
+        `).join('')}
       </tbody>
     </table>
 
     <div class="doc-totals">
       <div class="inner">
-        <div class="row grand"><span>Total received</span><span>KES ${d.amount.toLocaleString()}</span></div>
-        ${d.orderBalance>0.01?`<div class="row balance"><span>Order balance remaining</span><span>KES ${d.orderBalance.toLocaleString()}</span></div>`:`<div class="row paid"><span>Order fully paid</span><span>KES 0</span></div>`}
+        <div class="row"><span>Order total</span><span>KES ${d.orderTotal.toLocaleString()}</span></div>
+        <div class="row paid"><span>Total paid so far</span><span>KES ${d.orderPaid.toLocaleString()}</span></div>
+        ${d.orderBalance>0.01?`<div class="row balance"><span>Balance remaining</span><span>KES ${d.orderBalance.toLocaleString()}</span></div>`:`<div class="row paid"><span>Order fully paid</span><span>KES 0</span></div>`}
+        <div class="row grand"><span>Amount in this receipt</span><span>KES ${d.amount.toLocaleString()}</span></div>
       </div>
     </div>
+
+    ${d.notes?`<div class="doc-meta" style="margin-top:8px"><div class="block" style="grid-column:1/-1"><h5>Notes</h5><p>${esc(d.notes)}</p></div></div>`:''}
 
     <div class="doc-sign">
       <div class="line">Received by<div class="sub">${esc(d.byName||'Cashier')}</div></div>
@@ -1758,7 +1676,112 @@ ${d.customer.email?`<span class="sub">${esc(d.customer.email)}</span>`:''}
   </div>`;
 }
 
-/* ── PDF via jsPDF with HTML-based rendering (jsPDF .html) ── */
+/* Statement — order + all payments */
+function statementDocHTML(d){
+  return `<div class="doc-page">
+    <div class="doc-top">
+      <div class="brand">
+        <div class="logo">${d.bizLogo?`<img src="${esc(d.bizLogo)}" alt="">`:esc(d.bizName.charAt(0).toUpperCase())}</div>
+        <div class="name">${esc(d.bizName)}</div>
+        ${d.bizContact?`<div class="meta">${esc(d.bizContact)}</div>`:''}
+      </div>
+      <div class="doc-id">
+        <div class="type">Statement</div>
+        <div class="no">${esc(d.no)}</div>
+        <div class="date">${esc(d.date)}</div>
+        <span class="stamp ${esc(d.paymentStatus)}">${esc(d.paymentStatus)}</span>
+      </div>
+    </div>
+
+    <div class="doc-meta">
+      <div class="block">
+        <h5>Statement for</h5>
+        <p><strong>${esc(d.customer.name)}</strong>
+${d.customer.phone?`<span class="sub">${esc(d.customer.phone)}</span>`:''}
+${d.customer.email?`<span class="sub">${esc(d.customer.email)}</span>`:''}
+        </p>
+      </div>
+      <div class="block">
+        <h5>Order</h5>
+        <p><strong>Order ${esc(d.orderRef)}</strong>
+<span class="sub">Placed ${esc(d.date)}</span>
+<span class="sub">Order status: ${esc(d.orderStatus)}</span>
+        </p>
+      </div>
+    </div>
+
+    <h4 style="font-family:'Satoshi',sans-serif;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#8b7aa8;margin-bottom:8px">Items ordered</h4>
+    <table class="doc-items">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th class="qty">Qty</th>
+          <th class="price">Unit price</th>
+          <th class="num">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${d.items.map(it=>`
+          <tr>
+            <td><div class="name">${esc(it.name)}</div>${it.desc?`<div class="desc">${esc(it.desc)}</div>`:''}</td>
+            <td class="qty">${it.qty}</td>
+            <td class="price">KES ${it.price.toLocaleString()}</td>
+            <td class="num">KES ${it.total.toLocaleString()}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+
+    <h4 style="font-family:'Satoshi',sans-serif;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#8b7aa8;margin:12px 0 8px">Payment history</h4>
+    ${d.payments.length?`
+      <table class="doc-items">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Method</th>
+            <th>Reference</th>
+            <th class="num">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${d.payments.map(p=>`
+            <tr>
+              <td>${esc(fmtDate(p.at))}</td>
+              <td>${esc((p.method||'—').toUpperCase())}</td>
+              <td>${esc(p.ref||'—')}</td>
+              <td class="num">KES ${toKES(p.amount).toLocaleString()}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `:'<p style="font-size:12px;color:#666;margin-bottom:20px">No payments received yet.</p>'}
+
+    <div class="doc-totals">
+      <div class="inner">
+        <div class="row"><span>Order total</span><span>KES ${d.total.toLocaleString()}</span></div>
+        <div class="row paid"><span>Total paid</span><span>KES ${d.paid.toLocaleString()}</span></div>
+        <div class="row balance"><span>Balance due</span><span>KES ${d.balance.toLocaleString()}</span></div>
+      </div>
+    </div>
+
+    <div class="doc-sign">
+      <div class="line">Prepared by<div class="sub">${esc(d.bizName)}</div></div>
+      <div class="line">Customer acknowledgement<div class="sub">Signature</div></div>
+    </div>
+
+    <div class="doc-footer">
+      <div class="col">
+        <strong>Statement of account</strong><br>
+        ${esc(d.bizContact||'Contact us with any questions.')}
+      </div>
+      <div class="col right">
+        <div class="thanks">Thank you</div>
+        For your business.
+      </div>
+    </div>
+  </div>`;
+}
+
 async function ensureJsPDF(){
   if(window.jspdf&&window.jspdf.jsPDF)return window.jspdf.jsPDF;
   await new Promise((resolve,reject)=>{
@@ -1769,66 +1792,6 @@ async function ensureJsPDF(){
   });
   return window.jspdf.jsPDF;
 }
-
-async function renderDocToPDF(html,filename){
-  // Render HTML to a canvas and embed as a full-page PDF.
-  // This preserves every pixel of the design (fonts, colors, layout).
-  const html2canvas=await ensureHtml2Canvas();
-  const host=document.createElement('div');
-  host.className='doc-render';
-  host.innerHTML=html;
-  document.body.appendChild(host);
-
-  try{
-    // wait for fonts & images
-    await document.fonts.ready;
-    await waitForImages(host);
-    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-
-    const canvas=await html2canvas(host.firstElementChild,{
-      scale:2,
-      backgroundColor:'#ffffff',
-      logging:false,
-      useCORS:true,
-      allowTaint:false,
-      windowWidth:794,
-      width:794
-    });
-
-    const JsPDF=await ensureJsPDF();
-    const pdf=new JsPDF({unit:'pt',format:'a4',orientation:'portrait'});
-    const pw=pdf.internal.pageSize.getWidth();
-    const ph=pdf.internal.pageSize.getHeight();
-    const imgData=canvas.toDataURL('image/jpeg',0.95);
-    // fit to page width, keep aspect
-    const imgW=pw;
-    const imgH=imgW*(canvas.height/canvas.width);
-    if(imgH<=ph){
-      pdf.addImage(imgData,'JPEG',0,0,imgW,imgH);
-    }else{
-      // split across pages
-      let yOff=0;
-      while(yOff<imgH){
-        const remain=imgH-yOff;
-        const pageH=Math.min(ph,remain);
-        pdf.addImage(imgData,'JPEG',0,-yOff,imgW,imgH);
-        yOff+=ph;
-        if(yOff<imgH)pdf.addPage();
-      }
-    }
-    pdf.save(filename+'.pdf');
-  } finally {
-    host.remove();
-  }
-}
-
-function waitForImages(host){
-  const imgs=Array.from(host.querySelectorAll('img'));
-  return Promise.all(imgs.map(img=>{
-    if(img.complete)return Promise.resolve();
-    return new Promise(res=>{img.onload=res;img.onerror=res});
-  }));
-}
 async function ensureHtml2Canvas(){
   if(window.html2canvas)return window.html2canvas;
   await new Promise((resolve,reject)=>{
@@ -1838,6 +1801,46 @@ async function ensureHtml2Canvas(){
     document.head.appendChild(s);
   });
   return window.html2canvas;
+}
+function waitForImages(host){
+  const imgs=Array.from(host.querySelectorAll('img'));
+  return Promise.all(imgs.map(img=>{
+    if(img.complete)return Promise.resolve();
+    return new Promise(res=>{img.onload=res;img.onerror=res});
+  }));
+}
+async function renderDocToPDF(html,filename){
+  const html2canvas=await ensureHtml2Canvas();
+  const host=document.createElement('div');
+  host.className='doc-render';
+  host.innerHTML=html;
+  document.body.appendChild(host);
+  try{
+    await document.fonts.ready;
+    await waitForImages(host);
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    const canvas=await html2canvas(host.firstElementChild,{scale:2,backgroundColor:'#ffffff',logging:false,useCORS:true,windowWidth:794,width:794});
+    const JsPDF=await ensureJsPDF();
+    const pdf=new JsPDF({unit:'pt',format:'a4',orientation:'portrait'});
+    const pw=pdf.internal.pageSize.getWidth();
+    const ph=pdf.internal.pageSize.getHeight();
+    const imgData=canvas.toDataURL('image/jpeg',0.95);
+    const imgW=pw;
+    const imgH=imgW*(canvas.height/canvas.width);
+    if(imgH<=ph){
+      pdf.addImage(imgData,'JPEG',0,0,imgW,imgH);
+    }else{
+      let yOff=0;
+      while(yOff<imgH){
+        pdf.addImage(imgData,'JPEG',0,-yOff,imgW,imgH);
+        yOff+=ph;
+        if(yOff<imgH)pdf.addPage();
+      }
+    }
+    pdf.save(filename+'.pdf');
+  } finally {
+    host.remove();
+  }
 }
 
 window.downloadInvoicePDF=async orderId=>{
@@ -1853,7 +1856,6 @@ window.downloadInvoicePDF=async orderId=>{
     downloadInvoiceCSV(orderId);
   }
 };
-
 window.downloadReceiptPDF=async(orderId,paymentId)=>{
   const o=orders.find(x=>x.orderId===orderId);if(!o)return;
   const p=paymentsOf(o).find(x=>x.id===paymentId);if(!p)return;
@@ -1868,8 +1870,19 @@ window.downloadReceiptPDF=async(orderId,paymentId)=>{
     downloadReceiptCSV(orderId,paymentId);
   }
 };
+window.downloadStatementPDF=async orderId=>{
+  const o=orders.find(x=>x.orderId===orderId);if(!o)return;
+  toast('Preparing statement PDF…','inf');
+  try{
+    const data=buildInvoiceData(o);
+    data.no='STM-'+((o.orderId||'').replace(/[^A-Za-z0-9]/g,'').slice(-8).toUpperCase());
+    data.type='statement';
+    await renderDocToPDF(statementDocHTML(data),safeFilename('Statement',data.no));
+    toast('Statement PDF downloaded','suc');
+  }catch(e){console.error(e);toast('Statement failed','err')}
+};
 
-/* ── PNG ── */
+/* PNG */
 async function downloadPNG(html,filename){
   try{
     const html2canvas=await ensureHtml2Canvas();
@@ -1884,10 +1897,7 @@ async function downloadPNG(html,filename){
     host.remove();
     triggerDownload(canvas.toDataURL('image/png'),filename+'.png');
     toast('PNG downloaded','suc');
-  }catch(e){
-    console.error(e);
-    toast('PNG failed','err');
-  }
+  }catch(e){console.error(e);toast('PNG failed','err')}
 }
 window.downloadInvoicePNG=orderId=>{
   const o=orders.find(x=>x.orderId===orderId);if(!o)return;
@@ -1901,7 +1911,7 @@ window.downloadReceiptPNG=(orderId,paymentId)=>{
   downloadPNG(receiptDocHTML(data),safeFilename('Receipt',data.no));
 };
 
-/* ── CSV ── */
+/* CSV */
 window.downloadInvoiceCSV=orderId=>{
   const o=orders.find(x=>x.orderId===orderId);if(!o)return;
   const d=buildInvoiceData(o);
@@ -1931,15 +1941,20 @@ window.downloadReceiptCSV=(orderId,paymentId)=>{
     ['Receipt',d.no],['Date',d.date],['Business',d.bizName],
     ['Customer',d.customer.name],['Phone',d.customer.phone],
     ['Order',d.orderRef],['Method',d.method],['Reference',d.ref],
-    ['Amount',d.amount],['Order balance',d.orderBalance],
-    ['Recorded by',d.byName]
+    ['Amount received',d.amount],['Order total',d.orderTotal],
+    ['Order paid',d.orderPaid],['Order balance',d.orderBalance],
+    ['Recorded by',d.byName],
+    [],
+    ['Items on this order'],
+    ['Item','Description','Qty','Unit Price','Amount']
   ];
+  d.items.forEach(it=>rows.push([it.name,it.desc,it.qty,it.price,it.total]));
   const csv=rows.map(r=>r.map(escCSV).join(',')).join('\n');
   triggerDownload('data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+csv),safeFilename('Receipt',d.no)+'.csv');
   toast('Receipt CSV downloaded','suc');
 };
 
-/* ── HTML ── */
+/* HTML */
 function docWrapperCSS(){
   return `
     *{margin:0;padding:0;box-sizing:border-box}
@@ -1949,7 +1964,6 @@ function docWrapperCSS(){
   `;
 }
 function documentStyleForDoc(){
-  // Extract the .doc-render + .doc-page styles into a compact string for the standalone HTML file
   return `
     .doc-page{background:#fff;width:794px;margin:0 auto;padding:56px 56px 40px;display:flex;flex-direction:column;min-height:1123px;font-family:'Helvetica',Arial,sans-serif;color:#0f0f1e}
     .doc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;padding-bottom:28px;border-bottom:2px solid #0f0f1e;margin-bottom:32px}
@@ -1974,17 +1988,19 @@ function documentStyleForDoc(){
     .doc-meta .block p .sub{color:#666;font-weight:400;display:block}
     .doc-items{width:100%;border-collapse:collapse;margin-bottom:28px}
     .doc-items thead th{text-align:left;padding:10px 12px;background:#f5f3ff;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#5b21b6;border-top:1px solid #e9e3f5;border-bottom:1px solid #e9e3f5}
-    .doc-items thead th.num{text-align:right;width:110px}
+    .doc-items thead th.num{text-align:right;width:120px}
     .doc-items thead th.qty{text-align:right;width:60px}
+    .doc-items thead th.price{text-align:right;width:110px}
     .doc-items tbody td{padding:14px 12px;font-size:13px;color:#0f0f1e;border-bottom:1px solid #f0eef8;vertical-align:top}
     .doc-items tbody tr:nth-child(even) td{background:#faf8ff}
     .doc-items tbody td.num{text-align:right;font-weight:600;white-space:nowrap}
     .doc-items tbody td.qty{text-align:right;color:#666}
+    .doc-items tbody td.price{text-align:right;color:#4a5568;white-space:nowrap}
     .doc-items tbody td .desc{font-size:11px;color:#8b7aa8;margin-top:2px;line-height:1.5}
     .doc-items tbody td .name{font-weight:700}
     .doc-items tbody tr:last-child td{border-bottom:1px solid #e9e3f5}
     .doc-totals{display:flex;justify-content:flex-end;margin-bottom:36px}
-    .doc-totals .inner{width:320px;display:flex;flex-direction:column;gap:8px}
+    .doc-totals .inner{width:340px;display:flex;flex-direction:column;gap:8px}
     .doc-totals .row{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:#4a5568}
     .doc-totals .row span:last-child{color:#0f0f1e;font-weight:600}
     .doc-totals .row.grand{padding-top:12px;margin-top:6px;border-top:2px solid #0f0f1e;font-size:20px;font-weight:700;letter-spacing:-.02em;color:#0f0f1e}
@@ -1992,7 +2008,7 @@ function documentStyleForDoc(){
     .doc-totals .row.paid span:last-child{color:#047857}
     .doc-totals .row.balance span:last-child{color:#b91c1c}
     .doc-totals .row.balance{padding-top:10px;margin-top:4px;border-top:1px dashed #e9e3f5;font-size:15px;font-weight:700;color:#0f0f1e}
-    .doc-payment-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#e9e3f5;border-radius:10px;overflow:hidden;margin-bottom:32px}
+    .doc-payment-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#e9e3f5;border-radius:10px;overflow:hidden;margin-bottom:28px}
     .doc-payment-strip .cell{background:#faf8ff;padding:16px 18px}
     .doc-payment-strip .cell .lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#8b7aa8;margin-bottom:6px}
     .doc-payment-strip .cell .val{font-size:16px;font-weight:700;color:#0f0f1e;letter-spacing:-.02em;word-break:break-word}
@@ -2015,7 +2031,6 @@ window.downloadInvoiceHTML=orderId=>{
   toast('Invoice HTML downloaded','suc');
 };
 
-/* ── Generic download + filename ── */
 function triggerDownload(href,filename){
   const a=document.createElement('a');
   a.href=href;a.download=filename;
@@ -2028,7 +2043,6 @@ function safeFilename(prefix,no){
   return `${prefix}-${String(no||'').replace(/[^\w\-]+/g,'_')}-${new Date().toISOString().slice(0,10)}`;
 }
 
-/* ── EXPORT ALL CSV ── */
 window.exportCSV=()=>{
   let rows=[];
   if(filter.tab==='payments'){
