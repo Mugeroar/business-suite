@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5b21b6">
+<title>Point of Sale — BrandInn Suite</title>
+<link rel="icon" href="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@400;500;600;700;800;900&family=General+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --p-900:#2e1065;--p-800:#3b0764;--p-700:#4c1d95;--p-600:#5b21b6;--p-500:#6d28d9;
+  --p-400:#7c3aed;--p-300:#8b5cf6;--p-200:#a855f7;--p-100:#c084fc;
+  --p-050:#ede9fe;--p-025:#f5f3ff;
+  --ink:#1a0f2e;--t1:#2e1065;--t2:#5b4a7a;--t3:#8b7aa8;
+  --bl:rgba(124,58,237,.14);--bl-solid:#e9e3f5;
+  --suc:#10b981;--suc-d:#047857;--suc-l:#d1fae5;
+  --warn:#f59e0b;--warn-l:#fef3c7;--warn-d:#a16207;
+  --dan:#ef4444;--dan-l:#fee2e2;--dan-d:#b91c1c;
+  --blue:#2563eb;--blue-l:#dbeafe;--blue-d:#1d4ed8;
+  --gold:#ca8a04;--gold-s:#fef3c7;
+  --grad:linear-gradient(135deg,#5b21b6,#7c3aed 50%,#a855f7);
+  --sh:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.03);
+  --shm:0 4px 16px rgba(91,33,182,.06);
+  --shl:0 12px 40px rgba(46,16,101,.15);
+  --H:64px;
+  --S:248px;
+  --S-c:72px;
+  --pad-x:clamp(1.25rem,2.5vw,2.5rem);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --cart-w:400px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'General Sans',sans-serif;background:#faf8ff;color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+
+#app{display:none;min-height:100vh}
+#app.on{display:block}
+
+/* SIDEBAR */
+aside{position:fixed;top:var(--H);left:0;bottom:0;width:var(--S);background:#fff;border-right:1px solid var(--bl);padding:1.1rem .8rem 1.5rem;overflow-y:auto;overflow-x:hidden;z-index:80;transition:width .28s var(--ease);will-change:width}
+aside::-webkit-scrollbar{width:6px}
+aside::-webkit-scrollbar-thumb{background:var(--bl);border-radius:100px}
+aside.collapsed{width:var(--S-c);padding-left:.55rem;padding-right:.55rem}
+.sec{margin-bottom:1.2rem}
+.sec-head{display:flex;align-items:center;justify-content:space-between;padding:0 .7rem;margin-bottom:.5rem;min-height:22px}
+.lbl{font-size:.58rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1.3px;font-family:'Satoshi',sans-serif;white-space:nowrap;transition:opacity .15s}
+aside.collapsed .lbl{opacity:0;pointer-events:none;width:0;overflow:hidden}
+.sl{position:relative;display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem;border-radius:9px;text-decoration:none;color:var(--t2);font-family:'Satoshi',sans-serif;font-size:.82rem;font-weight:600;transition:background .15s,color .15s;margin-bottom:2px;white-space:nowrap}
+.sl i{font-size:.88rem;width:20px;text-align:center;color:var(--t3);transition:color .15s;flex-shrink:0}
+.sl .label{transition:opacity .15s}
+.sl:hover{background:var(--p-025);color:var(--p-700)}
+.sl:hover i{color:var(--p-500)}
+.sl.on{background:var(--p-600);color:#fff;box-shadow:0 4px 12px rgba(91,33,182,.22)}
+.sl.on i{color:#fff}
+.sl .bdg{margin-left:auto;font-size:.55rem;font-weight:800;padding:.1rem .42rem;border-radius:100px;background:var(--p-050);color:var(--p-700);font-family:'Satoshi',sans-serif;flex-shrink:0}
+.sl .bdg.al{background:var(--dan);color:#fff}
+aside.collapsed .sl .label,aside.collapsed .sl .bdg{opacity:0;pointer-events:none;width:0;overflow:hidden}
+aside.collapsed .sl:hover::after{content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);background:var(--p-800);color:#fff;font-size:.72rem;font-weight:600;padding:.4rem .7rem;border-radius:7px;white-space:nowrap;z-index:100;box-shadow:var(--shl);pointer-events:none}
+aside.collapsed .sl:hover::before{content:'';position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);border:6px solid transparent;border-right-color:var(--p-800);z-index:100;pointer-events:none}
+.sb-foot{margin-top:auto;padding:.9rem .7rem 0;border-top:1px solid var(--bl);position:sticky;bottom:0;background:#fff}
+.sb-toggle{display:flex;align-items:center;gap:.7rem;padding:.55rem .75rem;border-radius:9px;background:transparent;border:1px solid var(--bl);color:var(--t2);font-family:'Satoshi',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;width:100%;transition:all .15s}
+.sb-toggle:hover{border-color:var(--p-400);background:var(--p-025);color:var(--p-700)}
+.sb-toggle i{font-size:.8rem;width:20px;text-align:center;transition:transform .28s var(--ease)}
+aside.collapsed .sb-toggle i{transform:rotate(180deg)}
+aside.collapsed .sb-toggle .label{opacity:0;width:0;overflow:hidden}
+aside.collapsed .sb-toggle{justify-content:center;padding:.55rem}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;height:var(--H);background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bl);z-index:90;display:flex;align-items:center;padding:0 var(--pad-x)}
+.hi{width:100%;display:flex;align-items:center;gap:1rem}
+.h-left{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.menu-toggle{width:36px;height:36px;border-radius:9px;background:transparent;border:1px solid transparent;display:none;align-items:center;justify-content:center;cursor:pointer;color:var(--p-700);font-size:.95rem;transition:background .15s}
+.menu-toggle:hover{background:var(--p-025)}
+.hl{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex-shrink:0}
+.hl .li{width:36px;height:36px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#fff;border:1px solid var(--bl)}
+.hl .li img{width:100%;height:100%;object-fit:cover;display:block}
+.hl .lt{display:flex;flex-direction:column;line-height:1}
+.hl .lt .m{font-family:'Clash Display',sans-serif;font-size:1.05rem;font-weight:700;color:var(--p-700);letter-spacing:-.3px}
+.hl .lt .s{font-size:.5rem;font-weight:800;color:var(--p-400);letter-spacing:1.8px;text-transform:uppercase;margin-top:2px;font-family:'Satoshi',sans-serif}
+.h-right{display:flex;align-items:center;gap:.5rem;flex-shrink:0;margin-left:auto}
+
+/* BIZ CHIP */
+.biz-chip{display:flex;align-items:center;gap:.5rem;padding:.3rem .7rem .3rem .35rem;background:var(--p-025);border:1px solid var(--bl);border-radius:100px;font-family:'Satoshi',sans-serif;font-size:.76rem;cursor:pointer;transition:all .15s;position:relative;max-width:200px}
+.biz-chip:hover{border-color:var(--p-400);background:var(--p-050)}
+.biz-chip.readonly{cursor:default}
+.biz-chip .av{width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;flex-shrink:0;overflow:hidden}
+.biz-chip .av img{width:100%;height:100%;object-fit:cover}
+.biz-chip .nm{font-weight:700;color:var(--p-800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100px}
+.biz-chip .pl{font-size:.55rem;padding:.08rem .45rem;border-radius:100px;background:var(--p-600);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.3px;flex-shrink:0}
+.biz-chip .chev{font-size:.55rem;color:var(--t3);flex-shrink:0}
+.biz-chip .inv-bubble{position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;background:var(--dan);color:#fff;font-size:.5rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff}
+.biz-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:300px;max-width:360px;background:#fff;border:1px solid var(--bl);border-radius:14px;box-shadow:var(--shl);padding:.5rem;display:none;z-index:95;max-height:440px;overflow-y:auto}
+.biz-menu.on{display:block;animation:up .2s ease}
+.biz-menu .sh{padding:.5rem .8rem .35rem;font-size:.6rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1px;font-family:'Satoshi',sans-serif}
+.biz-menu .it{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:9px;cursor:pointer;transition:background .15s;text-decoration:none;color:inherit}
+.biz-menu .it:hover{background:var(--p-025)}
+.biz-menu .it.current{background:var(--p-050);box-shadow:inset 0 0 0 1.5px var(--p-400)}
+.biz-menu .it .av{width:32px;height:32px;border-radius:9px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;overflow:hidden}
+.biz-menu .it .av img{width:100%;height:100%;object-fit:cover}
+.biz-menu .it .inf{flex:1;min-width:0}
+.biz-menu .it .nm{font-size:.8rem;font-weight:700;color:var(--p-800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Satoshi',sans-serif}
+.biz-menu .it .rl{font-size:.62rem;color:var(--t3);font-family:'Satoshi',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-top:.1rem}
+.biz-menu .it .ck{color:var(--p-500);font-size:.75rem;flex-shrink:0}
+.biz-menu .divider{height:1px;background:var(--bl);margin:.4rem .3rem}
+.biz-menu .foot-link{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;border-radius:9px;text-decoration:none;color:var(--p-700);font-family:'Satoshi',sans-serif;font-weight:700;font-size:.78rem}
+.biz-menu .foot-link:hover{background:var(--p-025)}
+
+.profile-wrap{position:relative}
+.profile-btn{display:flex;align-items:center;gap:.5rem;padding:.25rem .6rem .25rem .3rem;background:transparent;border:1px solid transparent;border-radius:100px;cursor:pointer;transition:all .15s}
+.profile-btn:hover{background:var(--p-025);border-color:var(--bl)}
+.profile-btn .av{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;font-family:'Satoshi',sans-serif;flex-shrink:0}
+.profile-btn .nm{font-family:'Satoshi',sans-serif;font-size:.78rem;font-weight:700;color:var(--p-800);max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-btn .chev{font-size:.55rem;color:var(--t3)}
+.profile-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:260px;background:#fff;border:1px solid var(--bl);border-radius:14px;box-shadow:var(--shl);padding:.5rem;display:none;z-index:95}
+.profile-menu.on{display:block;animation:up .2s ease}
+.pm-header{padding:.8rem .9rem;border-bottom:1px solid var(--bl);margin-bottom:.4rem}
+.pm-header .nm{font-family:'Satoshi',sans-serif;font-size:.85rem;font-weight:800;color:var(--p-800)}
+.pm-header .em{font-size:.7rem;color:var(--t3);font-family:'Satoshi',sans-serif;margin-top:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-item{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem;border-radius:9px;text-decoration:none;color:var(--t2);font-family:'Satoshi',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:background .15s;border:none;background:transparent;width:100%;text-align:left}
+.pm-item:hover{background:var(--p-025);color:var(--p-700)}
+.pm-item i{font-size:.8rem;width:18px;text-align:center;color:var(--t3)}
+.pm-item:hover i{color:var(--p-500)}
+.pm-item.danger{color:var(--dan)}
+.pm-item.danger i{color:var(--dan)}
+.pm-item.danger:hover{background:#fef2f2}
+.pm-divider{height:1px;background:var(--bl);margin:.4rem .3rem}
+
+/* MAIN */
+main{margin-left:var(--S);padding:calc(var(--H) + 1.25rem) var(--pad-x) 2rem;min-height:100vh;transition:margin-left .28s var(--ease)}
+body.sb-collapsed main{margin-left:var(--S-c)}
+.mi{width:100%;max-width:100%;margin:0 auto}
+
+.crumbs{display:flex;align-items:center;gap:.5rem;font-family:'Satoshi',sans-serif;font-size:.75rem;color:var(--t3);margin-bottom:1rem;flex-wrap:wrap}
+.crumbs a{color:var(--t3);text-decoration:none;transition:color .15s}
+.crumbs a:hover{color:var(--p-600)}
+.crumbs i{font-size:.6rem;color:var(--t3)}
+.crumbs .current{color:var(--p-700);font-weight:700}
+
+/* POS LAYOUT */
+.pos-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--cart-w);gap:1.25rem;align-items:start}
+.pos-left{min-width:0}
+.pos-right{position:sticky;top:calc(var(--H) + 1.25rem);display:flex;flex-direction:column;gap:1rem;max-height:calc(100vh - var(--H) - 2.5rem)}
+
+/* SEARCH */
+.search-bar{position:relative;margin-bottom:.9rem}
+.search-bar i{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--t3);font-size:.85rem;pointer-events:none}
+.search-bar input{width:100%;padding:.85rem 3rem .85rem 2.6rem;border:1px solid var(--bl);border-radius:12px;font-size:.9rem;font-family:inherit;background:#fff;transition:border-color .15s,box-shadow .15s;color:var(--t1);outline:none;font-weight:500}
+.search-bar input:focus{border-color:var(--p-400);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.search-bar .kbd{position:absolute;right:.9rem;top:50%;transform:translateY(-50%);font-family:'Satoshi',sans-serif;font-size:.6rem;font-weight:800;color:var(--t3);background:var(--p-025);border:1px solid var(--bl);padding:.2rem .45rem;border-radius:5px;letter-spacing:.4px}
+
+/* CATEGORY CHIPS */
+.cat-strip{display:flex;gap:.45rem;margin-bottom:1rem;flex-wrap:wrap}
+.cat-chip{padding:.45rem .95rem;border:1px solid var(--bl);border-radius:100px;background:#fff;font-family:'Satoshi',sans-serif;font-size:.75rem;font-weight:700;color:var(--t2);cursor:pointer;transition:all .15s;white-space:nowrap}
+.cat-chip:hover{border-color:var(--p-400);color:var(--p-700)}
+.cat-chip.on{background:var(--p-600);border-color:var(--p-600);color:#fff}
+
+/* PRODUCT GRID */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem}
+.prod-card{background:#fff;border:1px solid var(--bl);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .1s;display:flex;flex-direction:column;text-align:left;user-select:none;font-family:inherit;position:relative}
+.prod-card:hover{border-color:var(--p-400);box-shadow:var(--shm)}
+.prod-card:active{transform:scale(.98)}
+.prod-card.out{opacity:.55;cursor:not-allowed;pointer-events:none}
+.prod-card .pimg{width:100%;aspect-ratio:1;background:var(--p-025);display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:1.6rem;overflow:hidden;flex-shrink:0}
+.prod-card .pimg img{width:100%;height:100%;object-fit:cover}
+.prod-card .pinfo{padding:.65rem .75rem;display:flex;flex-direction:column;gap:.25rem;flex:1}
+.prod-card .pname{font-family:'Satoshi',sans-serif;font-size:.78rem;font-weight:700;color:var(--p-800);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2em}
+.prod-card .pprice{font-family:'Clash Display',sans-serif;font-size:.88rem;font-weight:700;color:var(--p-700);letter-spacing:-.02em;margin-top:auto}
+.prod-card .pstock{font-size:.6rem;font-family:'Satoshi',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:var(--t3)}
+.prod-card .pstock.low{color:var(--warn-d)}
+.prod-card .pstock.out{color:var(--dan-d)}
+.prod-card .pbadge{position:absolute;top:.45rem;right:.45rem;font-size:.55rem;font-weight:800;padding:.15rem .45rem;border-radius:100px;font-family:'Satoshi',sans-serif;text-transform:uppercase;letter-spacing:.3px}
+.prod-card .pbadge.low{background:var(--warn-l);color:var(--warn-d)}
+.prod-card .pbadge.out{background:var(--dan-l);color:var(--dan-d)}
+
+/* EMPTY */
+.eb{text-align:center;padding:3rem 1.5rem;color:var(--t3);grid-column:1/-1}
+.eb i{font-size:2rem;opacity:.35;display:block;margin-bottom:.7rem;color:var(--p-400)}
+.eb h3{font-family:'Clash Display',sans-serif;font-size:1.05rem;font-weight:700;color:var(--p-800);margin-bottom:.4rem}
+.eb p{font-size:.8rem}
+
+/* CART PANEL */
+.cart{background:#fff;border:1px solid var(--bl);border-radius:16px;box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden;flex:1;min-height:0}
+.cart-head{padding:1rem 1.1rem;border-bottom:1px solid var(--bl);display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-shrink:0}
+.cart-head h3{font-family:'Satoshi',sans-serif;font-size:.92rem;font-weight:800;color:var(--p-800);display:flex;align-items:center;gap:.5rem}
+.cart-head h3 i{color:var(--p-500)}
+.cart-head .count-badge{font-family:'Satoshi',sans-serif;font-size:.65rem;font-weight:800;color:#fff;background:var(--p-600);padding:.2rem .55rem;border-radius:100px}
+.cart-head .clear-btn{background:transparent;border:none;color:var(--t3);font-size:.72rem;font-family:'Satoshi',sans-serif;font-weight:700;cursor:pointer;padding:.3rem .5rem;border-radius:6px;transition:background .15s,color .15s}
+.cart-head .clear-btn:hover{color:var(--dan);background:var(--dan-l)}
+
+.cart-items{flex:1;overflow-y:auto;padding:.4rem .9rem;min-height:120px}
+.cart-items::-webkit-scrollbar{width:6px}
+.cart-items::-webkit-scrollbar-thumb{background:var(--bl);border-radius:100px}
+
+.cart-empty{text-align:center;padding:2.5rem 1rem;color:var(--t3)}
+.cart-empty i{font-size:2rem;opacity:.3;display:block;margin-bottom:.6rem;color:var(--p-400)}
+.cart-empty p{font-size:.8rem;line-height:1.5}
+
+.ci{display:flex;gap:.6rem;padding:.7rem .1rem;align-items:flex-start;border-bottom:1px dashed var(--bl);animation:pop .2s ease}
+.ci:last-child{border-bottom:none}
+.ci .ci-img{width:40px;height:40px;border-radius:9px;background:var(--p-025);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--t3);overflow:hidden;flex-shrink:0}
+.ci .ci-img img{width:100%;height:100%;object-fit:cover}
+.ci .ci-body{flex:1;min-width:0}
+.ci .ci-name{font-family:'Satoshi',sans-serif;font-size:.8rem;font-weight:700;color:var(--p-800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.2rem}
+.ci .ci-price{font-family:'Satoshi',sans-serif;font-size:.68rem;color:var(--t3);margin-bottom:.35rem}
+.ci .ci-qty{display:flex;align-items:center;gap:.35rem}
+.ci .ci-qty button{width:26px;height:26px;border-radius:8px;background:#fff;border:1px solid var(--bl);color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.7rem;transition:background .15s,color .15s,border-color .15s}
+.ci .ci-qty button:hover{background:var(--p-050);color:var(--p-700);border-color:var(--p-400)}
+.ci .ci-qty .n{font-family:'Satoshi',sans-serif;font-weight:800;font-size:.82rem;color:var(--p-800);min-width:24px;text-align:center}
+.ci .ci-total{font-family:'Clash Display',sans-serif;font-weight:700;font-size:.92rem;color:var(--p-800);white-space:nowrap;text-align:right}
+.ci .ci-remove{background:transparent;border:none;color:var(--t3);cursor:pointer;padding:.2rem;font-size:.7rem;transition:color .15s;flex-shrink:0;align-self:flex-start}
+.ci .ci-remove:hover{color:var(--dan)}
+
+.cart-foot{padding:1rem 1.1rem 1.1rem;border-top:1px solid var(--bl);flex-shrink:0;background:linear-gradient(180deg,#fff,var(--p-025))}
+.totals{margin-bottom:.85rem}
+.totals .row{display:flex;justify-content:space-between;align-items:center;font-family:'Satoshi',sans-serif;font-size:.82rem;color:var(--t2);padding:.25rem 0}
+.totals .row.grand{border-top:1px solid var(--bl);margin-top:.4rem;padding-top:.7rem;font-family:'Clash Display',sans-serif;font-size:1.35rem;font-weight:800;color:var(--p-800);letter-spacing:-.03em}
+.totals .row.grand .k{font-family:'Satoshi',sans-serif;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--t3);align-self:center}
+.btn-checkout{width:100%;padding:.95rem;background:var(--p-600);color:#fff;border:none;border-radius:12px;font-family:'Satoshi',sans-serif;font-weight:800;font-size:.88rem;cursor:pointer;transition:background .15s,transform .1s;display:flex;align-items:center;justify-content:center;gap:.5rem;letter-spacing:.2px}
+.btn-checkout:hover:not(:disabled){background:var(--p-700)}
+.btn-checkout:active:not(:disabled){transform:scale(.99)}
+.btn-checkout:disabled{opacity:.5;cursor:not-allowed}
+.btn-checkout .amt{margin-left:auto;font-family:'Clash Display',sans-serif;font-weight:700}
+
+/* CHECKOUT MODAL */
+.overlay{position:fixed;inset:0;background:rgba(46,16,101,.55);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;padding:1.5rem;overflow-y:auto}
+.overlay.on{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:560px;width:100%;box-shadow:0 40px 100px rgba(46,16,101,.35);animation:up .25s ease;margin:auto;max-height:calc(100vh - 3rem);overflow-y:auto}
+.modal .mh{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem;border-bottom:1px solid var(--bl);position:sticky;top:0;background:#fff;z-index:2;border-radius:18px 18px 0 0}
+.modal .mh h3{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;color:var(--p-800);letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem}
+.modal .mh h3 i{color:var(--p-500)}
+.modal .mh .x{width:32px;height:32px;border-radius:9px;background:var(--p-025);border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);transition:all .15s}
+.modal .mh .x:hover{background:var(--dan);color:#fff;border-color:var(--dan)}
+.modal .mb{padding:1.3rem 1.4rem}
+.modal .mf{display:flex;gap:.6rem;justify-content:flex-end;padding:1rem 1.4rem;border-top:1px solid var(--bl);position:sticky;bottom:0;background:#fff;border-radius:0 0 18px 18px}
+
+.fg{margin-bottom:1rem}
+.fg.row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.fg label{display:block;font-size:.7rem;font-weight:800;color:var(--p-700);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.4px;font-family:'Satoshi',sans-serif}
+.fg input,.fg textarea,.fg select{width:100%;padding:.7rem .9rem;border:1px solid var(--bl);border-radius:10px;font-size:.85rem;font-family:inherit;background:var(--p-025);transition:border-color .15s,box-shadow .15s,background .15s;color:var(--t1);outline:none}
+.fg input:focus,.fg textarea:focus,.fg select:focus{background:#fff;border-color:var(--p-400);box-shadow:0 0 0 3px rgba(124,58,237,.1)}
+.fg textarea{min-height:60px;resize:vertical}
+
+/* CHIPS */
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{padding:.6rem 1.1rem;border:1px solid var(--bl);border-radius:10px;background:#fff;font-family:'Satoshi',sans-serif;font-size:.8rem;font-weight:700;color:var(--t2);cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:.45rem;flex:1;justify-content:center;min-width:100px}
+.chip:hover{border-color:var(--p-400);color:var(--p-700);background:var(--p-025)}
+.chip.on{background:var(--p-600);border-color:var(--p-600);color:#fff}
+.chip i{font-size:.85rem}
+
+/* SUMMARY BOX */
+.summary-box{background:var(--p-025);border-radius:12px;padding:1rem 1.1rem;margin-bottom:1rem}
+.summary-box .row{display:flex;justify-content:space-between;padding:.35rem 0;font-family:'Satoshi',sans-serif;font-size:.84rem;color:var(--t2)}
+.summary-box .row.grand{padding-top:.7rem;margin-top:.5rem;border-top:1px solid var(--bl);font-family:'Clash Display',sans-serif;font-weight:800;font-size:1.15rem;color:var(--p-800)}
+.summary-box .row .k{color:var(--t3)}
+.summary-box .row.grand .k{color:var(--p-800)}
+.summary-box .row.paid .v{color:var(--suc-d);font-weight:700}
+.summary-box .row.balance .v{color:var(--dan-d);font-weight:700}
+
+/* QUICK CASH */
+.quick-cash{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem}
+.cash-btn{padding:.4rem .8rem;border:1px solid var(--bl);border-radius:8px;background:#fff;font-family:'Satoshi',sans-serif;font-size:.72rem;font-weight:700;color:var(--p-700);cursor:pointer;transition:all .15s}
+.cash-btn:hover{background:var(--p-050);border-color:var(--p-400)}
+
+/* CHANGE BOX */
+.change-box{background:var(--suc-l);border-radius:10px;padding:.9rem 1rem;margin-top:.6rem;display:flex;justify-content:space-between;align-items:center}
+.change-box .lbl{font-family:'Satoshi',sans-serif;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--suc-d)}
+.change-box .val{font-family:'Clash Display',sans-serif;font-size:1.5rem;font-weight:800;color:var(--suc-d);letter-spacing:-.03em}
+.change-box.insufficient{background:var(--dan-l)}
+.change-box.insufficient .lbl,.change-box.insufficient .val{color:var(--dan-d)}
+
+/* TOAST */
+#toasts{position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:.5rem;pointer-events:none}
+.tst{background:#fff;border-radius:10px;padding:.75rem 1rem;box-shadow:var(--shl);display:flex;align-items:center;gap:.6rem;font-size:.78rem;font-family:'Satoshi',sans-serif;font-weight:500;max-width:380px;border:1px solid var(--bl);animation:up .25s ease;pointer-events:auto}
+.tst.suc{border-left:3px solid var(--suc)}.tst.suc i{color:var(--suc)}
+.tst.err{border-left:3px solid var(--dan)}.tst.err i{color:var(--dan)}
+.tst.inf{border-left:3px solid var(--p-500)}.tst.inf i{color:var(--p-500)}
+
+/* BLOCKED */
+.blocked{max-width:560px;margin:5rem auto;text-align:center;padding:2.8rem 2rem;background:#fff;border:1px solid var(--bl);border-radius:20px;box-shadow:var(--shm)}
+.blocked i.big{font-size:2.6rem;color:var(--warn);display:block;margin-bottom:.9rem}
+.blocked i.big.dan{color:var(--dan)}
+.blocked h2{font-family:'Clash Display',sans-serif;font-size:1.35rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.5rem;color:var(--p-800)}
+.blocked p{color:var(--t3);font-size:.88rem;margin-bottom:1.3rem;line-height:1.6}
+
+.backdrop{position:fixed;inset:0;background:rgba(46,16,101,.4);backdrop-filter:blur(2px);z-index:85;opacity:0;pointer-events:none;transition:opacity .25s}
+.backdrop.on{opacity:1;pointer-events:auto}
+
+.loading-splash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;background:#faf8ff;z-index:200}
+.loading-splash i{font-size:2.4rem;color:var(--p-500)}
+.loading-splash p{color:var(--t3);font-family:'Satoshi',sans-serif;font-size:.88rem}
+
+.skel{background:linear-gradient(90deg,#f0eafc 0%,#f8f4ff 50%,#f0eafc 100%);background-size:400px 100%;animation:shimmer 1.4s infinite linear;border-radius:6px}
+
+/* RECEIPT PREVIEW MODAL */
+.receipt-modal{max-width:440px}
+.receipt-preview{background:#fff;border:1px solid var(--bl);border-radius:12px;padding:1.3rem;font-family:'SF Mono',Menlo,monospace;font-size:.78rem;line-height:1.7;color:var(--t1)}
+.receipt-preview .rp-head{text-align:center;border-bottom:1px dashed var(--bl);padding-bottom:.7rem;margin-bottom:.7rem}
+.receipt-preview .rp-head .nm{font-family:'Clash Display',sans-serif;font-size:1.05rem;font-weight:700;color:var(--p-800);letter-spacing:-.02em}
+.receipt-preview .rp-head .sub{font-size:.68rem;color:var(--t3);margin-top:.15rem}
+.receipt-preview .rp-row{display:flex;justify-content:space-between;gap:.5rem;padding:.15rem 0}
+.receipt-preview .rp-row.head{font-weight:700;color:var(--p-700);border-bottom:1px dashed var(--bl);padding-bottom:.35rem;margin-bottom:.35rem}
+.receipt-preview .rp-item{display:grid;grid-template-columns:1fr auto auto;gap:.5rem;align-items:baseline}
+.receipt-preview .rp-item .qty{color:var(--t3);font-size:.7rem}
+.receipt-preview .rp-total-row{display:flex;justify-content:space-between;padding-top:.55rem;margin-top:.55rem;border-top:1px dashed var(--bl);font-family:'Clash Display',sans-serif;font-weight:800;font-size:1rem;color:var(--p-800)}
+.receipt-preview .rp-foot{text-align:center;padding-top:.8rem;margin-top:.7rem;border-top:1px dashed var(--bl);font-size:.65rem;color:var(--t3)}
+.receipt-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1rem}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  :root{--cart-w:340px}
+}
+@media(max-width:900px){
+  .pos-grid{grid-template-columns:1fr}
+  .pos-right{position:static;max-height:none}
+  .cart{max-height:none}
+  .cart-items{max-height:40vh}
+}
+@media(max-width:820px){
+  aside{transform:translateX(-100%);transition:transform .3s var(--ease);box-shadow:20px 0 60px rgba(46,16,101,.18);z-index:95;width:var(--S)!important}
+  aside.mobile-open{transform:translateX(0)}
+  main{margin-left:0!important;padding:calc(var(--H) + 1rem) var(--pad-x) 1rem}
+  .menu-toggle{display:flex}
+  .biz-chip .nm{max-width:80px}
+  .biz-chip .pl{display:none}
+  .biz-menu{right:-20px;min-width:280px}
+  .hl .lt{display:none}
+  .profile-btn .nm,.profile-btn .chev{display:none}
+  .prod-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.6rem}
+  .fg.row{grid-template-columns:1fr}
+  .chip{min-width:80px}
+}
+</style>
+</head>
+<body>
+<div id="toasts"></div>
+
+<div class="loading-splash" id="splash">
+  <i class="fas fa-circle-notch" style="animation:spin 1s linear infinite"></i>
+  <p>Loading POS…</p>
+</div>
+
+<div id="app">
+  <!-- HEADER -->
+  <header>
+    <div class="hi">
+      <div class="h-left">
+        <button class="menu-toggle" onclick="openMobileSb()" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        <a href="/dashboard.html" class="hl">
+          <div class="li"><img src="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp" alt="BrandInn Suite"></div>
+          <div class="lt"><span class="m">BrandInn</span><span class="s">Suite</span></div>
+        </a>
+      </div>
+      <div class="h-right">
+        <div style="position:relative">
+          <div class="biz-chip readonly" id="bizChip" onclick="toggleBizMenu(event)">
+            <div class="av" id="bizAv">B</div>
+            <span class="nm" id="bizNm">Loading…</span>
+            <span class="pl" id="bizPl" style="display:none;">—</span>
+            <i class="fas fa-chevron-down chev" id="bizChev" style="display:none"></i>
+            <span class="inv-bubble" id="invBubble" style="display:none;">0</span>
+          </div>
+          <div class="biz-menu" id="bizMenu"></div>
+        </div>
+        <div class="profile-wrap">
+          <button class="profile-btn" onclick="toggleProfileMenu(event)">
+            <div class="av" id="profileAv">?</div>
+            <span class="nm" id="profileNm">Account</span>
+            <i class="fas fa-chevron-down chev"></i>
+          </button>
+          <div class="profile-menu" id="profileMenu"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="sec">
+      <div class="sec-head"><div class="lbl">Overview</div></div>
+      <a href="/dashboard.html" class="sl" data-tip="Dashboard"><i class="fas fa-chart-pie"></i><span class="label">Dashboard</span></a>
+      <a href="/pos.html" class="sl on" data-tip="Point of Sale"><i class="fas fa-cash-register"></i><span class="label">Point of Sale</span></a>
+      <a href="/orders.html" class="sl" data-tip="Orders"><i class="fas fa-receipt"></i><span class="label">Orders</span><span class="bdg" id="sbOrd" style="display:none">0</span></a>
+      <a href="/inquiries.html" class="sl" data-tip="Inquiries"><i class="fas fa-envelope"></i><span class="label">Inquiries</span></a>
+      <a href="/customers.html" class="sl" data-tip="Customers"><i class="fas fa-users"></i><span class="label">Customers</span></a>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><div class="lbl">Shop</div></div>
+      <a href="/shop.html" class="sl" data-tip="Shop Manager" data-perm="shop"><i class="fas fa-box"></i><span class="label">Shop Manager</span></a>
+      <a href="/inventory.html" class="sl" data-tip="Inventory" data-perm="inventory"><i class="fas fa-warehouse"></i><span class="label">Inventory</span><span class="bdg al" id="sbInv" style="display:none">0</span></a>
+      <a href="/reviews.html" class="sl" data-tip="Reviews" data-perm="reviews"><i class="fas fa-star"></i><span class="label">Reviews</span></a>
+      <a href="/profile.html" class="sl" data-tip="Business Profile" data-perm="profile"><i class="fas fa-store"></i><span class="label">Business Profile</span></a>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><div class="lbl">Account</div></div>
+      <a href="/my-businesses.html" class="sl" data-tip="My Businesses"><i class="fas fa-briefcase"></i><span class="label">My Businesses</span><span class="bdg al" id="sbInvites" style="display:none">0</span></a>
+      <a href="/billing.html" class="sl" data-tip="Billing" data-perm="billing"><i class="fas fa-credit-card"></i><span class="label">Billing</span></a>
+      <a href="/team.html" class="sl" data-tip="Team" data-perm="team"><i class="fas fa-user-tie"></i><span class="label">Team</span></a>
+      <a href="mailto:business.brandinn@gmail.com" class="sl" data-tip="Support"><i class="fas fa-headset"></i><span class="label">Support</span></a>
+    </div>
+    <div class="sb-foot">
+      <button class="sb-toggle" id="sbToggle" onclick="toggleSidebar()">
+        <i class="fas fa-chevron-left"></i>
+        <span class="label">Collapse</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="backdrop" id="backdrop" onclick="closeMobileSb()"></div>
+
+  <!-- MAIN -->
+  <main>
+    <div class="mi">
+      <div class="crumbs">
+        <a href="/">BrandInn</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="/dashboard.html">Dashboard</a>
+        <i class="fas fa-chevron-right"></i>
+        <span class="current">Point of Sale</span>
+      </div>
+
+      <div id="loading" style="padding:2rem 0;text-align:center">
+        <i class="fas fa-circle-notch" style="animation:spin 1s linear infinite;font-size:2rem;color:var(--p-500)"></i>
+        <p style="margin-top:.9rem;color:var(--t3);font-size:.85rem;font-family:'Satoshi',sans-serif">Loading register…</p>
+      </div>
+      <div id="content" style="display:none"></div>
+      <div id="blocked" style="display:none"></div>
+    </div>
+  </main>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="overlay" id="checkoutOverlay">
+  <div class="modal">
+    <div class="mh">
+      <h3><i class="fas fa-cash-register"></i> Checkout</h3>
+      <button class="x" onclick="closeCheckout()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mb">
+      <div class="fg row">
+        <div>
+          <label>Customer name</label>
+          <input type="text" id="coName" placeholder="Walk-in">
+        </div>
+        <div>
+          <label>Phone</label>
+          <input type="tel" id="coPhone" placeholder="Optional">
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Order type</label>
+        <div class="chips" id="coTypeChips">
+          <button class="chip on" data-t="takeaway" onclick="pickOrderType('takeaway')"><i class="fas fa-bag-shopping"></i> Takeaway</button>
+          <button class="chip" data-t="dine_in" onclick="pickOrderType('dine_in')"><i class="fas fa-utensils"></i> Dine in</button>
+          <button class="chip" data-t="delivery" onclick="pickOrderType('delivery')"><i class="fas fa-motorcycle"></i> Delivery</button>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Payment method</label>
+        <div class="chips" id="coPayChips">
+          <button class="chip on" data-m="cash" onclick="pickPay('cash')"><i class="fas fa-money-bill-wave"></i> Cash</button>
+          <button class="chip" data-m="mpesa" onclick="pickPay('mpesa')"><i class="fas fa-mobile-alt"></i> M-Pesa</button>
+          <button class="chip" data-m="card" onclick="pickPay('card')"><i class="fas fa-credit-card"></i> Card</button>
+          <button class="chip" data-m="bank" onclick="pickPay('bank')"><i class="fas fa-university"></i> Bank</button>
+        </div>
+      </div>
+
+      <div class="summary-box" id="coSummary"></div>
+
+      <div class="fg" id="coCashWrap">
+        <label>Cash received</label>
+        <input type="number" id="coCash" step="1" min="0" placeholder="0" oninput="recomputeChange()">
+        <div class="quick-cash" id="coQuickCash"></div>
+        <div id="coChange"></div>
+      </div>
+
+      <div class="fg" id="coMpesaWrap" style="display:none">
+        <label>M-Pesa reference / code</label>
+        <input type="text" id="coMpesaRef" placeholder="e.g. QK72XB9L" autocomplete="off">
+      </div>
+
+      <div class="fg">
+        <label>Notes (optional)</label>
+        <textarea id="coNotes" placeholder="Anything to note about this sale…"></textarea>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="b b-gh" onclick="closeCheckout()" style="padding:.65rem 1.25rem;border:1px solid var(--bl);background:transparent;border-radius:8px;font-family:'Satoshi',sans-serif;font-weight:700;font-size:.8rem;color:var(--p-700);cursor:pointer">Cancel</button>
+      <button class="b b-pr" id="coSubmitBtn" onclick="submitCheckout()" style="padding:.65rem 1.25rem;border:none;background:var(--p-600);color:#fff;border-radius:8px;font-family:'Satoshi',sans-serif;font-weight:800;font-size:.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;box-shadow:0 4px 12px rgba(91,33,182,.25)"><i class="fas fa-check"></i> Complete sale</button>
+    </div>
+  </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="overlay" id="receiptOverlay">
+  <div class="modal receipt-modal">
+    <div class="mh">
+      <h3><i class="fas fa-receipt"></i> Sale complete</h3>
+      <button class="x" onclick="closeReceipt()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mb">
+      <div id="receiptPreview" class="receipt-preview"></div>
+      <div class="receipt-actions">
+        <button class="chip" onclick="printReceipt()"><i class="fas fa-print"></i> Print</button>
+        <button class="chip" onclick="downloadReceiptPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
+        <button class="chip" onclick="downloadReceiptCSV()"><i class="fas fa-file-csv"></i> CSV</button>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="b b-pr" id="newSaleBtn" onclick="closeReceipt()" style="padding:.65rem 1.25rem;border:none;background:var(--p-600);color:#fff;border-radius:8px;font-family:'Satoshi',sans-serif;font-weight:800;font-size:.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem"><i class="fas fa-plus"></i> New sale</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   FIREBASE
+   ============================================================ */
+const firebaseConfig={apiKey:"AIzaSyC7kppUyHUaPzeLBV62NEZWuHiuz1Kz0mA",authDomain:"mugera-e51cc.firebaseapp.com",databaseURL:"https://mugera-e51cc-default-rtdb.europe-west1.firebasedatabase.app",projectId:"mugera-e51cc"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.database();
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
+const ROLES={
+  owner:{name:'Owner',permissions:['dashboard','pos','orders','orders.create','orders.status','inquiries','customers','shop','inventory','reviews','profile','billing','team','support']},
+  manager:{name:'Manager',permissions:['dashboard','pos','orders','orders.create','orders.status','inquiries','customers','shop','inventory','reviews','profile','support']},
+  operator:{name:'Operator',permissions:['dashboard','pos','orders','orders.create','orders.status','inquiries','customers','support']},
+  staff:{name:'Staff',permissions:['dashboard','pos','orders','orders.status','inquiries','customers','reviews','support']},
+  accountant:{name:'Accountant',permissions:['dashboard','billing','support']}
+};
+
+/* STATE */
+let user=null;
+let accessList=[];
+let pendingInvites=[];
+let currentBusiness=null;
+let currentSlug=null;
+let currentRole='owner';
+let currentPerms=[];
+
+let products=[];
+let productsRef=null,productsListener=null;
+
+/* cart */
+let cart=[];              // [{productId, name, price, qty, img, stock}]
+let categoryFilter='';
+let searchQuery='';
+
+/* checkout */
+let coOrderType='takeaway';
+let coPayment='cash';
+let lastOrder=null;       // for receipt modal
+let lastReceiptData=null;
+
+/* HELPERS */
+const toKES=v=>{if(v==null)return 0;if(typeof v==='number')return isFinite(v)?v:0;const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
+const esc=t=>{if(t==null)return'';const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
+const money=n=>'KES '+(toKES(n)).toLocaleString();
+const initials=n=>{if(!n)return'?';return String(n).trim().split(/\s+/).map(x=>x[0]).join('').toUpperCase().slice(0,2)};
+const shortRef=id=>'#'+(id||'').replace(/[^A-Za-z0-9]/g,'').slice(-6).toUpperCase();
+const toast=(msg,type='inf')=>{const ic={suc:'check-circle',err:'exclamation-circle',inf:'info-circle'};const el=document.createElement('div');el.className='tst '+type;el.innerHTML=`<i class="fas fa-${ic[type]}"></i><span>${esc(msg)}</span>`;document.getElementById('toasts').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},3500)};
+const fmtDateTime=ts=>{if(!ts)return'—';const d=new Date(ts);if(isNaN(d))return'—';return d.toLocaleString('en-KE',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+function hasPermission(perm){if(currentRole==='owner')return true;return currentPerms.includes(perm)}
+function stockState(p){
+  if(p.stock==null||p.stock==='')return'untracked';
+  const n=Number(p.stock);
+  if(n<=0)return'out';
+  const r=Number(p.reorderLevel||0);
+  if(r>0&&n<=r)return'low';
+  if(n<=3)return'low';
+  return'in';
+}
+
+/* SIDEBAR */
+const SB_KEY='brandinn_sb_collapsed';
+function initSidebar(){
+  const collapsed=localStorage.getItem(SB_KEY)==='1';
+  if(collapsed && window.innerWidth>820){
+    document.body.classList.add('sb-collapsed');
+    document.getElementById('sidebar').classList.add('collapsed');
+  }
+}
+window.toggleSidebar=()=>{
+  const sb=document.getElementById('sidebar');
+  const collapsed=sb.classList.toggle('collapsed');
+  document.body.classList.toggle('sb-collapsed',collapsed);
+  localStorage.setItem(SB_KEY,collapsed?'1':'0');
+  document.getElementById('sbToggle').querySelector('.label').textContent=collapsed?'Expand':'Collapse';
+};
+window.openMobileSb=()=>{document.getElementById('sidebar').classList.add('mobile-open');document.getElementById('backdrop').classList.add('on')};
+window.closeMobileSb=()=>{document.getElementById('sidebar').classList.remove('mobile-open');document.getElementById('backdrop').classList.remove('on')};
+
+function closeAllMenus(except){
+  ['bizMenu','profileMenu'].forEach(id=>{if(id!==except)document.getElementById(id)?.classList.remove('on')});
+}
+document.addEventListener('click',e=>{
+  const bizWrap=document.getElementById('bizChip')?.parentNode;
+  const profileWrap=document.querySelector('.profile-wrap');
+  if(!(bizWrap&&bizWrap.contains(e.target)))document.getElementById('bizMenu')?.classList.remove('on');
+  if(!(profileWrap&&profileWrap.contains(e.target)))document.getElementById('profileMenu')?.classList.remove('on');
+});
+window.toggleBizMenu=e=>{e.stopPropagation();const chip=document.getElementById('bizChip');if(chip.classList.contains('readonly'))return;closeAllMenus('bizMenu');document.getElementById('bizMenu').classList.toggle('on')};
+window.toggleProfileMenu=e=>{e.stopPropagation();closeAllMenus('profileMenu');document.getElementById('profileMenu').classList.toggle('on')};
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(document.getElementById('checkoutOverlay').classList.contains('on')){closeCheckout()}
+    else if(document.getElementById('receiptOverlay').classList.contains('on')){closeReceipt()}
+    else{closeAllMenus();closeMobileSb()}
+  }
+  /* '/' focus search */
+  if(e.key==='/' && !/input|textarea|select/i.test(document.activeElement.tagName)){
+    e.preventDefault();
+    document.getElementById('searchInput')?.focus();
+  }
+  /* F2 → checkout */
+  if(e.key==='F2' && !document.getElementById('checkoutOverlay').classList.contains('on')){
+    e.preventDefault();
+    if(cart.length)openCheckout();
+  }
+  /* Enter on search → add first visible product */
+  if(e.key==='Enter' && document.activeElement?.id==='searchInput'){
+    const first=document.querySelector('.prod-card:not(.out)');
+    if(first)first.click();
+  }
+});
+
+function renderProfileMenu(){
+  const el=document.getElementById('profileMenu');if(!el)return;
+  const email=user?.email||'';
+  const name=user?.displayName||email.split('@')[0]||'Account';
+  document.getElementById('profileAv').textContent=initials(name);
+  document.getElementById('profileNm').textContent=name;
+  el.innerHTML=`
+    <div class="pm-header"><div class="nm">${esc(name)}</div><div class="em">${esc(email)}</div></div>
+    <a href="/profile.html" class="pm-item"><i class="fas fa-user"></i> Business Profile</a>
+    <a href="/team.html" class="pm-item"><i class="fas fa-users"></i> Team</a>
+    <a href="/billing.html" class="pm-item"><i class="fas fa-credit-card"></i> Billing</a>
+    <div class="pm-divider"></div>
+    <a href="/my-businesses.html" class="pm-item"><i class="fas fa-briefcase"></i> Switch Business</a>
+    <a href="mailto:business.brandinn@gmail.com" class="pm-item"><i class="fas fa-headset"></i> Support</a>
+    <div class="pm-divider"></div>
+    <button class="pm-item danger" onclick="doSignOut()"><i class="fas fa-sign-out-alt"></i> Sign out</button>
+  `;
+}
+
+/* AUTH */
+auth.onAuthStateChanged(async u=>{
+  const splash=document.getElementById('splash');
+  if(!u){window.location.replace('/');return}
+  user=u;
+  if(splash)splash.style.display='none';
+  document.getElementById('app').classList.add('on');
+  initSidebar();
+  renderProfileMenu();
+  try{await gateAndLoad()}catch(e){console.error('[POS] auth error:',e);toast('Could not load POS','err')}
+});
+
+window.doSignOut=async()=>{
+  if(cart.length && !confirm('You have items in the cart. Sign out anyway?'))return;
+  detachAll();
+  await auth.signOut();
+  window.location.replace('/');
+};
+
+/* GATE */
+async function gateAndLoad(){
+  const load=document.getElementById('loading'),ct=document.getElementById('content'),bl=document.getElementById('blocked');
+  load.style.display='block';ct.style.display='none';bl.style.display='none';
+
+  const myUid=user.uid;
+  const myEmail=(user.email||'').toLowerCase();
+  let isAdmin=false;
+  try{isAdmin=((await db.ref('admins/'+myUid).once('value')).val()===true)}catch(e){}
+
+  const [subsSnap,myUserSnap,assignSnap,invitesSnap]=await Promise.all([
+    db.ref('brandinn_subdomains').once('value').catch(()=>null),
+    db.ref('brandinn_users/'+myUid).once('value').catch(()=>null),
+    db.ref('user_assignments/'+myUid).once('value').catch(()=>null),
+    db.ref('staff_invites').once('value').catch(()=>null)
+  ]);
+
+  const subsData=(subsSnap&&subsSnap.val())||{};
+  const myUserRec=(myUserSnap&&myUserSnap.val())||null;
+  const assignments=(assignSnap&&assignSnap.val())||{};
+  const allInvites=(invitesSnap&&invitesSnap.val())||{};
+  const urlSlug=new URLSearchParams(location.search).get('slug');
+
+  accessList=[];
+  for(const [slug,b] of Object.entries(subsData)){
+    if(!b||typeof b!=='object')continue;
+    const ownerUid=b.uid||b.userId||'';
+    const ownerEmail=(b.email||b.userEmail||'').toLowerCase();
+    const mUid=ownerUid&&ownerUid===myUid;
+    const mEmail=ownerEmail&&ownerEmail===myEmail;
+    const mUser=myUserRec&&(myUserRec.subdomain===slug||(myUserRec.businessName&&(myUserRec.businessName===b.businessName||myUserRec.businessName===b.name)));
+    if(mUid||mEmail||mUser){
+      accessList.push({slug,uid:b.uid||myUid,name:b.businessName||b.name||slug,logo:b.logo||'',plan:b.plan||'basic',status:b.status||'active',role:'owner',permissions:ROLES.owner.permissions,suspensionReason:b.suspensionReason||''});
+    }
+  }
+  for(const [slug,a] of Object.entries(assignments)){
+    if(!a||a.active===false)continue;
+    if(accessList.find(x=>x.slug===slug))continue;
+    const b=subsData[slug]||{};
+    accessList.push({slug,uid:b.uid||'',name:b.businessName||b.name||slug,logo:b.logo||'',plan:b.plan||'basic',status:b.status||'active',role:a.role||'operator',permissions:Array.isArray(a.permissions)?a.permissions:(ROLES[a.role]?.permissions||ROLES.operator.permissions),suspensionReason:b.suspensionReason||'',assignedAt:a.assignedAt||null,assignedByName:a.assignedByName||null});
+  }
+  if(isAdmin && !accessList.length){
+    const first=Object.keys(subsData)[0];
+    if(first){
+      const b=subsData[first]||{};
+      accessList.push({slug:first,uid:b.uid||myUid,name:b.businessName||b.name||first,logo:b.logo||'',plan:b.plan||'basic',status:b.status||'active',role:'owner',permissions:ROLES.owner.permissions,suspensionReason:b.suspensionReason||'',isAdmin:true});
+    }
+  }
+  pendingInvites=[];
+  for(const [id,i] of Object.entries(allInvites)){
+    if(!i||i.status!=='pending')continue;
+    if((i.invitedEmail||'').toLowerCase()!==myEmail)continue;
+    if(i.expiresAt && i.expiresAt<Date.now())continue;
+    pendingInvites.push({id,...i});
+  }
+
+  if(!accessList.length){showBlocked('no-access','No Business Found','Your account isn\'t linked to any business yet.');return}
+  const savedSlug=localStorage.getItem('brandinn_current_slug');
+  const pick=accessList.find(x=>x.slug===urlSlug)||accessList.find(x=>x.slug===savedSlug)||accessList[0];
+  currentBusiness=pick;currentSlug=pick.slug;currentRole=pick.role;currentPerms=pick.permissions||[];
+
+  if(!pick.isAdmin && (pick.status||'').toLowerCase()==='suspended'){
+    showBlocked('suspended','Business Suspended',pick.suspensionReason||'This business is currently suspended.');
+    return;
+  }
+  /* POS permission */
+  if(!hasPermission('pos') && currentRole!=='owner'){
+    showBlocked('no-access','POS Not Available','You don\'t have permission to use the Point of Sale on this business.');
+    return;
+  }
+  localStorage.setItem('brandinn_current_slug',currentSlug);
+
+  renderSwitcher();
+  renderPendingInvitesBadge();
+  load.style.display='none';ct.style.display='block';
+  renderShell();
+  attachProducts();
+}
+
+function showBlocked(kind,title,msg){
+  document.getElementById('loading').style.display='none';
+  document.getElementById('content').style.display='none';
+  const bl=document.getElementById('blocked');bl.style.display='block';
+  const icons={'no-access':'fa-lock big dan','suspended':'fa-pause-circle big','error':'fa-exclamation-triangle big dan'};
+  bl.innerHTML=`<div class="blocked"><i class="fas ${icons[kind]||'fa-store big'}"></i><h2>${esc(title)}</h2><p>${esc(msg)}</p><a href="/my-businesses.html" class="b b-pr" style="padding:.65rem 1.25rem;background:var(--p-600);color:#fff;border-radius:8px;text-decoration:none;font-family:'Satoshi',sans-serif;font-weight:700;font-size:.8rem;display:inline-flex;align-items:center;gap:.45rem"><i class="fas fa-briefcase"></i> My Businesses</a></div>`;
+}
+
+function renderSwitcher(){
+  const b=currentBusiness;if(!b)return;
+  const canSwitch=accessList.length>1 || pendingInvites.length>0;
+  const chip=document.getElementById('bizChip'),chev=document.getElementById('bizChev');
+  const av=document.getElementById('bizAv');
+  if(b.logo){av.innerHTML=`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${b.name.charAt(0).toUpperCase()}'">`}
+  else av.textContent=(b.name||b.slug).charAt(0).toUpperCase();
+  document.getElementById('bizNm').textContent=b.name||b.slug;
+  const pl=document.getElementById('bizPl');
+  pl.style.display='inline-block';
+  pl.textContent=(ROLES[currentRole]?.name||currentRole).toUpperCase();
+  chip.classList.toggle('readonly',!canSwitch);
+  chev.style.display=canSwitch?'inline-block':'none';
+  renderBizMenu();
+}
+function renderBizMenu(){
+  const el=document.getElementById('bizMenu');if(!el)return;
+  const owned=accessList.filter(x=>x.role==='owner');
+  const assigned=accessList.filter(x=>x.role!=='owner');
+  let html='';
+  if(owned.length){html+=`<div class="sh">Businesses you own</div>`+owned.map(bizMenuItem).join('')}
+  if(assigned.length){html+=`<div class="sh" style="margin-top:.3rem">Businesses you manage</div>`+assigned.map(bizMenuItem).join('')}
+  if(pendingInvites.length){
+    html+=`<div class="divider"></div><div class="sh">Pending invites (${pendingInvites.length})</div>`;
+    html+=pendingInvites.slice(0,3).map(i=>`<a class="invite-item" href="/my-businesses.html"><div class="dot"><i class="fas fa-envelope"></i></div><div class="inf"><div class="nm">${esc(i.businessName||i.slug)}</div><div class="rl">${esc(ROLES[i.role]?.name||i.role)}</div></div></a>`).join('');
+  }
+  html+=`<div class="divider"></div><a class="foot-link" href="/my-businesses.html"><i class="fas fa-briefcase"></i> Manage my businesses</a>`;
+  el.innerHTML=html;
+}
+function bizMenuItem(b){
+  const isCurrent=b.slug===currentSlug;
+  return `<a class="it ${isCurrent?'current':''}" href="/pos.html?slug=${encodeURIComponent(b.slug)}" onclick="switchTo(event,'${esc(b.slug)}')">
+    <div class="av">${b.logo?`<img src="${esc(b.logo)}" onerror="this.parentNode.textContent='${esc(initials(b.name))}'">`:esc(initials(b.name))}</div>
+    <div class="inf"><div class="nm">${esc(b.name)}</div><div class="rl">${esc(ROLES[b.role]?.name||b.role)}</div></div>
+    ${isCurrent?`<i class="fas fa-check ck"></i>`:''}
+  </a>`;
+}
+window.switchTo=(e,slug)=>{localStorage.setItem('brandinn_current_slug',slug)};
+function renderPendingInvitesBadge(){
+  const badge=document.getElementById('sbInvites');
+  if(badge){if(pendingInvites.length){badge.style.display='inline-block';badge.textContent=pendingInvites.length}else badge.style.display='none'}
+  const bubble=document.getElementById('invBubble');
+  if(bubble){if(pendingInvites.length){bubble.style.display='flex';bubble.textContent=pendingInvites.length}else bubble.style.display='none'}
+}
+
+/* ── SHELL ── */
+function renderShell(){
+  const ct=document.getElementById('content');
+  ct.innerHTML=`
+    <div class="pos-grid">
+      <div class="pos-left">
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search products or scan barcode…" autocomplete="off" oninput="onSearchInput()">
+          <span class="kbd">/</span>
+        </div>
+        <div class="cat-strip" id="catStrip"></div>
+        <div class="prod-grid" id="prodGrid">
+          <div class="eb"><i class="fas fa-circle-notch" style="animation:spin 1s linear infinite"></i><h3>Loading products…</h3></div>
+        </div>
+      </div>
+      <div class="pos-right">
+        <div class="cart">
+          <div class="cart-head">
+            <h3><i class="fas fa-shopping-cart"></i> Cart <span class="count-badge" id="cartCount">0</span></h3>
+            <button class="clear-btn" onclick="clearCart()" id="clearBtn" style="display:none"><i class="fas fa-trash"></i> Clear</button>
+          </div>
+          <div class="cart-items" id="cartItems">
+            <div class="cart-empty"><i class="fas fa-shopping-basket"></i><p>Tap a product to add it.<br>Press <strong>/</strong> to search, <strong>F2</strong> to checkout.</p></div>
+          </div>
+          <div class="cart-foot">
+            <div class="totals" id="cartTotals">
+              <div class="row"><span>Items</span><span id="totItems">0</span></div>
+              <div class="row grand"><span class="k">Total</span><span id="totTotal">KES 0</span></div>
+            </div>
+            <button class="btn-checkout" id="coBtn" onclick="openCheckout()" disabled>
+              <i class="fas fa-check-circle"></i> Checkout <span class="amt" id="coBtnAmt"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  renderCategories();
+}
+
+/* ── PRODUCTS ── */
+function attachProducts(){
+  detachProducts();
+  const ownerUid=currentBusiness&&currentBusiness.uid;
+  if(!ownerUid){console.warn('[POS] no owner uid');renderProducts();return}
+  productsRef=db.ref('brandinn_users/'+ownerUid+'/pageData/products');
+  productsListener=snap=>{
+    const raw=snap.val();
+    if(!raw)products=[];
+    else if(Array.isArray(raw))products=raw.filter(Boolean);
+    else products=Object.values(raw).filter(Boolean);
+    products=products.filter(p=>p&&(p.name||p.title)&&p.active!==false);
+    products.sort((a,b)=>(a.name||a.title||'').localeCompare(b.name||b.title||''));
+    renderCategories();
+    renderProducts();
+  };
+  productsRef.on('value',productsListener,err=>{
+    console.error('[POS] products error:',err);
+    const g=document.getElementById('prodGrid');
+    if(g)g.innerHTML=`<div class="eb"><i class="fas fa-lock" style="color:var(--dan)"></i><h3>Cannot load products</h3><p>${esc(err.message||'Permission denied')}</p></div>`;
+  });
+}
+function detachProducts(){
+  if(productsRef&&productsListener){try{productsRef.off('value',productsListener)}catch(e){}}
+  productsRef=null;productsListener=null;
+}
+function detachAll(){detachProducts()}
+
+window.onSearchInput=()=>{
+  searchQuery=(document.getElementById('searchInput').value||'').trim().toLowerCase();
+  renderProducts();
+};
+
+function renderCategories(){
+  const el=document.getElementById('catStrip');if(!el)return;
+  const cats=[...new Set(products.map(p=>(p.category||'').trim()).filter(Boolean))].sort();
+  let html=`<button class="cat-chip ${!categoryFilter?'on':''}" onclick="setCategory('')">All</button>`;
+  html+=cats.map(c=>`<button class="cat-chip ${categoryFilter===c?'on':''}" onclick="setCategory('${esc(c)}')">${esc(c)}</button>`).join('');
+  el.innerHTML=html;
+}
+window.setCategory=c=>{categoryFilter=c;renderCategories();renderProducts()};
+
+function productImage(p){return p.img||p.image||p.imageUrl||''}
+function productName(p){return p.name||p.title||'Untitled'}
+function productPrice(p){return toKES(p.price)}
+function productSku(p){return (p.sku||p.id||'').toString().toLowerCase()}
+
+function filteredProducts(){
+  let list=products.slice();
+  if(categoryFilter)list=list.filter(p=>(p.category||'')===categoryFilter);
+  if(searchQuery){
+    list=list.filter(p=>{
+      const hay=((p.name||p.title||'')+' '+(p.category||'')+' '+(p.sku||p.id||'')).toLowerCase();
+      return hay.includes(searchQuery);
+    });
+  }
+  return list;
+}
+
+function renderProducts(){
+  const el=document.getElementById('prodGrid');if(!el)return;
+  const list=filteredProducts();
+  if(!list.length){
+    el.innerHTML=`<div class="eb"><i class="fas fa-box-open"></i><h3>${products.length?'No matches':'No products'}</h3><p>${products.length?'Try a different search.':'Add products in the Shop Manager first.'}</p></div>`;
+    return;
+  }
+  el.innerHTML=list.map(p=>{
+    const st=stockState(p);
+    const name=productName(p);
+    const price=productPrice(p);
+    const img=productImage(p);
+    const out=st==='out';
+    const low=st==='low';
+    const stockLabel=p.stock==null?'':`${p.stock} left`;
+    return `<button class="prod-card ${out?'out':''}" onclick="addToCart('${esc(p.id)}')">
+      ${low?`<span class="pbadge low">Low</span>`:''}
+      ${out?`<span class="pbadge out">Out</span>`:''}
+      <div class="pimg">${img?`<img src="${esc(img)}" onerror="this.parentNode.innerHTML='<i class=\\'fas fa-box\\'></i>'">`:'<i class="fas fa-box"></i>'}</div>
+      <div class="pinfo">
+        <div class="pname">${esc(name)}</div>
+        <div class="pprice">${money(price)}</div>
+        ${stockLabel?`<div class="pstock ${low?'low':out?'out':''}">${stockLabel}</div>`:''}
+      </div>
+    </button>`;
+  }).join('');
+}
+
+/* ── CART ── */
+window.addToCart=id=>{
+  const p=products.find(x=>x.id===id);if(!p)return;
+  const st=stockState(p);
+  if(st==='out'){toast('Out of stock','err');return}
+  const existing=cart.find(c=>c.productId===id);
+  if(existing){
+    if(p.stock!=null && existing.qty>=Number(p.stock)){toast('Not enough stock','err');return}
+    existing.qty++;
+  } else {
+    cart.push({
+      productId:id,
+      name:productName(p),
+      price:productPrice(p),
+      qty:1,
+      img:productImage(p),
+      stock:p.stock
+    });
+  }
+  renderCart();
+  /* feedback */
+  if(navigator.vibrate)navigator.vibrate(15);
+};
+
+window.updateCartQty=(id,delta)=>{
+  const item=cart.find(c=>c.productId===id);if(!item)return;
+  const p=products.find(x=>x.id===id);
+  const newQty=item.qty+delta;
+  if(newQty<=0){cart=cart.filter(c=>c.productId!==id)}
+  else{
+    if(p && p.stock!=null && newQty>Number(p.stock)){toast('Not enough stock','err');return}
+    item.qty=newQty;
+  }
+  renderCart();
+};
+
+window.removeFromCart=id=>{cart=cart.filter(c=>c.productId!==id);renderCart()};
+window.clearCart=()=>{
+  if(!cart.length)return;
+  if(!confirm('Clear the cart?'))return;
+  cart=[];
+  renderCart();
+};
+
+function cartTotals(){
+  const items=cart.reduce((s,c)=>s+c.qty,0);
+  const subtotal=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  return {items,subtotal,total:subtotal};
+}
+
+function renderCart(){
+  const itemsEl=document.getElementById('cartItems');
+  const countEl=document.getElementById('cartCount');
+  const clearBtn=document.getElementById('clearBtn');
+  const totItems=document.getElementById('totItems');
+  const totTotal=document.getElementById('totTotal');
+  const coBtn=document.getElementById('coBtn');
+  const coBtnAmt=document.getElementById('coBtnAmt');
+  if(!itemsEl)return;
+
+  const t=cartTotals();
+  countEl.textContent=t.items;
+  totItems.textContent=t.items;
+  totTotal.textContent=money(t.total);
+  coBtnAmt.textContent=money(t.total);
+
+  if(!cart.length){
+    itemsEl.innerHTML=`<div class="cart-empty"><i class="fas fa-shopping-basket"></i><p>Tap a product to add it.<br>Press <strong>/</strong> to search, <strong>F2</strong> to checkout.</p></div>`;
+    clearBtn.style.display='none';
+    coBtn.disabled=true;
+    return;
+  }
+
+  clearBtn.style.display='inline-flex';
+  coBtn.disabled=false;
+
+  itemsEl.innerHTML=cart.map(c=>`
+    <div class="ci">
+      <div class="ci-img">${c.img?`<img src="${esc(c.img)}" onerror="this.parentNode.innerHTML='<i class=\\'fas fa-box\\'></i>'">`:'<i class="fas fa-box"></i>'}</div>
+      <div class="ci-body">
+        <div class="ci-name">${esc(c.name)}</div>
+        <div class="ci-price">${money(c.price)} each</div>
+        <div class="ci-qty">
+          <button onclick="updateCartQty('${esc(c.productId)}',-1)"><i class="fas fa-minus"></i></button>
+          <span class="n">${c.qty}</span>
+          <button onclick="updateCartQty('${esc(c.productId)}',1)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+      <div>
+        <div class="ci-total">${money(c.price*c.qty)}</div>
+      </div>
+      <button class="ci-remove" onclick="removeFromCart('${esc(c.productId)}')" title="Remove"><i class="fas fa-times"></i></button>
+    </div>
+  `).join('');
+}
+
+/* ── CHECKOUT ── */
+window.openCheckout=()=>{
+  if(!cart.length){toast('Cart is empty','err');return}
+  const t=cartTotals();
+  coOrderType='takeaway';
+  coPayment='cash';
+  document.querySelectorAll('#coTypeChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.t==='takeaway'));
+  document.querySelectorAll('#coPayChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.m==='cash'));
+  document.getElementById('coName').value='';
+  document.getElementById('coPhone').value='';
+  document.getElementById('coCash').value='';
+  document.getElementById('coMpesaRef').value='';
+  document.getElementById('coNotes').value='';
+  document.getElementById('coCashWrap').style.display='';
+  document.getElementById('coMpesaWrap').style.display='none';
+  renderCoSummary();
+  renderQuickCash();
+  recomputeChange();
+  document.getElementById('checkoutOverlay').classList.add('on');
+  setTimeout(()=>document.getElementById('coName').focus(),100);
+};
+window.closeCheckout=()=>document.getElementById('checkoutOverlay').classList.remove('on');
+
+window.pickOrderType=t=>{
+  coOrderType=t;
+  document.querySelectorAll('#coTypeChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.t===t));
+};
+window.pickPay=m=>{
+  coPayment=m;
+  document.querySelectorAll('#coPayChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===m));
+  document.getElementById('coCashWrap').style.display=(m==='cash')?'':'none';
+  document.getElementById('coMpesaWrap').style.display=(m==='mpesa')?'':'none';
+  recomputeChange();
+};
+
+function renderCoSummary(){
+  const t=cartTotals();
+  document.getElementById('coSummary').innerHTML=`
+    <div class="row"><span class="k">Items</span><span>${t.items}</span></div>
+    <div class="row"><span class="k">Subtotal</span><span>${money(t.subtotal)}</span></div>
+    <div class="row grand"><span class="k">Total</span><span>${money(t.total)}</span></div>
+  `;
+}
+function renderQuickCash(){
+  const t=cartTotals();
+  const base=t.total;
+  const suggestions=[base,Math.ceil(base/50)*50,Math.ceil(base/100)*100,Math.ceil(base/500)*500,Math.ceil(base/1000)*1000];
+  const uniq=[...new Set(suggestions.map(n=>Math.round(n)))].filter(n=>n>=base).slice(0,5);
+  const wrap=document.getElementById('coQuickCash');if(!wrap)return;
+  wrap.innerHTML=uniq.map(n=>`<button class="cash-btn" onclick="setCash(${n})">${n.toLocaleString()}</button>`).join('');
+}
+window.setCash=n=>{
+  document.getElementById('coCash').value=n;
+  recomputeChange();
+};
+window.recomputeChange=()=>{
+  const t=cartTotals();
+  const cash=Number(document.getElementById('coCash').value)||0;
+  const el=document.getElementById('coChange');
+  if(coPayment!=='cash'){el.innerHTML='';return}
+  if(cash<=0){el.innerHTML='';return}
+  const diff=cash-t.total;
+  if(diff>=0){
+    el.innerHTML=`<div class="change-box"><span class="lbl">Change due</span><span class="val">${money(diff)}</span></div>`;
+  } else {
+    el.innerHTML=`<div class="change-box insufficient"><span class="lbl">Short by</span><span class="val">${money(-diff)}</span></div>`;
+  }
+};
+
+window.submitCheckout=async()=>{
+  if(!cart.length){toast('Cart is empty','err');return}
+  if(!hasPermission('pos') && currentRole!=='owner'){toast('You don\'t have permission to use POS','err');return}
+
+  const t=cartTotals();
+  const name=(document.getElementById('coName').value||'').trim();
+  const phone=(document.getElementById('coPhone').value||'').trim();
+  const cash=Number(document.getElementById('coCash').value)||0;
+  const mpesaRef=(document.getElementById('coMpesaRef').value||'').trim();
+  const notes=(document.getElementById('coNotes').value||'').trim();
+
+  /* payment validation */
+  let paidAmount=t.total;
+  let paymentStatus='paid';
+  if(coPayment==='cash'){
+    if(cash>0 && cash<t.total){toast('Cash received is less than total','err');return}
+    paidAmount=cash>0?t.total:t.total; /* cash always full or over */
+  } else if(coPayment==='mpesa'){
+    if(!mpesaRef){toast('Enter the M-Pesa reference','err');return}
+  }
+
+  const btn=document.getElementById('coSubmitBtn');
+  btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Processing…';
+
+  const now=Date.now();
+  const orderId='ord_'+now.toString(36)+Math.random().toString(36).slice(2,5);
+
+  /* create payment record */
+  const paymentId='pay_'+now.toString(36)+Math.random().toString(36).slice(2,5);
+  const paymentRecord={
+    id:paymentId,
+    amount:t.total,
+    method:coPayment,
+    ref:coPayment==='mpesa'?mpesaRef:'',
+    notes:'',
+    at:now,
+    by:user.uid,
+    byName:user.displayName||user.email||'Cashier'
+  };
+
+  const orderRecord={
+    orderId,
+    createdAt:now,
+    updatedAt:now,
+    currency:'KSh',
+    customerName:name||'Walk-in',
+    customerPhone:phone||'',
+    customerEmail:'',
+    customerAddress:'',
+    items:cart.map(c=>({
+      productId:c.productId,
+      name:c.name,
+      price:c.price,
+      qty:c.qty,
+      img:c.img||''
+    })),
+    subtotal:t.subtotal,
+    shipping:0,
+    total:t.total,
+    paymentMethod:coPayment,
+    paymentStatus:'paid',
+    orderType:coOrderType,
+    notes,
+    status:'confirmed',
+    source:'pos',
+    createdBy:user.uid,
+    createdByName:user.displayName||user.email||'Cashier',
+    payments:[paymentRecord]
+  };
+
+  try{
+    await db.ref('brandinn_orders/'+currentSlug+'/'+orderId).set(orderRecord);
+
+    /* decrement stock if tracked */
+    await decrementStock(cart);
+
+    lastOrder=orderRecord;
+    closeCheckout();
+    showReceipt(orderRecord,paymentRecord,cash);
+  }catch(err){
+    console.error('[POS] save error:',err);
+    toast('Failed: '+(err.message||'unknown'),'err');
+  }finally{
+    btn.disabled=false;btn.innerHTML='<i class="fas fa-check"></i> Complete sale';
+  }
+};
+
+async function decrementStock(cartItems){
+  const ownerUid=currentBusiness&&currentBusiness.uid;
+  if(!ownerUid)return;
+  try{
+    const ref=db.ref('brandinn_users/'+ownerUid+'/pageData/products');
+    const snap=await ref.once('value');
+    const raw=snap.val()||[];
+    const list=Array.isArray(raw)?raw:Object.values(raw).filter(Boolean);
+    const byId=Object.fromEntries(list.map(p=>[p.id,p]));
+    let changed=false;
+    cartItems.forEach(c=>{
+      const p=byId[c.productId];
+      if(!p)return;
+      if(p.stock==null||p.stock==='')return;
+      const cur=Number(p.stock)||0;
+      const newStock=Math.max(0,cur-c.qty);
+      p.stock=newStock;
+      p.updatedAt=Date.now();
+      changed=true;
+    });
+    if(changed)await ref.set(list);
+  }catch(e){console.warn('[POS] stock update failed:',e)}
+}
+
+/* ── RECEIPT ── */
+function showReceipt(order,payment,cashGiven){
+  const data={
+    order,
+    payment,
+    cashGiven,
+    change:cashGiven?Math.max(0,cashGiven-order.total):0,
+    bizName:currentBusiness.name||currentBusiness.slug||'Business',
+    bizPhone:currentBusiness.phone||'',
+    bizAddress:currentBusiness.address||''
+  };
+  lastReceiptData=data;
+  document.getElementById('receiptPreview').innerHTML=buildReceiptHTML(data);
+  document.getElementById('receiptOverlay').classList.add('on');
+}
+window.closeReceipt=()=>{
+  document.getElementById('receiptOverlay').classList.remove('on');
+  /* new sale */
+  cart=[];
+  lastOrder=null;
+  lastReceiptData=null;
+  renderCart();
+  document.getElementById('searchInput')?.focus();
+};
+
+function buildReceiptHTML(data){
+  const {order,payment,cashGiven,change}=data;
+  const items=order.items||[];
+  return `
+    <div class="rp-head">
+      <div class="nm">${esc(data.bizName)}</div>
+      ${data.bizPhone?`<div class="sub">${esc(data.bizPhone)}</div>`:''}
+      ${data.bizAddress?`<div class="sub">${esc(data.bizAddress)}</div>`:''}
+    </div>
+    <div class="rp-row"><span>Order</span><span>${esc(shortRef(order.orderId))}</span></div>
+    <div class="rp-row"><span>Date</span><span>${esc(fmtDateTime(order.createdAt))}</span></div>
+    <div class="rp-row"><span>Type</span><span>${esc((order.orderType||'').replace(/_/g,' '))}</span></div>
+    ${order.customerName && order.customerName!=='Walk-in'?`<div class="rp-row"><span>Customer</span><span>${esc(order.customerName)}</span></div>`:''}
+    ${order.customerPhone?`<div class="rp-row"><span>Phone</span><span>${esc(order.customerPhone)}</span></div>`:''}
+    <div class="rp-row head"><span>Item</span><span>Qty</span><span>Amount</span></div>
+    ${items.map(i=>`
+      <div class="rp-row rp-item">
+        <span>${esc(i.name)}</span>
+        <span class="qty">×${i.qty}</span>
+        <span>${money(toKES(i.price)*i.qty).replace('KES ','')}</span>
+      </div>
+    `).join('')}
+    <div class="rp-total-row"><span>Total</span><span>${money(order.total).replace('KES ','')}</span></div>
+    <div class="rp-row"><span>Method</span><span>${esc((payment.method||'').toUpperCase())}${payment.ref?' · '+esc(payment.ref):''}</span></div>
+    ${cashGiven?`<div class="rp-row"><span>Cash</span><span>${money(cashGiven).replace('KES ','')}</span></div>`:''}
+    ${change?`<div class="rp-row"><span>Change</span><span>${money(change).replace('KES ','')}</span></div>`:''}
+    <div class="rp-foot">
+      Thank you for your business!<br>
+      Powered by BrandInn Suite
+    </div>
+  `;
+}
+
+window.printReceipt=()=>{
+  if(!lastReceiptData)return;
+  const w=window.open('','_blank','width=420,height=600');
+  if(!w){toast('Allow pop-ups to print','err');return}
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Receipt</title>
+  <style>
+  body{font-family:'SF Mono',Menlo,monospace;font-size:12px;line-height:1.6;color:#0f0f1e;padding:14px;max-width:320px;margin:0 auto}
+  .rp-head{text-align:center;border-bottom:1px dashed #ccc;padding-bottom:8px;margin-bottom:8px}
+  .rp-head .nm{font-weight:700;font-size:14px}
+  .rp-head .sub{font-size:11px;color:#666;margin-top:2px}
+  .rp-row{display:flex;justify-content:space-between;gap:6px;padding:2px 0}
+  .rp-row.head{font-weight:700;border-bottom:1px dashed #ccc;padding-bottom:4px;margin-bottom:4px}
+  .rp-item{display:grid;grid-template-columns:1fr auto auto;gap:6px}
+  .rp-item .qty{color:#666;font-size:11px}
+  .rp-total-row{display:flex;justify-content:space-between;padding-top:6px;margin-top:6px;border-top:1px dashed #ccc;font-weight:700;font-size:14px}
+  .rp-foot{text-align:center;padding-top:8px;margin-top:6px;border-top:1px dashed #ccc;font-size:10px;color:#666}
+  </style></head><body>
+  ${buildReceiptHTML(lastReceiptData)}
+  <script>setTimeout(()=>window.print(),200)<\/script>
+  </body></html>`);
+  w.document.close();
+};
+
+window.downloadReceiptPDF=async()=>{
+  if(!lastReceiptData)return;
+  try{
+    await ensureJsPDF();
+    await ensureHtml2Canvas();
+    const {jsPDF}=window.jspdf;
+    const host=document.createElement('div');
+    host.style.cssText='position:fixed;left:-99999px;top:0;width:320px;background:#fff;padding:14px;font-family:"SF Mono",Menlo,monospace;font-size:12px;color:#0f0f1e;line-height:1.6';
+    host.innerHTML=`<style>
+      .rp-head{text-align:center;border-bottom:1px dashed #ccc;padding-bottom:8px;margin-bottom:8px}
+      .rp-head .nm{font-weight:700;font-size:14px}
+      .rp-head .sub{font-size:11px;color:#666;margin-top:2px}
+      .rp-row{display:flex;justify-content:space-between;gap:6px;padding:2px 0}
+      .rp-row.head{font-weight:700;border-bottom:1px dashed #ccc;padding-bottom:4px;margin-bottom:4px}
+      .rp-item{display:grid;grid-template-columns:1fr auto auto;gap:6px}
+      .rp-item .qty{color:#666;font-size:11px}
+      .rp-total-row{display:flex;justify-content:space-between;padding-top:6px;margin-top:6px;border-top:1px dashed #ccc;font-weight:700;font-size:14px}
+      .rp-foot{text-align:center;padding-top:8px;margin-top:6px;border-top:1px dashed #ccc;font-size:10px;color:#666}
+    </style>${buildReceiptHTML(lastReceiptData)}`;
+    document.body.appendChild(host);
+    const canvas=await html2canvas(host,{scale:3,backgroundColor:'#ffffff',logging:false});
+    host.remove();
+    const imgData=canvas.toDataURL('image/jpeg',0.95);
+    const pdfW=80; // mm
+    const pdfH=pdfW*(canvas.height/canvas.width);
+    const pdf=new jsPDF({unit:'mm',format:[pdfW,pdfH],orientation:'portrait'});
+    pdf.addImage(imgData,'JPEG',0,0,pdfW,pdfH);
+    pdf.save(`Receipt-${shortRef(lastReceiptData.order.orderId)}-${new Date().toISOString().slice(0,10)}.pdf`);
+    toast('Receipt PDF downloaded','suc');
+  }catch(e){console.error(e);toast('PDF failed','err')}
+};
+
+window.downloadReceiptCSV=()=>{
+  if(!lastReceiptData)return;
+  const {order,payment,cashGiven,change}=lastReceiptData;
+  const escCSV=s=>{const str=String(s==null?'':s).replace(/"/g,'""');return /[",\n]/.test(str)?`"${str}"`:str};
+  const rows=[
+    ['Business',lastReceiptData.bizName],
+    ['Order',shortRef(order.orderId)],
+    ['Date',fmtDateTime(order.createdAt)],
+    ['Type',order.orderType||''],
+    ['Customer',order.customerName||'Walk-in'],
+    ['Phone',order.customerPhone||''],
+    [],
+    ['Item','Qty','Unit Price','Amount']
+  ];
+  (order.items||[]).forEach(i=>rows.push([i.name,i.qty,toKES(i.price),toKES(i.price)*i.qty]));
+  rows.push([]);
+  rows.push(['Total','','',toKES(order.total)]);
+  rows.push(['Method','','',payment.method||'']);
+  if(payment.ref)rows.push(['Reference','','',payment.ref]);
+  if(cashGiven)rows.push(['Cash received','','',cashGiven]);
+  if(change)rows.push(['Change','','',change]);
+  const csv=rows.map(r=>r.map(escCSV).join(',')).join('\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`Receipt-${shortRef(order.orderId)}-${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast('Receipt CSV downloaded','suc');
+};
+
+/* lazy load libs */
+async function ensureJsPDF(){
+  if(window.jspdf&&window.jspdf.jsPDF)return window.jspdf.jsPDF;
+  await new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    s.onload=resolve;s.onerror=reject;
+    document.head.appendChild(s);
+  });
+  return window.jspdf.jsPDF;
+}
+async function ensureHtml2Canvas(){
+  if(window.html2canvas)return window.html2canvas;
+  await new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    s.onload=resolve;s.onerror=reject;
+    document.head.appendChild(s);
+  });
+  return window.html2canvas;
+}
+
+window.addEventListener('beforeunload',detachAll);
+</script>
+</body>
+</html>
