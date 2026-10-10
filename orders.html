@@ -183,6 +183,14 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .toolbar select{padding:.6rem 2.2rem .6rem .9rem;border:1px solid var(--bl);border-radius:8px;font-size:.82rem;font-family:inherit;background:var(--p-025);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b7aa8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;cursor:pointer;color:var(--t1);outline:none;transition:all .2s}
 .toolbar select:focus{background:#fff;border-color:var(--p-400);box-shadow:0 0 0 3px rgba(124,58,237,.1)}
 
+/* QUICK TABS */
+.qtabs{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap}
+.qtab{padding:.5rem 1rem;border:1px solid var(--bl);border-radius:8px;background:#fff;font-size:.76rem;font-family:'Satoshi',sans-serif;font-weight:700;color:var(--t2);cursor:pointer;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:.45rem}
+.qtab:hover{border-color:var(--p-400);color:var(--p-700);background:var(--p-025)}
+.qtab.on{background:var(--p-600);border-color:var(--p-600);color:#fff}
+.qtab .cnt{font-size:.6rem;padding:.1rem .4rem;border-radius:100px;background:rgba(0,0,0,.08);font-weight:800}
+.qtab.on .cnt{background:rgba(255,255,255,.25)}
+
 /* STATUS TABS */
 .status-tabs{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap}
 .stab{padding:.5rem 1rem;border:1px solid var(--bl);border-radius:8px;background:#fff;font-size:.76rem;font-family:'Satoshi',sans-serif;font-weight:700;color:var(--t2);cursor:pointer;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:.45rem}
@@ -291,6 +299,22 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .fg input:focus,.fg textarea:focus,.fg select:focus{background:#fff;border-color:var(--p-400);box-shadow:0 0 0 3px rgba(124,58,237,.1)}
 .fg .hint{font-size:.68rem;color:var(--t3);margin-top:.35rem}
 
+/* CHIPS — used in both modals */
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{padding:.5rem 1rem;border:1px solid var(--bl);border-radius:8px;background:#fff;font-size:.78rem;font-family:'Satoshi',sans-serif;font-weight:700;color:var(--t2);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.4rem}
+.chip:hover{border-color:var(--p-400);color:var(--p-700);background:var(--p-025)}
+.chip.on{background:var(--p-600);border-color:var(--p-600);color:#fff}
+
+/* REPORT RANGE CHIPS — more compact */
+#repRangeChips .chip{flex:0 1 auto;min-width:0;padding:.5rem .9rem;font-size:.74rem}
+#repCustomRange{margin-bottom:1rem}
+
+/* REPORT SECTIONS — inline blocks inside the fulfilment modal */
+.rep-section{background:var(--p-025);border-radius:10px;padding:.85rem 1rem;border:1px solid var(--bl)}
+.rep-check{display:flex;align-items:center;gap:.7rem;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--p-800);text-transform:none;letter-spacing:0;margin:0;padding:.4rem 0}
+.rep-check input{width:16px;height:16px;accent-color:var(--p-600);flex-shrink:0;margin:0;cursor:pointer}
+
+/* PICKER (New Order) */
 .picker{display:grid;grid-template-columns:1.1fr 1fr;gap:1.2rem}
 @media(max-width:700px){.picker{grid-template-columns:1fr}}
 .prod-list{max-height:400px;overflow-y:auto;border:1px solid var(--bl);border-radius:12px;padding:.5rem}
@@ -330,13 +354,6 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 .ct-row.grand{padding-top:.5rem;margin-top:.4rem;border-top:1px solid var(--bl);font-family:'Clash Display',sans-serif;font-weight:800;font-size:1.05rem;color:var(--p-800)}
 .ct-row .k{color:var(--t3)}
 .ct-row.grand .k{color:var(--p-800)}
-
-.chips{display:flex;gap:.4rem;flex-wrap:wrap}
-.chip{padding:.5rem 1rem;border:1px solid var(--bl);border-radius:8px;background:#fff;font-size:.78rem;font-family:'Satoshi',sans-serif;font-weight:700;color:var(--t2);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.4rem}
-.chip:hover{border-color:var(--p-400);color:var(--p-700);background:var(--p-025)}
-.chip.on{background:var(--p-600);border-color:var(--p-600);color:#fff}
-#repRangeChips .chip{flex:0 1 auto;min-width:0;padding:.5rem .9rem;font-size:.74rem}
-#repCustomRange{margin-bottom:1rem}
 
 /* TOAST */
 #toasts{position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:.5rem;pointer-events:none}
@@ -632,29 +649,29 @@ body.sb-collapsed main{margin-left:var(--S-c)}
 
       <div class="fg">
         <label>What to include</label>
-        <div style="display:flex;flex-direction:column;gap:.5rem;background:var(--p-025);border-radius:10px;padding:.85rem 1rem;border:1px solid var(--bl)">
-          <label style="display:flex;align-items:center;gap:.7rem;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--p-800);text-transform:none;letter-spacing:0;margin:0">
-            <input type="checkbox" id="repCover" checked style="width:16px;height:16px;accent-color:var(--p-600)">
+        <div class="rep-section" style="display:flex;flex-direction:column;gap:.2rem">
+          <label class="rep-check">
+            <input type="checkbox" id="repCover" checked>
             Cover page with summary statistics
           </label>
-          <label style="display:flex;align-items:center;gap:.7rem;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--p-800);text-transform:none;letter-spacing:0;margin:0">
-            <input type="checkbox" id="repFullOrder" checked style="width:16px;height:16px;accent-color:var(--p-600)">
+          <label class="rep-check">
+            <input type="checkbox" id="repFullOrder" checked>
             Full order page per order (customer, items, payment, delivery)
           </label>
-          <label style="display:flex;align-items:center;gap:.7rem;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--p-800);text-transform:none;letter-spacing:0;margin:0">
-            <input type="checkbox" id="repCompactTable" style="width:16px;height:16px;accent-color:var(--p-600)">
+          <label class="rep-check">
+            <input type="checkbox" id="repCompactTable">
             Compact summary table (for quick reference)
           </label>
-          <label style="display:flex;align-items:center;gap:.7rem;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--p-800);text-transform:none;letter-spacing:0;margin:0">
-            <input type="checkbox" id="repSignatures" checked style="width:16px;height:16px;accent-color:var(--p-600)">
+          <label class="rep-check">
+            <input type="checkbox" id="repSignatures" checked>
             Delivery signature area (per order)
           </label>
         </div>
       </div>
 
-      <div style="background:var(--p-025);border-radius:10px;padding:.85rem 1rem;font-size:.75rem;color:var(--t2);line-height:1.6">
-        <strong style="color:var(--p-800)" id="repPreviewCount">0 orders</strong> will be included.
-        Estimated <strong style="color:var(--p-800)" id="repPreviewPages">0 pages</strong>.
+      <div class="rep-section" style="font-size:.75rem;color:var(--t2);line-height:1.6">
+        <strong style="color:var(--brand-d);color:var(--p-700)" id="repPreviewCount">0 orders</strong> will be included.
+        Estimated <strong style="color:var(--p-700)" id="repPreviewPages">0 pages</strong>.
       </div>
     </div>
     <div class="mf">
@@ -683,7 +700,6 @@ const ROLES={
 
 const STATUSES=['pending','confirmed','shipped','fulfilled','cancelled'];
 
-/* STATE */
 let user=null;
 let accessList=[];
 let pendingInvites=[];
@@ -703,7 +719,6 @@ let selectedOrderType='takeaway';
 let selectedPayment='mpesa';
 let repRange='all';
 
-/* HELPERS */
 const toKES=v=>{if(v==null)return 0;if(typeof v==='number')return isFinite(v)?v:0;const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
 const esc=t=>{if(t==null)return'';const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
 const ago=ts=>{if(!ts)return'';const s=Math.floor((Date.now()-new Date(ts).getTime())/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';const d=Math.floor(h/24);if(d<7)return d+'d ago';return Math.floor(d/7)+'w ago'};
@@ -731,7 +746,6 @@ function orderStatus(o){
   return s;
 }
 
-/* SIDEBAR */
 const SB_KEY='brandinn_sb_collapsed';
 function initSidebar(){
   const collapsed=localStorage.getItem(SB_KEY)==='1';
@@ -943,7 +957,6 @@ function renderPendingInvitesBadge(){
   if(bubble){if(pendingInvites.length){bubble.style.display='flex';bubble.textContent=pendingInvites.length}else bubble.style.display='none'}
 }
 
-/* PAGE */
 function renderPage(){
   const ct=document.getElementById('content');
   const canCreate=hasPermission('orders.create');
@@ -1027,7 +1040,6 @@ function renderStatusTabs(){
 }
 window.setStatusFilter=s=>{filter.status=s;renderStatusTabs();renderOrders()};
 
-/* ORDER LISTENER */
 function attachOrders(slug){
   detachOrders();
   if(!slug)return;
@@ -1085,7 +1097,6 @@ function detachProducts(){
 }
 function detach(){detachOrders();detachProducts()}
 
-/* FILTER */
 function onFilter(){
   filter.q=(document.getElementById('fSearch').value||'').toLowerCase().trim();
   filter.source=document.getElementById('fSource').value||'all';
@@ -1177,7 +1188,6 @@ function updateQuickCounts(){
   const qcToday=document.getElementById('qcToday');if(qcToday)qcToday.textContent=today;
 }
 
-/* DRAWER */
 window.openDrawer=id=>{
   const o=orders.find(x=>x.orderId===id);if(!o)return;
   openOrderId=id;
@@ -1273,7 +1283,6 @@ window.updateOrderStatus=async(id,status)=>{
   }catch(err){console.error(err);toast('Update failed: '+(err.message||'unknown'),'err')}
 };
 
-/* NEW ORDER */
 window.openNewOrder=()=>{
   if(!hasPermission('orders.create')){toast('You don\'t have permission to create orders','err');return}
   cart=[];
@@ -1516,7 +1525,6 @@ window.runReportExport=async()=>{
     const PAGE_H=doc.internal.pageSize.getHeight();
     const M=42;
 
-    /* ── COVER PAGE ── */
     if(includeCover){
       doc.setFillColor(91,33,182);
       doc.rect(0,0,PAGE_W,140,'F');
@@ -1616,7 +1624,6 @@ window.runReportExport=async()=>{
       noteLines.forEach((l,i)=>doc.text(l,M+14,y+22+i*13));
     }
 
-    /* ── COMPACT TABLE ── */
     if(includeTable){
       doc.addPage();
       let y=60;
@@ -1668,7 +1675,6 @@ window.runReportExport=async()=>{
       });
     }
 
-    /* ── FULL ORDER PAGES ── */
     if(includeFull){
       list.forEach((o,idx)=>{
         doc.addPage();
@@ -1676,7 +1682,6 @@ window.runReportExport=async()=>{
       });
     }
 
-    /* ── FOOTERS ── */
     const pageCount=doc.internal.getNumberOfPages();
     for(let i=1;i<=pageCount;i++){
       doc.setPage(i);
@@ -1704,7 +1709,6 @@ window.runReportExport=async()=>{
   }
 };
 
-/* ── DRAW ONE ORDER PAGE ── */
 function drawOrderPage(doc,o,index,total,includeSignatures){
   const PAGE_W=doc.internal.pageSize.getWidth();
   const PAGE_H=doc.internal.pageSize.getHeight();
@@ -1712,7 +1716,6 @@ function drawOrderPage(doc,o,index,total,includeSignatures){
   const innerW=PAGE_W-M*2;
   let y=M;
 
-  /* Top bar */
   doc.setFillColor(91,33,182);
   doc.rect(0,0,PAGE_W,72,'F');
   doc.setTextColor(255,255,255);
@@ -1735,7 +1738,6 @@ function drawOrderPage(doc,o,index,total,includeSignatures){
 
   y=100;
 
-  /* Meta strip */
   doc.setFont('helvetica','normal');
   doc.setFontSize(8);
   doc.setTextColor(140,130,170);
@@ -1753,7 +1755,6 @@ function drawOrderPage(doc,o,index,total,includeSignatures){
   doc.text((o.source||'web').toUpperCase(),M+340,y+14);
   y+=34;
 
-  /* Customer + Delivery blocks */
   const colW=(innerW-12)/2;
   doc.setFillColor(245,243,255);
   doc.roundedRect(M,y,colW,110,8,8,'F');
@@ -1791,7 +1792,6 @@ function drawOrderPage(doc,o,index,total,includeSignatures){
   if(o.customerPhone)doc.text('Phone: '+o.customerPhone,M+colW+24,ay+4);
   y+=130;
 
-  /* ITEMS */
   doc.setFont('helvetica','bold');
   doc.setFontSize(9);
   doc.setTextColor(140,120,200);
@@ -1826,7 +1826,6 @@ function drawOrderPage(doc,o,index,total,includeSignatures){
   });
   y=doc.lastAutoTable.finalY+14;
 
-  /* TOTALS */
   const totalBoxW=220;
   const totalBoxX=PAGE_W-M-totalBoxW;
   const subtotal=toKES(o.subtotal!=null?o.subtotal:o.total);
@@ -1838,17 +1837,6 @@ function drawOrderPage(doc,o,index,total,includeSignatures){
 
   doc.setFillColor(250,248,255);
   doc.roundedRect(totalBoxX,y,totalBoxW,100,8,8,'F');
-
-  const tRow=(label,val,bold)=>{
-    doc.setFont('helvetica',bold?'bold':'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(bold?30:90,bold?20:80,bold?60:120);
-    doc.text(label,totalBoxX+14,y+22);
-    doc.setFont('helvetica','bold');
-    doc.setTextColor(30,20,60);
-    doc.text(val,totalBoxX+totalBoxW-14,y+22,{align:'right'});
-    y+=20;
-  };
 
   let ty=y;
   doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90,80,120);
@@ -1877,7 +1865,6 @@ function drawOrderPage(doc,o,index,total,includeSignatures){
     doc.setTextColor(4,120,87);doc.text('Fully paid',totalBoxX+14,ty+6);
   }
 
-  /* PAYMENT HISTORY — left column, under items */
   let py=doc.lastAutoTable.finalY+20;
   doc.setFont('helvetica','bold');
   doc.setFontSize(9);
@@ -1910,7 +1897,6 @@ function drawOrderPage(doc,o,index,total,includeSignatures){
     doc.text('No payments recorded yet.',M+4,py+6);
   }
 
-  /* NOTES */
   const noteY=(doc.lastAutoTable&&doc.lastAutoTable.finalY?doc.lastAutoTable.finalY:py)+20;
   if(o.notes){
     doc.setFont('helvetica','bold');
@@ -1924,16 +1910,13 @@ function drawOrderPage(doc,o,index,total,includeSignatures){
     lines.slice(0,4).forEach((l,i)=>doc.text(l,M,noteY+16+i*12));
   }
 
-  /* SIGNATURES */
   if(includeSignatures){
     const sigY=PAGE_H-140;
     doc.setDrawColor(200,190,220);
     doc.setLineWidth(.6);
-
     const sigW=(innerW-40)/2;
     doc.line(M,sigY,M+sigW,sigY);
     doc.line(M+sigW+40,sigY,M+sigW+40+sigW,sigY);
-
     doc.setFont('helvetica','normal');
     doc.setFontSize(8);
     doc.setTextColor(120,110,160);
@@ -1945,7 +1928,6 @@ function drawOrderPage(doc,o,index,total,includeSignatures){
   }
 }
 
-/* EXPORT CSV */
 window.exportCSV=()=>{
   const list=filteredOrders();
   if(!list.length){toast('No orders to export','err');return}
@@ -1964,7 +1946,6 @@ window.exportCSV=()=>{
   toast('Exported '+list.length+' orders','suc');
 };
 
-/* Recompute preview when modal options change */
 document.addEventListener('change',e=>{
   if(!document.getElementById('reportOverlay')?.classList.contains('on'))return;
   if(['repStatus','repFrom','repTo','repCover','repFullOrder','repCompactTable','repSignatures'].includes(e.target.id)){
