@@ -487,17 +487,25 @@ auth.onAuthStateChanged(async u=>{
 });
 
 async function gate(){
-  const [adminSnap,permSnap]=await Promise.all([
+  const [adminSnap, pickUpSnap, brandInnSnap] = await Promise.all([
     db.ref('admins/'+user.uid).once('value').catch(()=>null),
-    db.ref('workspacePermissions/'+user.uid+'/pick-up').once('value').catch(()=>null)
+    db.ref('workspacePermissions/'+user.uid+'/pick-up').once('value').catch(()=>null),
+    db.ref('workspacePermissions/'+user.uid+'/brandinn').once('value').catch(()=>null)
   ]);
-  isAdmin=adminSnap&&adminSnap.val()===true;
-  canPickup=permSnap&&permSnap.val()===true;
-  if(!isAdmin && !canPickup){
+  
+  isAdmin = adminSnap && adminSnap.val() === true;
+  
+  // Allow access if they are admin, have pick-up permission, OR have brandinn permission
+  canPickup = isAdmin || 
+              (pickUpSnap && pickUpSnap.val() === true) || 
+              (brandInnSnap && brandInnSnap.val() === true);
+
+  if(!canPickup){
     document.getElementById('loading').style.display='none';
-    showBlocked('No access','Fulfilment is restricted','You need the <code>pick-up</code> workspace permission to access this page.');
+    showBlocked('No access','Fulfilment is restricted','You need the <code>pick-up</code> or <code>brandinn</code> workspace permission to access this page.');
     return;
   }
+  
   document.getElementById('loading').style.display='none';
   document.getElementById('content').style.display='block';
   attachAssistants();
