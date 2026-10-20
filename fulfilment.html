@@ -31,6 +31,7 @@
 }
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
 body{font-family:'General Sans',sans-serif;background:#faf8ff;color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 #app{display:none;min-height:100vh}#app.on{display:block}
 
@@ -202,7 +203,6 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.5rem) var(--pad-x) 4rem;min-
 .calc-box .row{display:flex;justify-content:space-between;padding:.2rem 0;color:var(--t2)}
 .calc-box .row.grand{border-top:1px solid var(--bl);margin-top:.4rem;padding-top:.5rem;font-family:'Clash Display',sans-serif;font-weight:800;font-size:1rem;color:var(--p-800)}
 
-/* TOASTS */
 #toasts{position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:.5rem;pointer-events:none}
 .tst{background:#fff;border-radius:10px;padding:.75rem 1rem;box-shadow:var(--shl);display:flex;align-items:center;gap:.6rem;font-size:.78rem;font-family:'Satoshi',sans-serif;font-weight:500;max-width:380px;border:1px solid var(--bl);animation:up .25s ease;pointer-events:auto}
 .tst.suc{border-left:3px solid var(--suc)}.tst.suc i{color:var(--suc)}
@@ -220,7 +220,6 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.5rem) var(--pad-x) 4rem;min-
 .blocked p{color:var(--t3);font-size:.88rem;margin-bottom:1.3rem;line-height:1.6}
 
 .skel{background:linear-gradient(90deg,#f0eafc 0%,#f8f4ff 50%,#f0eafc 100%);background-size:400px 100%;animation:shimmer 1.4s infinite linear;border-radius:6px}
-@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
 .skel-card{height:110px;margin-bottom:.6rem}
 
 @media(max-width:1200px){.board{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(3,1fr)}}
@@ -333,7 +332,6 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.5rem) var(--pad-x) 4rem;min-
   </main>
 </div>
 
-<!-- DRAWER -->
 <div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
 <div class="drawer" id="drawer">
   <div class="dh">
@@ -344,7 +342,6 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.5rem) var(--pad-x) 4rem;min-
   <div class="df" id="drawerFooter"></div>
 </div>
 
-<!-- NEW DELIVERY MODAL -->
 <div class="overlay" id="newOverlay">
   <div class="modal">
     <div class="mh">
@@ -434,9 +431,6 @@ main{margin-left:var(--S);padding:calc(var(--H) + 1.5rem) var(--pad-x) 4rem;min-
 </div>
 
 <script>
-/* ============================================================
-   FIREBASE
-   ============================================================ */
 const firebaseConfig={apiKey:"AIzaSyC7kppUyHUaPzeLBV62NEZWuHiuz1Kz0mA",authDomain:"mugera-e51cc.firebaseapp.com",databaseURL:"https://mugera-e51cc-default-rtdb.europe-west1.firebasedatabase.app",projectId:"mugera-e51cc"};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
@@ -482,7 +476,6 @@ function statusOf(d){
   return'scheduled';
 }
 
-/* ---------- AUTH ---------- */
 auth.onAuthStateChanged(async u=>{
   if(!u){location.replace('/');return}
   user=u;
@@ -517,7 +510,6 @@ function showBlocked(icon,title,msg){
   el.innerHTML=`<div class="blocked"><i class="fas ${icon==='No access'?'fa-lock big dan':'fa-exclamation-triangle big dan'}"></i><h2>${esc(title)}</h2><p>${msg}</p><a href="/dashboard.html" class="b b-pr"><i class="fas fa-home"></i> Dashboard</a></div>`;
 }
 
-/* ---------- LISTENERS ---------- */
 function attachAssistants(){
   assistantsRef=db.ref('delivery_assistants');
   assistantsRef.on('value',snap=>{
@@ -559,10 +551,22 @@ function attachOrders(){
     flat.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
     linkedOrders=flat.slice(0,60);
     renderOrderOptions();
+    /* auto-open from deep link ?order=slug|id */
+    const pre=new URLSearchParams(location.search).get('order');
+    if(pre){
+      const [slug,id]=pre.split('|');
+      const match=linkedOrders.find(x=>x.slug===slug&&x.id===id);
+      if(match){
+        setTimeout(()=>{
+          openNewDelivery();
+          const radio=document.querySelector(`input[name="linkOrder"][value="${slug}|${id}"]`);
+          if(radio){radio.checked=true;pickLinkedOrder(slug+'|'+id);}
+        },300);
+      }
+    }
   }).catch(()=>{});
 }
 
-/* ---------- STATS ---------- */
 function updateStats(){
   const c={scheduled:0,assigned:0,'out-for-delivery':0,delivered:0,cancelled:0};
   deliveries.forEach(d=>{const s=statusOf(d);if(c[s]!=null)c[s]++});
@@ -586,7 +590,6 @@ function renderDriverOptions(){
   sel.value=cur||'all';
 }
 
-/* ---------- BOARD ---------- */
 function setQuick(q){filter.quick=q;document.querySelectorAll('.qtab').forEach(el=>el.classList.toggle('on',el.dataset.q===q));renderBoard()}
 
 function filtered(){
@@ -646,7 +649,6 @@ function renderBoard(){
   }).join('');
 }
 
-/* ---------- DRAWER ---------- */
 window.openDrawer=id=>{
   const d=deliveries.find(x=>x.id===id);if(!d)return;
   openId=id;
@@ -753,7 +755,6 @@ function drawerFooter(d){
   `;
 }
 
-/* ---------- ACTIONS ---------- */
 window.updateStatus=async(id,status)=>{
   try{
     const d=deliveries.find(x=>x.id===id);
@@ -784,7 +785,6 @@ window.assignDriver=async(id,driverUid)=>{
     await db.ref('pickup_deliveries/'+id).update(updates);
     await db.ref('pickup_deliveries/'+id+'/statusHistory').push({status:'assigned',note:'Assigned to '+(a.name||a.email),timestamp:Date.now()});
     toast('Assigned to '+(a.name||a.email),'suc');
-    /* optional admin-only mirror into assistant_tasks */
     if(isAdmin){
       try{
         if(d.assignedTo && d.assignedTo!==driverUid){
@@ -829,7 +829,6 @@ window.cancelDelivery=async id=>{
   }catch(e){console.error(e);toast('Failed: '+(e.message||'unknown'),'err')}
 };
 
-/* ---------- NEW DELIVERY ---------- */
 window.openNewDelivery=()=>{
   selectedSvc='instant';linkedOrderId=null;
   document.querySelectorAll('#svcChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.s==='instant'));
@@ -927,7 +926,7 @@ window.saveDelivery=async()=>{
       pickup,delivery,
       package:{type:document.getElementById('nvPkgType').value,weight,instructions:document.getElementById('nvPkgNotes').value.trim()},
       serviceType:selectedSvc,fare,
-      status:selectedSvc==='scheduled'?'scheduled':'scheduled',
+      status:'scheduled',
       updatedAt:now,updatedBy:user.uid,updatedByName:user.displayName||user.email||'User'
     };
     if(linkedOrderId){record.linkedOrderId=linkedOrderId.id;record.linkedSlug=linkedOrderId.slug}
@@ -939,16 +938,15 @@ window.saveDelivery=async()=>{
   finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-check"></i> Create delivery'}
 };
 
-/* ---------- CSV ---------- */
 window.exportCSV=()=>{
   const list=filtered();
   if(!list.length){toast('No deliveries to export','err');return}
-  const rows=[['ID','Created','Customer','Phone','Pickup','Delivery','Package','Weight','Fare','Status','Driver']];
+  const rows=[['ID','Created','Customer','Phone','Pickup','Delivery','Package','Weight','Fare','Status','Driver','Linked Order']];
   list.forEach(d=>{
     rows.push([
       d.id,new Date(d.createdAt||0).toISOString(),d.customerName||'',d.customerPhone||'',
       d.pickup?.address||'',d.delivery?.address||'',d.package?.type||'',d.package?.weight||'',
-      d.fare?.total||0,statusOf(d),d.assignedName||d.assistant?.name||''
+      d.fare?.total||0,statusOf(d),d.assignedName||d.assistant?.name||'',d.linkedOrderId||''
     ]);
   });
   const csv=rows.map(r=>r.map(v=>{const s=String(v).replace(/"/g,'""');return /[",\n]/.test(s)?`"${s}"`:s}).join(',')).join('\n');
