@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5b21b6">
+<title>Fulfilment — BrandInn Suite</title>
+<link rel="icon" href="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@400;500;600;700;800;900&family=General+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --p-900:#2e1065;--p-800:#3b0764;--p-700:#4c1d95;--p-600:#5b21b6;--p-500:#6d28d9;
+  --p-400:#7c3aed;--p-300:#8b5cf6;--p-100:#c084fc;--p-050:#ede9fe;--p-025:#f5f3ff;
+  --t1:#2e1065;--t2:#5b4a7a;--t3:#8b7aa8;--bl:rgba(124,58,237,.14);
+  --suc:#10b981;--suc-d:#047857;--suc-l:#d1fae5;
+  --warn:#f59e0b;--warn-l:#fef3c7;--warn-d:#a16207;
+  --dan:#ef4444;--dan-l:#fee2e2;--dan-d:#b91c1c;
+  --blue:#2563eb;--blue-l:#dbeafe;--blue-d:#1d4ed8;
+  --grad:linear-gradient(135deg,#5b21b6,#7c3aed 50%,#a855f7);
+  --sh:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.03);
+  --shm:0 4px 16px rgba(91,33,182,.06);
+  --shl:0 12px 40px rgba(46,16,101,.15);
+  --H:64px;--S:248px;--S-c:72px;
+  --pad-x:clamp(1.25rem,2.5vw,2.5rem);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+body{font-family:'General Sans',sans-serif;background:#faf8ff;color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#app{display:none;min-height:100vh}#app.on{display:block}
+
+aside{position:fixed;top:var(--H);left:0;bottom:0;width:var(--S);background:#fff;border-right:1px solid var(--bl);padding:1.1rem .8rem 1.5rem;overflow-y:auto;z-index:80}
+aside.collapsed{width:var(--S-c)}
+.sec{margin-bottom:1.2rem}
+.sec-head{padding:0 .7rem;margin-bottom:.5rem}
+.lbl{font-size:.58rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1.3px;font-family:'Satoshi',sans-serif}
+.sl{display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem;border-radius:9px;text-decoration:none;color:var(--t2);font-family:'Satoshi',sans-serif;font-size:.82rem;font-weight:600;margin-bottom:2px;white-space:nowrap}
+.sl i{font-size:.88rem;width:20px;text-align:center;color:var(--t3)}
+.sl:hover{background:var(--p-025);color:var(--p-700)}
+.sl.on{background:var(--p-600);color:#fff;box-shadow:0 4px 12px rgba(91,33,182,.22)}
+.sl.on i{color:#fff}
+
+header{position:fixed;top:0;left:0;right:0;height:var(--H);background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--bl);z-index:90;display:flex;align-items:center;padding:0 var(--pad-x)}
+.hi{width:100%;display:flex;align-items:center;gap:1rem}
+.h-left{display:flex;align-items:center;gap:.6rem}
+.hl{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.hl .li{width:36px;height:36px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--bl)}
+.hl .li img{width:100%;height:100%;object-fit:cover}
+.hl .lt{display:flex;flex-direction:column;line-height:1}
+.hl .lt .m{font-family:'Clash Display',sans-serif;font-size:1.05rem;font-weight:700;color:var(--p-700)}
+.hl .lt .s{font-size:.5rem;font-weight:800;color:var(--p-400);letter-spacing:1.8px;text-transform:uppercase;font-family:'Satoshi',sans-serif}
+.h-right{display:flex;align-items:center;gap:.5rem;margin-left:auto}
+.profile-btn{display:flex;align-items:center;gap:.5rem;padding:.25rem .6rem .25rem .3rem;background:transparent;border:1px solid transparent;border-radius:100px;cursor:pointer}
+.profile-btn:hover{background:var(--p-025);border-color:var(--bl)}
+.profile-btn .av{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;font-family:'Satoshi',sans-serif}
+.profile-btn .nm{font-family:'Satoshi',sans-serif;font-size:.78rem;font-weight:700;color:var(--p-800)}
+
+main{margin-left:var(--S);padding:calc(var(--H) + 1.5rem) var(--pad-x) 4rem;min-height:100vh}
+.mi{max-width:1720px;margin:0 auto}
+.crumbs{display:flex;align-items:center;gap:.5rem;font-family:'Satoshi',sans-serif;font-size:.75rem;color:var(--t3);margin-bottom:1rem;flex-wrap:wrap}
+.crumbs a{color:var(--t3);text-decoration:none}
+.crumbs .current{color:var(--p-700);font-weight:700}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap}
+.ph h1{font-family:'Clash Display',sans-serif;font-size:1.75rem;font-weight:700;color:var(--p-800)}
+.ph p{font-size:.85rem;color:var(--t3)}
+.ph-a{display:flex;gap:.5rem;flex-wrap:wrap}
+
+.b{padding:.6rem 1.25rem;border:none;border-radius:8px;font-weight:700;font-size:.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;font-family:'Satoshi',sans-serif;white-space:nowrap;text-decoration:none}
+.b-pr{background:var(--p-600);color:#fff}.b-pr:hover{background:var(--p-700)}
+.b-gh{background:transparent;border:1px solid var(--bl);color:var(--p-700)}.b-gh:hover{border-color:var(--p-400);background:var(--p-025)}
+.b-dn{background:transparent;border:1px solid rgba(239,68,68,.4);color:var(--dan)}.b-dn:hover{background:var(--dan);color:#fff}
+.b-xs{padding:.32rem .65rem;font-size:.65rem}
+.b:disabled{opacity:.6;cursor:not-allowed}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-bottom:1.5rem}
+.st{background:#fff;border:1px solid var(--bl);border-radius:14px;padding:1rem 1.15rem;display:flex;align-items:center;gap:.85rem;box-shadow:var(--sh)}
+.si{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.si.br{background:var(--p-050);color:var(--p-600)}
+.si.go{background:#fef3c7;color:#ca8a04}
+.si.bl{background:#dbeafe;color:#2563eb}
+.si.gr{background:#d1fae5;color:#059669}
+.si.rd{background:#fee2e2;color:#dc2626}
+.sv{font-family:'Clash Display',sans-serif;font-size:1.4rem;font-weight:700;color:var(--p-800)}
+.sl-cap{font-size:.66rem;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;font-weight:600;font-family:'Satoshi',sans-serif}
+
+.toolbar{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+.toolbar .search{position:relative;flex:1;min-width:220px;max-width:420px}
+.toolbar .search i{position:absolute;left:.95rem;top:50%;transform:translateY(-50%);color:var(--t3);font-size:.8rem}
+.toolbar .search input{width:100%;padding:.6rem .9rem .6rem 2.3rem;border:1px solid var(--bl);border-radius:8px;font-size:.82rem;font-family:inherit;background:var(--p-025);color:var(--t1);outline:none}
+.toolbar .search input:focus{background:#fff;border-color:var(--p-400);box-shadow:0 0 0 3px rgba(124,58,237,.1)}
+.toolbar select{padding:.6rem 2.2rem .6rem .9rem;border:1px solid var(--bl);border-radius:8px;font-size:.82rem;font-family:inherit;background:var(--p-025);cursor:pointer;color:var(--t1);outline:none}
+
+.qtabs{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap}
+.qtab{padding:.5rem 1rem;border:1px solid var(--bl);border-radius:8px;background:#fff;font-size:.76rem;font-family:'Satoshi',sans-serif;font-weight:700;color:var(--t2);cursor:pointer;display:flex;align-items:center;gap:.45rem}
+.qtab:hover{border-color:var(--p-400);color:var(--p-700);background:var(--p-025)}
+.qtab.on{background:var(--p-600);border-color:var(--p-600);color:#fff}
+.qtab .cnt{font-size:.6rem;padding:.1rem .4rem;border-radius:100px;background:rgba(0,0,0,.08);font-weight:800}
+.qtab.on .cnt{background:rgba(255,255,255,.25)}
+
+/* BOARD */
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;align-items:start}
+.col{background:#fff;border:1px solid var(--bl);border-radius:14px;box-shadow:var(--sh);display:flex;flex-direction:column;min-height:200px}
+.col-head{padding:.85rem 1rem;border-bottom:1px solid var(--bl);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;border-radius:14px 14px 0 0;z-index:2}
+.col-head .t{display:flex;align-items:center;gap:.5rem;font-family:'Satoshi',sans-serif;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--t2)}
+.col-head .dot{width:8px;height:8px;border-radius:50%}
+.dot.scheduled{background:#f59e0b}.dot.assigned{background:#2563eb}.dot.transit{background:#7c3aed}.dot.delivered{background:#10b981}.dot.cancelled{background:#ef4444}
+.col-head .n{font-size:.62rem;font-weight:800;padding:.1rem .45rem;border-radius:100px;background:var(--p-050);color:var(--p-700)}
+.col-body{padding:.6rem;display:flex;flex-direction:column;gap:.6rem;max-height:calc(100vh - 380px);overflow-y:auto}
+.col-empty{text-align:center;padding:1.5rem .8rem;color:var(--t3);font-size:.72rem}
+.col-empty i{display:block;font-size:1.2rem;opacity:.3;margin-bottom:.4rem}
+
+/* CARD */
+.dcard{background:#fff;border:1px solid var(--bl);border-radius:11px;padding:.75rem .85rem;cursor:pointer;transition:all .15s;position:relative}
+.dcard:hover{border-color:var(--p-400);box-shadow:var(--shm);transform:translateY(-1px)}
+.dcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.35rem}
+.dcard .id{font-family:monospace;font-size:.65rem;color:var(--p-600);font-weight:700}
+.dcard .pr{font-family:'Clash Display',sans-serif;font-weight:800;font-size:.82rem;color:var(--p-800)}
+.dcard .cust{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.78rem;color:var(--t1);margin-bottom:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcard .addr{font-size:.68rem;color:var(--t3);display:flex;align-items:center;gap:.3rem;margin-bottom:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcard .addr i{font-size:.55rem;flex-shrink:0;width:10px}
+.dcard .meta{display:flex;justify-content:space-between;align-items:center;margin-top:.45rem;padding-top:.45rem;border-top:1px dashed var(--bl);gap:.4rem}
+.dcard .when{font-size:.62rem;color:var(--t3);display:flex;align-items:center;gap:.3rem}
+.dcard .drv{display:inline-flex;align-items:center;gap:.25rem;font-size:.6rem;font-weight:700;padding:.15rem .45rem;border-radius:5px;background:var(--p-050);color:var(--p-700);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dcard.unassigned{border-left:3px solid #f59e0b}
+.dcard .badge{position:absolute;top:-5px;right:-5px;font-size:.5rem;font-weight:800;padding:.12rem .35rem;border-radius:100px;background:#f59e0b;color:#fff;border:1.5px solid #fff}
+
+/* DRAWER */
+.drawer-bg{position:fixed;inset:0;background:rgba(46,16,101,.5);backdrop-filter:blur(4px);z-index:1000;opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer-bg.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;z-index:1001;transform:translateX(100%);transition:transform .3s var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(46,16,101,.18)}
+.drawer.on{transform:translateX(0)}
+.dh{padding:1.4rem 1.6rem;border-bottom:1px solid var(--bl);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.dh h3{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;color:var(--p-800)}
+.dh .sub{font-size:.7rem;color:var(--t3);font-family:monospace;margin-top:.15rem}
+.dh .x{width:34px;height:34px;border-radius:9px;background:var(--p-025);border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2)}
+.dh .x:hover{background:var(--dan);color:#fff;border-color:var(--dan)}
+.db{flex:1;overflow-y:auto;padding:1.4rem 1.6rem}
+.df{padding:1.1rem 1.6rem;border-top:1px solid var(--bl);display:flex;gap:.6rem;flex-wrap:wrap;background:#fff}
+.dsec{margin-bottom:1.5rem}
+.dsec h4{font-family:'Satoshi',sans-serif;font-size:.7rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.7rem}
+.dsec .kv{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dashed var(--bl);font-size:.83rem}
+.dsec .kv:last-child{border-bottom:none}
+.dsec .kv .k{color:var(--t3)}
+.dsec .kv .v{color:var(--p-800);font-weight:600;text-align:right;word-break:break-word}
+.dsec .kv .v a{color:var(--p-600);text-decoration:none}
+.tl{position:relative;padding-left:1.4rem}
+.tl::before{content:'';position:absolute;left:.35rem;top:.3rem;bottom:.3rem;width:2px;background:var(--bl)}
+.tl-item{position:relative;padding-bottom:.8rem}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-1.08rem;top:.35rem;width:8px;height:8px;border-radius:50%;background:var(--p-500);border:2px solid #fff;box-shadow:0 0 0 2px var(--p-100)}
+.tl-item .tl-t{font-size:.8rem;font-weight:700;color:var(--p-800);text-transform:capitalize}
+.tl-item .tl-d{font-size:.68rem;color:var(--t3);margin-top:.1rem}
+
+.status-select,.driver-select{width:100%;padding:.65rem .9rem;border:1px solid var(--bl);border-radius:10px;font-size:.85rem;font-family:inherit;background:var(--p-025);cursor:pointer;color:var(--t1);outline:none}
+.status-select:focus,.driver-select:focus{background:#fff;border-color:var(--p-400);box-shadow:0 0 0 3px rgba(124,58,237,.1)}
+.driver-card{display:flex;align-items:center;gap:.7rem;padding:.7rem .85rem;border:1px solid var(--bl);border-radius:10px;margin-top:.6rem;background:var(--p-025)}
+.driver-card .av{width:38px;height:38px;border-radius:10px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+.driver-card .inf{flex:1;min-width:0}
+.driver-card .nm{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.82rem;color:var(--p-800)}
+.driver-card .mt{font-size:.68rem;color:var(--t3);margin-top:.1rem}
+
+.note{background:#fef3c7;color:#78350f;border-left:3px solid #ca8a04;padding:.7rem .9rem;border-radius:8px;font-size:.78rem;line-height:1.5;margin-top:.5rem}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(46,16,101,.55);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto}
+.overlay.on{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:720px;width:100%;box-shadow:0 40px 100px rgba(46,16,101,.35);animation:up .25s ease;margin:auto;max-height:calc(100vh - 4rem);overflow-y:auto}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.5rem;border-bottom:1px solid var(--bl);position:sticky;top:0;background:#fff;z-index:3;border-radius:16px 16px 0 0}
+.mh h3{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;color:var(--p-800);display:flex;align-items:center;gap:.5rem}
+.mh h3 i{color:var(--p-500)}
+.mh .x{width:32px;height:32px;border-radius:9px;background:var(--p-025);border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2)}
+.mh .x:hover{background:var(--dan);color:#fff;border-color:var(--dan)}
+.mb{padding:1.3rem 1.5rem}
+.mf{display:flex;gap:.6rem;justify-content:flex-end;padding:1rem 1.5rem;border-top:1px solid var(--bl);position:sticky;bottom:0;background:#fff;border-radius:0 0 16px 16px;z-index:3}
+
+.fg{margin-bottom:1rem}
+.fg.row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.fg label{display:block;font-size:.7rem;font-weight:800;color:var(--p-700);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.4px;font-family:'Satoshi',sans-serif}
+.fg input,.fg textarea,.fg select{width:100%;padding:.7rem .9rem;border:1px solid var(--bl);border-radius:10px;font-size:.85rem;font-family:inherit;background:var(--p-025);color:var(--t1);outline:none}
+.fg input:focus,.fg textarea:focus,.fg select:focus{background:#fff;border-color:var(--p-400);box-shadow:0 0 0 3px rgba(124,58,237,.1)}
+.fg .hint{font-size:.68rem;color:var(--t3);margin-top:.35rem}
+
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{padding:.5rem 1rem;border:1px solid var(--bl);border-radius:8px;background:#fff;font-size:.78rem;font-family:'Satoshi',sans-serif;font-weight:700;color:var(--t2);cursor:pointer;display:flex;align-items:center;gap:.4rem}
+.chip:hover{border-color:var(--p-400);color:var(--p-700);background:var(--p-025)}
+.chip.on{background:var(--p-600);border-color:var(--p-600);color:#fff}
+
+.opt-list{max-height:180px;overflow-y:auto;border:1px solid var(--bl);border-radius:10px;padding:.4rem;background:var(--p-025)}
+.opt{display:flex;align-items:center;gap:.6rem;padding:.5rem .65rem;border-radius:7px;cursor:pointer;font-size:.8rem}
+.opt:hover{background:#fff}
+.opt input{width:14px;height:14px;accent-color:var(--p-600);margin:0}
+.opt .inf{flex:1;min-width:0}
+.opt .nm{font-weight:700;color:var(--p-800);font-family:'Satoshi',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt .mt{font-size:.66rem;color:var(--t3);margin-top:.1rem}
+
+.calc-box{background:var(--p-025);border:1px solid var(--bl);border-radius:10px;padding:.85rem 1rem;font-size:.8rem}
+.calc-box .row{display:flex;justify-content:space-between;padding:.2rem 0;color:var(--t2)}
+.calc-box .row.grand{border-top:1px solid var(--bl);margin-top:.4rem;padding-top:.5rem;font-family:'Clash Display',sans-serif;font-weight:800;font-size:1rem;color:var(--p-800)}
+
+/* TOASTS */
+#toasts{position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:.5rem;pointer-events:none}
+.tst{background:#fff;border-radius:10px;padding:.75rem 1rem;box-shadow:var(--shl);display:flex;align-items:center;gap:.6rem;font-size:.78rem;font-family:'Satoshi',sans-serif;font-weight:500;max-width:380px;border:1px solid var(--bl);animation:up .25s ease;pointer-events:auto}
+.tst.suc{border-left:3px solid var(--suc)}.tst.suc i{color:var(--suc)}
+.tst.err{border-left:3px solid var(--dan)}.tst.err i{color:var(--dan)}
+.tst.inf{border-left:3px solid var(--p-500)}.tst.inf i{color:var(--p-500)}
+
+.loading-splash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;background:#faf8ff;z-index:200}
+.loading-splash i{font-size:2.4rem;color:var(--p-500)}
+.loading-splash p{color:var(--t3);font-family:'Satoshi',sans-serif;font-size:.88rem}
+
+.blocked{max-width:560px;margin:5rem auto;text-align:center;padding:2.8rem 2rem;background:#fff;border:1px solid var(--bl);border-radius:20px;box-shadow:var(--shm)}
+.blocked i.big{font-size:2.6rem;color:var(--warn);display:block;margin-bottom:.9rem}
+.blocked i.big.dan{color:var(--dan)}
+.blocked h2{font-family:'Clash Display',sans-serif;font-size:1.35rem;font-weight:700;margin-bottom:.5rem;color:var(--p-800)}
+.blocked p{color:var(--t3);font-size:.88rem;margin-bottom:1.3rem;line-height:1.6}
+
+.skel{background:linear-gradient(90deg,#f0eafc 0%,#f8f4ff 50%,#f0eafc 100%);background-size:400px 100%;animation:shimmer 1.4s infinite linear;border-radius:6px}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+.skel-card{height:110px;margin-bottom:.6rem}
+
+@media(max-width:1200px){.board{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){
+  aside{transform:translateX(-100%);transition:transform .3s var(--ease);z-index:95;width:var(--S)!important}
+  main{margin-left:0!important;padding:calc(var(--H) + 1.25rem) var(--pad-x) 2rem}
+  .hl .lt{display:none}
+  .profile-btn .nm{display:none}
+  .drawer{width:100%}
+  .fg.row{grid-template-columns:1fr}
+  .col-body{max-height:none}
+}
+@media(max-width:520px){.board{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="toasts"></div>
+
+<div class="loading-splash" id="splash">
+  <i class="fas fa-circle-notch" style="animation:spin 1s linear infinite"></i>
+  <p>Loading fulfilment…</p>
+</div>
+
+<div id="app">
+  <header>
+    <div class="hi">
+      <div class="h-left">
+        <a href="/dashboard.html" class="hl">
+          <div class="li"><img src="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp" alt="BrandInn"></div>
+          <div class="lt"><span class="m">BrandInn</span><span class="s">Suite</span></div>
+        </a>
+      </div>
+      <div class="h-right">
+        <div class="profile-btn" id="profileBtn">
+          <div class="av" id="profileAv">?</div>
+          <span class="nm" id="profileNm">Account</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <aside id="sidebar">
+    <div class="sec">
+      <div class="sec-head"><div class="lbl">Overview</div></div>
+      <a href="/dashboard.html" class="sl"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+      <a href="/pos.html" class="sl"><i class="fas fa-cash-register"></i><span>Point of Sale</span></a>
+      <a href="/orders.html" class="sl"><i class="fas fa-receipt"></i><span>Orders</span></a>
+      <a href="/fulfilment.html" class="sl on"><i class="fas fa-truck-fast"></i><span>Fulfilment</span></a>
+      <a href="/inquiries.html" class="sl"><i class="fas fa-envelope"></i><span>Inquiries</span></a>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><div class="lbl">Shop</div></div>
+      <a href="/shop.html" class="sl"><i class="fas fa-box"></i><span>Shop Manager</span></a>
+      <a href="/inventory.html" class="sl"><i class="fas fa-warehouse"></i><span>Inventory</span></a>
+      <a href="/reviews.html" class="sl"><i class="fas fa-star"></i><span>Reviews</span></a>
+      <a href="/profile.html" class="sl"><i class="fas fa-store"></i><span>Business Profile</span></a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="mi">
+      <div class="crumbs">
+        <a href="/dashboard.html">Dashboard</a><i class="fas fa-chevron-right" style="font-size:.55rem"></i>
+        <span class="current">Fulfilment</span>
+      </div>
+
+      <div id="loading"><div class="skel skel-card"></div><div class="skel skel-card"></div></div>
+
+      <div id="content" style="display:none">
+        <div class="ph">
+          <div><h1>Fulfilment</h1><p>Schedule deliveries and assign drivers</p></div>
+          <div class="ph-a">
+            <button class="b b-gh" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
+            <button class="b b-pr" id="newDeliveryBtn" onclick="openNewDelivery()"><i class="fas fa-plus"></i> Schedule delivery</button>
+          </div>
+        </div>
+
+        <div class="stats" id="statsRow">
+          <div class="st"><div class="si go"><i class="fas fa-clock"></i></div><div><div class="sv" id="sScheduled">0</div><div class="sl-cap">Scheduled</div></div></div>
+          <div class="st"><div class="si bl"><i class="fas fa-user-check"></i></div><div><div class="sv" id="sAssigned">0</div><div class="sl-cap">Assigned</div></div></div>
+          <div class="st"><div class="si br"><i class="fas fa-motorcycle"></i></div><div><div class="sv" id="sTransit">0</div><div class="sl-cap">Out for delivery</div></div></div>
+          <div class="st"><div class="si gr"><i class="fas fa-check-circle"></i></div><div><div class="sv" id="sDelivered">0</div><div class="sl-cap">Delivered</div></div></div>
+          <div class="st"><div class="si rd"><i class="fas fa-ban"></i></div><div><div class="sv" id="sCancelled">0</div><div class="sl-cap">Cancelled</div></div></div>
+        </div>
+
+        <div class="qtabs">
+          <button class="qtab on" data-q="all" onclick="setQuick('all')">All<span class="cnt" id="qcAll">0</span></button>
+          <button class="qtab" data-q="unassigned" onclick="setQuick('unassigned')">Unassigned<span class="cnt" id="qcUn">0</span></button>
+          <button class="qtab" data-q="today" onclick="setQuick('today')">Today<span class="cnt" id="qcToday">0</span></button>
+          <button class="qtab" data-q="mine" onclick="setQuick('mine')">Mine<span class="cnt" id="qcMine">0</span></button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search"><i class="fas fa-search"></i><input id="fSearch" placeholder="Search by customer, phone, address, or ID…" oninput="renderBoard()"></div>
+          <select id="fDriver" onchange="renderBoard()"><option value="all">All drivers</option></select>
+          <select id="fSort" onchange="renderBoard()">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="schedule">By pickup time</option>
+          </select>
+          <span style="margin-left:auto;font-size:.78rem;color:var(--t3)" id="countLbl"></span>
+        </div>
+
+        <div class="board" id="board"></div>
+      </div>
+
+      <div id="blocked" style="display:none"></div>
+    </div>
+  </main>
+</div>
+
+<!-- DRAWER -->
+<div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="dh">
+    <div><h3 id="drawerTitle">Delivery</h3><div class="sub" id="drawerSub"></div></div>
+    <button class="x" onclick="closeDrawer()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="db" id="drawerBody"></div>
+  <div class="df" id="drawerFooter"></div>
+</div>
+
+<!-- NEW DELIVERY MODAL -->
+<div class="overlay" id="newOverlay">
+  <div class="modal">
+    <div class="mh">
+      <h3><i class="fas fa-truck-fast"></i> Schedule a delivery</h3>
+      <button class="x" onclick="closeNewDelivery()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mb">
+      <div class="fg">
+        <label>Service type</label>
+        <div class="chips" id="svcChips">
+          <button class="chip on" data-s="instant" onclick="pickSvc('instant')"><i class="fas fa-bolt"></i> Instant</button>
+          <button class="chip" data-s="same-day" onclick="pickSvc('same-day')"><i class="fas fa-sun"></i> Same day</button>
+          <button class="chip" data-s="scheduled" onclick="pickSvc('scheduled')"><i class="fas fa-calendar"></i> Scheduled</button>
+        </div>
+      </div>
+
+      <div class="fg row" id="schedRow" style="display:none">
+        <div><label>Pickup date</label><input type="date" id="sdDate"></div>
+        <div><label>Pickup time</label><input type="time" id="sdTime"></div>
+      </div>
+
+      <div class="fg row">
+        <div><label>Customer name</label><input id="nvName" placeholder="Recipient name"></div>
+        <div><label>Customer phone</label><input id="nvPhone" placeholder="07…"></div>
+      </div>
+
+      <div class="fg">
+        <label>Pickup address</label>
+        <input id="nvPickAddr" placeholder="e.g. Best Furniture Place, Ngong Rd">
+        <div class="hint">Coordinates optional — paste from Google Maps as lat,lng</div>
+      </div>
+      <div class="fg row">
+        <div><label>Pickup lat</label><input id="nvPickLat" placeholder="-1.3039" inputmode="decimal"></div>
+        <div><label>Pickup lng</label><input id="nvPickLng" placeholder="36.7471" inputmode="decimal"></div>
+      </div>
+
+      <div class="fg">
+        <label>Delivery address</label>
+        <input id="nvDropAddr" placeholder="e.g. Westlands, Nairobi">
+      </div>
+      <div class="fg row">
+        <div><label>Delivery lat</label><input id="nvDropLat" placeholder="-1.2465" inputmode="decimal"></div>
+        <div><label>Delivery lng</label><input id="nvDropLng" placeholder="36.7861" inputmode="decimal"></div>
+      </div>
+
+      <div class="fg row">
+        <div>
+          <label>Package type</label>
+          <select id="nvPkgType">
+            <option value="document">Document</option>
+            <option value="medium" selected>Medium</option>
+            <option value="large">Large</option>
+            <option value="perishable">Perishable</option>
+          </select>
+        </div>
+        <div><label>Weight (kg)</label><input id="nvWeight" type="number" min="1" value="2"></div>
+      </div>
+
+      <div class="fg">
+        <label>Package instructions (optional)</label>
+        <textarea id="nvPkgNotes" placeholder="Handle with care, call on arrival…" style="min-height:60px;resize:vertical"></textarea>
+      </div>
+
+      <div class="fg">
+        <label>Link an order (optional)</label>
+        <div class="opt-list" id="orderLinkList">
+          <div class="cart-empty" style="text-align:center;padding:1rem;color:var(--t3);font-size:.75rem">No confirmed orders to link</div>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Fare estimate</label>
+        <div class="calc-box" id="fareBox">
+          <div class="row"><span>Base fare</span><span id="fbBase">KES 150</span></div>
+          <div class="row"><span>Distance</span><span id="fbDist">—</span></div>
+          <div class="row"><span>Distance charge</span><span id="fbDistChg">KES 0</span></div>
+          <div class="row"><span>Weight surcharge</span><span id="fbWeight">KES 0</span></div>
+          <div class="row grand"><span>Total</span><span id="fbTotal">KES 150</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="b b-gh" onclick="closeNewDelivery()">Cancel</button>
+      <button class="b b-pr" id="saveBtn" onclick="saveDelivery()"><i class="fas fa-check"></i> Create delivery</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   FIREBASE
+   ============================================================ */
+const firebaseConfig={apiKey:"AIzaSyC7kppUyHUaPzeLBV62NEZWuHiuz1Kz0mA",authDomain:"mugera-e51cc.firebaseapp.com",databaseURL:"https://mugera-e51cc-default-rtdb.europe-west1.firebasedatabase.app",projectId:"mugera-e51cc"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.database();
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
+const STATUSES=[
+  {key:'scheduled', label:'Scheduled', dot:'scheduled'},
+  {key:'assigned', label:'Assigned', dot:'assigned'},
+  {key:'out-for-delivery', label:'Out for delivery', dot:'transit'},
+  {key:'delivered', label:'Delivered', dot:'delivered'},
+  {key:'cancelled', label:'Cancelled', dot:'cancelled'}
+];
+const BASE_FARE=150, PER_KM=50, WEIGHT_SURCHARGE_PER_KG=100;
+const EARTH_RADIUS_KM=6371;
+
+let user=null, isAdmin=false, canPickup=false;
+let deliveries=[], assistants=[], assistantsById={};
+let linkedOrders=[];
+let deliveriesRef=null, assistantsRef=null, ordersRef=null;
+let filter={q:'',driver:'all',quick:'all',sort:'newest'};
+let openId=null, selectedSvc='instant', linkedOrderId=null;
+
+const toKES=v=>{if(v==null)return 0;if(typeof v==='number')return isFinite(v)?v:0;const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
+const esc=t=>{if(t==null)return'';const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
+const shortId=id=>'#'+(id||'').replace(/[^A-Za-z0-9]/g,'').slice(-6).toUpperCase();
+const initials=n=>{if(!n)return'?';return String(n).trim().split(/\s+/).map(x=>x[0]).join('').toUpperCase().slice(0,2)};
+const money=n=>'KES '+toKES(n).toLocaleString();
+const toast=(msg,type='inf')=>{const ic={suc:'check-circle',err:'exclamation-circle',inf:'info-circle'};const el=document.createElement('div');el.className='tst '+type;el.innerHTML=`<i class="fas fa-${ic[type]}"></i><span>${esc(msg)}</span>`;document.getElementById('toasts').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},4000)};
+const ago=ts=>{if(!ts)return'';const s=Math.floor((Date.now()-new Date(ts).getTime())/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';const d=Math.floor(h/24);return d+'d ago'};
+const fmtDate=ts=>ts?new Date(ts).toLocaleString('en-KE',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
+const startOfToday=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
+function distanceKm(aLat,aLng,bLat,bLng){
+  const la=Number(aLat),lo=Number(aLng),lb=Number(bLat),lbg=Number(bLng);
+  if(!isFinite(la)||!isFinite(lo)||!isFinite(lb)||!isFinite(lbg))return 0;
+  const dLat=(lb-la)*Math.PI/180, dLng=(lbg-lo)*Math.PI/180;
+  const s=Math.sin(dLat/2)**2+Math.cos(la*Math.PI/180)*Math.cos(lb*Math.PI/180)*Math.sin(dLng/2)**2;
+  return EARTH_RADIUS_KM*2*Math.atan2(Math.sqrt(s),Math.sqrt(1-s));
+}
+function statusOf(d){
+  const s=(d.status||'scheduled').toLowerCase();
+  if(STATUSES.find(x=>x.key===s))return s;
+  if(s==='en-route'||s==='started'||s==='picked-up')return'out-for-delivery';
+  return'scheduled';
+}
+
+/* ---------- AUTH ---------- */
+auth.onAuthStateChanged(async u=>{
+  if(!u){location.replace('/');return}
+  user=u;
+  document.getElementById('splash').style.display='none';
+  document.getElementById('app').classList.add('on');
+  document.getElementById('profileAv').textContent=initials(u.displayName||u.email||'?');
+  document.getElementById('profileNm').textContent=u.displayName||u.email||'Account';
+  try{await gate()}catch(e){console.error(e);showBlocked('Error','Could not load fulfilment',e.message||'Unknown error')}
+});
+
+async function gate(){
+  const [adminSnap,permSnap]=await Promise.all([
+    db.ref('admins/'+user.uid).once('value').catch(()=>null),
+    db.ref('workspacePermissions/'+user.uid+'/pick-up').once('value').catch(()=>null)
+  ]);
+  isAdmin=adminSnap&&adminSnap.val()===true;
+  canPickup=permSnap&&permSnap.val()===true;
+  if(!isAdmin && !canPickup){
+    document.getElementById('loading').style.display='none';
+    showBlocked('No access','Fulfilment is restricted','You need the <code>pick-up</code> workspace permission to access this page.');
+    return;
+  }
+  document.getElementById('loading').style.display='none';
+  document.getElementById('content').style.display='block';
+  attachAssistants();
+  attachDeliveries();
+  attachOrders();
+}
+
+function showBlocked(icon,title,msg){
+  const el=document.getElementById('blocked');el.style.display='block';
+  el.innerHTML=`<div class="blocked"><i class="fas ${icon==='No access'?'fa-lock big dan':'fa-exclamation-triangle big dan'}"></i><h2>${esc(title)}</h2><p>${msg}</p><a href="/dashboard.html" class="b b-pr"><i class="fas fa-home"></i> Dashboard</a></div>`;
+}
+
+/* ---------- LISTENERS ---------- */
+function attachAssistants(){
+  assistantsRef=db.ref('delivery_assistants');
+  assistantsRef.on('value',snap=>{
+    const raw=snap.val()||{};
+    assistants=Object.entries(raw).map(([id,a])=>({id,...a}))
+      .filter(a=>a.verified===true && (a.status==='verified'||a.status==='active'));
+    assistantsById=Object.fromEntries(assistants.map(a=>[a.id,a]));
+    renderDriverOptions();
+    renderBoard();
+  },err=>console.error('[assistants]',err));
+}
+
+function attachDeliveries(){
+  deliveriesRef=db.ref('pickup_deliveries').orderByChild('createdAt');
+  deliveriesRef.on('value',snap=>{
+    const raw=snap.val()||{};
+    deliveries=Object.entries(raw).map(([id,d])=>({id,...d}));
+    deliveries.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    updateStats();updateQuickCounts();renderBoard();
+    if(openId)refreshDrawer();
+  },err=>{
+    console.error('[deliveries]',err);
+    document.getElementById('board').innerHTML=`<div class="blocked"><i class="fas fa-lock big dan"></i><h2>Cannot read deliveries</h2><p>${esc(err.message||'Permission denied')}</p></div>`;
+  });
+}
+
+function attachOrders(){
+  ordersRef=db.ref('brandinn_orders');
+  ordersRef.once('value').then(snap=>{
+    const all=snap.val()||{};
+    const flat=[];
+    Object.entries(all).forEach(([slug,orders])=>{
+      if(!orders)return;
+      Object.entries(orders).forEach(([id,o])=>{
+        if(!o||o.status!=='confirmed')return;
+        flat.push({slug,id,...o});
+      });
+    });
+    flat.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    linkedOrders=flat.slice(0,60);
+    renderOrderOptions();
+  }).catch(()=>{});
+}
+
+/* ---------- STATS ---------- */
+function updateStats(){
+  const c={scheduled:0,assigned:0,'out-for-delivery':0,delivered:0,cancelled:0};
+  deliveries.forEach(d=>{const s=statusOf(d);if(c[s]!=null)c[s]++});
+  document.getElementById('sScheduled').textContent=c.scheduled;
+  document.getElementById('sAssigned').textContent=c.assigned;
+  document.getElementById('sTransit').textContent=c['out-for-delivery'];
+  document.getElementById('sDelivered').textContent=c.delivered;
+  document.getElementById('sCancelled').textContent=c.cancelled;
+}
+function updateQuickCounts(){
+  const t0=startOfToday();
+  document.getElementById('qcAll').textContent=deliveries.length;
+  document.getElementById('qcUn').textContent=deliveries.filter(d=>!d.assignedTo).length;
+  document.getElementById('qcToday').textContent=deliveries.filter(d=>(d.createdAt||0)>=t0).length;
+  document.getElementById('qcMine').textContent=deliveries.filter(d=>d.assignedTo===user.uid).length;
+}
+function renderDriverOptions(){
+  const sel=document.getElementById('fDriver');if(!sel)return;
+  const cur=sel.value;
+  sel.innerHTML='<option value="all">All drivers</option>'+assistants.map(a=>`<option value="${esc(a.id)}">${esc(a.name||a.email||'Unnamed')}</option>`).join('');
+  sel.value=cur||'all';
+}
+
+/* ---------- BOARD ---------- */
+function setQuick(q){filter.quick=q;document.querySelectorAll('.qtab').forEach(el=>el.classList.toggle('on',el.dataset.q===q));renderBoard()}
+
+function filtered(){
+  let list=deliveries.slice();
+  if(filter.quick==='unassigned')list=list.filter(d=>!d.assignedTo);
+  else if(filter.quick==='today'){const t0=startOfToday();list=list.filter(d=>(d.createdAt||0)>=t0)}
+  else if(filter.quick==='mine')list=list.filter(d=>d.assignedTo===user.uid);
+  if(filter.driver!=='all')list=list.filter(d=>d.assignedTo===filter.driver);
+  if(filter.q){
+    const q=filter.q.toLowerCase();
+    list=list.filter(d=>{
+      const hay=[d.id,d.customerName,d.customerPhone,d.delivery?.address,d.pickup?.address,d.assignedName,d.assistant?.name].filter(Boolean).join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+  if(filter.sort==='oldest')list.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+  else if(filter.sort==='schedule')list.sort((a,b)=>new Date(a.pickup?.scheduledDateTime||a.createdAt||0)-new Date(b.pickup?.scheduledDateTime||b.createdAt||0));
+  else list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  return list;
+}
+
+function cardHTML(d){
+  const st=statusOf(d);
+  const unassigned=!d.assignedTo && st!=='delivered' && st!=='cancelled';
+  const sched=d.pickup?.scheduledDateTime;
+  return `<div class="dcard ${unassigned?'unassigned':''}" onclick="openDrawer('${esc(d.id)}')">
+    ${unassigned?'<span class="badge">!</span>':''}
+    <div class="top"><span class="id">${esc(shortId(d.id))}</span><span class="pr">${esc(money(d.fare?.total||d.fare?.fare||0))}</span></div>
+    <div class="cust">${esc(d.customerName||d.recipient?.name||'Customer')}</div>
+    <div class="addr"><i class="fas fa-circle" style="color:#10b981"></i>${esc(d.pickup?.address||'—')}</div>
+    <div class="addr"><i class="fas fa-location-dot" style="color:#ef4444"></i>${esc(d.delivery?.address||'—')}</div>
+    <div class="meta">
+      <span class="when"><i class="fas fa-clock"></i>${sched?fmtDate(new Date(sched).getTime()):ago(d.createdAt)}</span>
+      ${d.assignedName||d.assistant?.name?`<span class="drv"><i class="fas fa-user"></i>${esc(d.assignedName||d.assistant?.name)}</span>`:'<span class="drv" style="background:#fef3c7;color:#a16207"><i class="fas fa-user-slash"></i>Unassigned</span>'}
+    </div>
+  </div>`;
+}
+
+function renderBoard(){
+  filter.q=document.getElementById('fSearch').value;
+  filter.driver=document.getElementById('fDriver').value;
+  filter.sort=document.getElementById('fSort').value;
+  const list=filtered();
+  document.getElementById('countLbl').textContent=`${list.length} of ${deliveries.length}`;
+  const board=document.getElementById('board');
+  board.innerHTML=STATUSES.map(col=>{
+    const items=list.filter(d=>statusOf(d)===col.key);
+    return `<div class="col">
+      <div class="col-head">
+        <div class="t"><span class="dot ${col.dot}"></span>${col.label}</div>
+        <span class="n">${items.length}</span>
+      </div>
+      <div class="col-body">
+        ${items.length?items.map(cardHTML).join(''):`<div class="col-empty"><i class="fas fa-inbox"></i>Nothing here</div>`}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- DRAWER ---------- */
+window.openDrawer=id=>{
+  const d=deliveries.find(x=>x.id===id);if(!d)return;
+  openId=id;
+  document.getElementById('drawerTitle').textContent='Delivery '+shortId(d.id);
+  document.getElementById('drawerSub').textContent=d.id;
+  document.getElementById('drawerBody').innerHTML=drawerBody(d);
+  document.getElementById('drawerFooter').innerHTML=drawerFooter(d);
+  document.getElementById('drawerBg').classList.add('on');
+  document.getElementById('drawer').classList.add('on');
+};
+window.closeDrawer=()=>{
+  openId=null;
+  document.getElementById('drawerBg').classList.remove('on');
+  document.getElementById('drawer').classList.remove('on');
+};
+function refreshDrawer(){
+  if(!openId)return;
+  const d=deliveries.find(x=>x.id===openId);
+  if(!d){closeDrawer();return}
+  document.getElementById('drawerBody').innerHTML=drawerBody(d);
+  document.getElementById('drawerFooter').innerHTML=drawerFooter(d);
+}
+
+function drawerBody(d){
+  const st=statusOf(d);
+  const history=Array.isArray(d.statusHistory)?d.statusHistory:Object.values(d.statusHistory||{});
+  const fare=d.fare||{};
+  const driver=assistantsById[d.assignedTo];
+  return `
+    <div class="dsec">
+      <h4>Status</h4>
+      <select class="status-select" onchange="updateStatus('${esc(d.id)}',this.value)">
+        ${STATUSES.map(s=>`<option value="${s.key}" ${st===s.key?'selected':''}>${s.label}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="dsec">
+      <h4>Assign driver</h4>
+      ${driver?`<div class="driver-card">
+        <div class="av">${esc(initials(driver.name||driver.email))}</div>
+        <div class="inf"><div class="nm">${esc(driver.name||driver.email)}</div><div class="mt">${esc(driver.phone||'—')} · ${esc(driver.vehicle||driver.role||'—')}</div></div>
+      </div>`:''}
+      <select class="driver-select" style="margin-top:.6rem" onchange="assignDriver('${esc(d.id)}',this.value)">
+        <option value="">— ${d.assignedTo?'Reassign':'Assign a driver'} —</option>
+        ${assistants.map(a=>`<option value="${esc(a.id)}" ${d.assignedTo===a.id?'selected':''}>${esc(a.name||a.email)}${a.vehicle?' · '+esc(a.vehicle):''}${a.zone?' · '+esc(a.zone):''}</option>`).join('')}
+      </select>
+      ${!assistants.length?'<div class="note">No verified delivery assistants found. Ask an admin to verify drivers in <code>delivery_assistants</code>.</div>':''}
+    </div>
+
+    <div class="dsec">
+      <h4>Pickup</h4>
+      <div class="kv"><span class="k">Address</span><span class="v">${esc(d.pickup?.address||'—')}</span></div>
+      ${d.pickup?.scheduledDateTime?`<div class="kv"><span class="k">Scheduled</span><span class="v">${fmtDate(new Date(d.pickup.scheduledDateTime).getTime())}</span></div>`:''}
+      ${d.pickup?.lat?`<div class="kv"><span class="k">Coords</span><span class="v">${esc(d.pickup.lat)}, ${esc(d.pickup.lng)}</span></div>`:''}
+    </div>
+
+    <div class="dsec">
+      <h4>Delivery</h4>
+      <div class="kv"><span class="k">Address</span><span class="v">${esc(d.delivery?.address||'—')}</span></div>
+      <div class="kv"><span class="k">Customer</span><span class="v">${esc(d.customerName||d.recipient?.name||'—')}</span></div>
+      <div class="kv"><span class="k">Phone</span><span class="v">${d.customerPhone||d.recipient?.phone?`<a href="tel:${esc(d.customerPhone||d.recipient?.phone)}">${esc(d.customerPhone||d.recipient?.phone)}</a>`:'—'}</span></div>
+    </div>
+
+    <div class="dsec">
+      <h4>Package</h4>
+      <div class="kv"><span class="k">Type</span><span class="v">${esc(d.package?.type||'—')}</span></div>
+      <div class="kv"><span class="k">Weight</span><span class="v">${esc(d.package?.weight||'—')} kg</span></div>
+      ${d.package?.instructions?`<div class="kv"><span class="k">Instructions</span><span class="v">${esc(d.package.instructions)}</span></div>`:''}
+    </div>
+
+    <div class="dsec">
+      <h4>Fare</h4>
+      <div class="kv"><span class="k">Base</span><span class="v">${esc(money(fare.base||BASE_FARE))}</span></div>
+      ${fare.distance?`<div class="kv"><span class="k">Distance charge</span><span class="v">${esc(money(fare.distance))}</span></div>`:''}
+      ${fare.surcharge?`<div class="kv"><span class="k">Surcharge</span><span class="v">${esc(money(fare.surcharge))}</span></div>`:''}
+      <div class="kv"><span class="k"><strong>Total</strong></span><span class="v"><strong>${esc(money(fare.total||d.total||0))}</strong></span></div>
+    </div>
+
+    ${d.linkedOrderId?`<div class="dsec"><h4>Linked order</h4><div class="kv"><span class="k">Order</span><span class="v"><a href="/orders.html?slug=${encodeURIComponent(d.linkedSlug||'')}">${esc(d.linkedOrderId)}</a></span></div></div>`:''}
+
+    <div class="dsec">
+      <h4>Timeline</h4>
+      <div class="tl">
+        ${history.length?history.map(h=>`<div class="tl-item"><div class="tl-t">${esc((h.status||'').replace(/-/g,' '))}</div><div class="tl-d">${fmtDate(h.timestamp)}${h.note?' · '+esc(h.note):''}</div></div>`).join(''):'<div class="tl-item"><div class="tl-d">No history yet</div></div>'}
+      </div>
+    </div>
+
+    ${d.deliveryProof?`<div class="dsec"><h4>Delivery proof</h4>
+      <div class="kv"><span class="k">Received by</span><span class="v">${esc(d.deliveryProof.receiverName||d.deliveryProof.customerName||'—')}</span></div>
+      ${d.deliveryProof.notes?`<div class="kv"><span class="k">Notes</span><span class="v">${esc(d.deliveryProof.notes)}</span></div>`:''}
+      <div class="kv"><span class="k">At</span><span class="v">${fmtDate(d.deliveryProof.timestamp?new Date(d.deliveryProof.timestamp).getTime():0)}</span></div>
+    </div>`:''}
+  `;
+}
+
+function drawerFooter(d){
+  const st=statusOf(d);
+  const phone=(d.customerPhone||d.recipient?.phone||'').replace(/\D/g,'');
+  return `
+    ${phone?`<a href="https://wa.me/${phone}" target="_blank" class="b b-pr" style="text-decoration:none"><i class="fab fa-whatsapp"></i> WhatsApp</a>`:''}
+    ${st==='assigned'?`<button class="b b-pr" onclick="updateStatus('${esc(d.id)}','out-for-delivery')"><i class="fas fa-motorcycle"></i> Start delivery</button>`:''}
+    ${st==='out-for-delivery'?`<button class="b b-pr" onclick="markDelivered('${esc(d.id)}')"><i class="fas fa-check"></i> Mark delivered</button>`:''}
+    ${st!=='delivered'&&st!=='cancelled'?`<button class="b b-dn" onclick="cancelDelivery('${esc(d.id)}')"><i class="fas fa-ban"></i> Cancel</button>`:''}
+  `;
+}
+
+/* ---------- ACTIONS ---------- */
+window.updateStatus=async(id,status)=>{
+  try{
+    const d=deliveries.find(x=>x.id===id);
+    if(!d)return;
+    const updates={status,updatedAt:Date.now(),updatedBy:user.uid,updatedByName:user.displayName||user.email||'User'};
+    await db.ref('pickup_deliveries/'+id).update(updates);
+    await db.ref('pickup_deliveries/'+id+'/statusHistory').push({status,note:'Status changed by '+(user.displayName||user.email||'user'),timestamp:Date.now()});
+    toast('Marked '+status,'suc');
+  }catch(e){console.error(e);toast('Update failed: '+(e.message||'unknown'),'err')}
+};
+
+window.assignDriver=async(id,driverUid)=>{
+  if(!driverUid)return;
+  const a=assistantsById[driverUid];
+  if(!a){toast('Driver not found','err');return}
+  try{
+    const d=deliveries.find(x=>x.id===id);if(!d)return;
+    const updates={
+      assignedTo:driverUid,
+      assignedName:a.name||a.email||'Driver',
+      assignedAt:Date.now(),
+      assistant:{id:driverUid,name:a.name||a.email||'Driver',phone:a.phone||'',vehicle:a.vehicle||'',assignedAt:Date.now()},
+      status:'assigned',
+      updatedAt:Date.now(),
+      updatedBy:user.uid,
+      updatedByName:user.displayName||user.email||'User'
+    };
+    await db.ref('pickup_deliveries/'+id).update(updates);
+    await db.ref('pickup_deliveries/'+id+'/statusHistory').push({status:'assigned',note:'Assigned to '+(a.name||a.email),timestamp:Date.now()});
+    toast('Assigned to '+(a.name||a.email),'suc');
+    /* optional admin-only mirror into assistant_tasks */
+    if(isAdmin){
+      try{
+        if(d.assignedTo && d.assignedTo!==driverUid){
+          await db.ref('assistant_tasks/'+d.assignedTo+'/'+id).remove();
+        }
+        await db.ref('assistant_tasks/'+driverUid+'/'+id).set({
+          assignedAt:Date.now(),bookingId:id,customerEmail:d.customerEmail||'',
+          customerId:d.customerId||'',status:'assigned',zone:d.delivery?.zone||''
+        });
+      }catch(err){console.warn('[mirror]',err)}
+    }
+  }catch(e){console.error(e);toast('Assign failed: '+(e.message||'unknown'),'err')}
+};
+
+window.markDelivered=async id=>{
+  const name=prompt('Who received the package? (receiver name)');
+  if(!name)return;
+  const notes=prompt('Delivery notes (optional):')||'';
+  try{
+    const now=Date.now();
+    await db.ref('pickup_deliveries/'+id).update({
+      status:'delivered',deliveryDate:now,
+      deliveryProof:{customerName:name,receiverName:name,notes,timestamp:now},
+      updatedAt:now,updatedBy:user.uid,updatedByName:user.displayName||user.email||'User'
+    });
+    await db.ref('pickup_deliveries/'+id+'/statusHistory').push({status:'delivered',note:'Delivered to '+name+(notes?' · '+notes:''),timestamp:now});
+    toast('Marked delivered','suc');
+  }catch(e){console.error(e);toast('Failed: '+(e.message||'unknown'),'err')}
+};
+
+window.cancelDelivery=async id=>{
+  const reason=prompt('Reason for cancellation:');
+  if(reason===null)return;
+  try{
+    const now=Date.now();
+    await db.ref('pickup_deliveries/'+id).update({
+      status:'cancelled',cancelledAt:now,cancelReason:reason||'',
+      updatedAt:now,updatedBy:user.uid,updatedByName:user.displayName||user.email||'User'
+    });
+    await db.ref('pickup_deliveries/'+id+'/statusHistory').push({status:'cancelled',note:reason||'Cancelled by user',timestamp:now});
+    toast('Cancelled','suc');
+  }catch(e){console.error(e);toast('Failed: '+(e.message||'unknown'),'err')}
+};
+
+/* ---------- NEW DELIVERY ---------- */
+window.openNewDelivery=()=>{
+  selectedSvc='instant';linkedOrderId=null;
+  document.querySelectorAll('#svcChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.s==='instant'));
+  document.getElementById('schedRow').style.display='none';
+  ['nvName','nvPhone','nvPickAddr','nvDropAddr','nvPickLat','nvPickLng','nvDropLat','nvDropLng','nvPkgNotes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('nvWeight').value=2;
+  document.getElementById('nvPkgType').value='medium';
+  renderOrderOptions();updateFare();
+  document.getElementById('newOverlay').classList.add('on');
+  setTimeout(()=>document.getElementById('nvName').focus(),100);
+};
+window.closeNewDelivery=()=>document.getElementById('newOverlay').classList.remove('on');
+window.pickSvc=s=>{
+  selectedSvc=s;
+  document.querySelectorAll('#svcChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.s===s));
+  document.getElementById('schedRow').style.display=s==='scheduled'?'grid':'none';
+  if(s==='scheduled'){
+    const d=new Date(Date.now()+86400000);
+    document.getElementById('sdDate').value=d.toISOString().slice(0,10);
+    document.getElementById('sdTime').value='09:00';
+  }
+};
+
+function renderOrderOptions(){
+  const el=document.getElementById('orderLinkList');
+  if(!linkedOrders.length){el.innerHTML='<div style="text-align:center;padding:1rem;color:var(--t3);font-size:.75rem">No confirmed orders to link</div>';return}
+  el.innerHTML=`<label class="opt" style="font-weight:700"><input type="radio" name="linkOrder" value="" onchange="pickLinkedOrder('')" checked> Don't link an order</label>`+
+    linkedOrders.slice(0,25).map(o=>`<label class="opt">
+      <input type="radio" name="linkOrder" value="${esc(o.slug+'|'+o.id)}" onchange="pickLinkedOrder('${esc(o.slug+'|'+o.id)}')">
+      <div class="inf"><div class="nm">${esc(o.customerName||'Customer')} · ${esc(money(o.total))}</div><div class="mt">${esc(o.id)} · ${esc(o.customerPhone||'')}</div></div>
+    </label>`).join('');
+}
+window.pickLinkedOrder=val=>{
+  if(!val){linkedOrderId=null;return}
+  const [slug,id]=val.split('|');
+  const o=linkedOrders.find(x=>x.slug===slug&&x.id===id);
+  if(!o)return;
+  linkedOrderId={slug,id};
+  document.getElementById('nvName').value=o.customerName||'';
+  document.getElementById('nvPhone').value=o.customerPhone||'';
+  document.getElementById('nvDropAddr').value=o.customerAddress||'';
+};
+
+function updateFare(){
+  const dist=distanceKm(
+    document.getElementById('nvPickLat').value,document.getElementById('nvPickLng').value,
+    document.getElementById('nvDropLat').value,document.getElementById('nvDropLng').value
+  );
+  const weight=Math.max(1,Number(document.getElementById('nvWeight').value)||1);
+  const base=BASE_FARE;
+  const distChg=Math.round(dist*PER_KM);
+  const weightChg=weight>5?Math.round((weight-5)*WEIGHT_SURCHARGE_PER_KG):0;
+  const total=base+distChg+weightChg;
+  document.getElementById('fbBase').textContent=money(base);
+  document.getElementById('fbDist').textContent=dist?dist.toFixed(2)+' km':'—';
+  document.getElementById('fbDistChg').textContent=money(distChg);
+  document.getElementById('fbWeight').textContent=money(weightChg);
+  document.getElementById('fbTotal').textContent=money(total);
+}
+['nvPickLat','nvPickLng','nvDropLat','nvDropLng','nvWeight'].forEach(id=>{
+  document.addEventListener('input',e=>{if(e.target.id===id)updateFare()});
+});
+
+window.saveDelivery=async()=>{
+  const btn=document.getElementById('saveBtn');btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Creating…';
+  try{
+    const name=document.getElementById('nvName').value.trim();
+    const phone=document.getElementById('nvPhone').value.trim();
+    const pickAddr=document.getElementById('nvPickAddr').value.trim();
+    const dropAddr=document.getElementById('nvDropAddr').value.trim();
+    if(!name||!pickAddr||!dropAddr){toast('Name, pickup and delivery addresses are required','err');return}
+    const now=Date.now();
+    const id='del_'+now.toString(36)+Math.random().toString(36).slice(2,5);
+    const dist=distanceKm(
+      document.getElementById('nvPickLat').value,document.getElementById('nvPickLng').value,
+      document.getElementById('nvDropLat').value,document.getElementById('nvDropLng').value
+    );
+    const weight=Math.max(1,Number(document.getElementById('nvWeight').value)||1);
+    const distChg=Math.round(dist*PER_KM);
+    const weightChg=weight>5?Math.round((weight-5)*WEIGHT_SURCHARGE_PER_KG):0;
+    const fare={base:BASE_FARE,distance:distChg,surcharge:weightChg,total:BASE_FARE+distChg+weightChg};
+    const pickup={address:pickAddr};
+    if(document.getElementById('nvPickLat').value)pickup.lat=Number(document.getElementById('nvPickLat').value);
+    if(document.getElementById('nvPickLng').value)pickup.lng=Number(document.getElementById('nvPickLng').value);
+    if(selectedSvc==='scheduled'){
+      const dt=new Date(document.getElementById('sdDate').value+'T'+(document.getElementById('sdTime').value||'09:00'));
+      if(!isNaN(dt))pickup.scheduledDateTime=dt.toISOString();
+    }
+    const delivery={address:dropAddr};
+    if(document.getElementById('nvDropLat').value)delivery.lat=Number(document.getElementById('nvDropLat').value);
+    if(document.getElementById('nvDropLng').value)delivery.lng=Number(document.getElementById('nvDropLng').value);
+    const record={
+      createdAt:now,createdBy:user.uid,createdByName:user.displayName||user.email||'User',
+      customerName:name,customerPhone:phone,userEmail:user.email||'',userName:user.displayName||user.email||'',
+      pickup,delivery,
+      package:{type:document.getElementById('nvPkgType').value,weight,instructions:document.getElementById('nvPkgNotes').value.trim()},
+      serviceType:selectedSvc,fare,
+      status:selectedSvc==='scheduled'?'scheduled':'scheduled',
+      updatedAt:now,updatedBy:user.uid,updatedByName:user.displayName||user.email||'User'
+    };
+    if(linkedOrderId){record.linkedOrderId=linkedOrderId.id;record.linkedSlug=linkedOrderId.slug}
+    await db.ref('pickup_deliveries/'+id).set(record);
+    await db.ref('pickup_deliveries/'+id+'/statusHistory').push({status:'scheduled',note:'Delivery created',timestamp:now});
+    toast('Delivery '+shortId(id)+' created','suc');
+    closeNewDelivery();
+  }catch(e){console.error(e);toast('Create failed: '+(e.message||'unknown'),'err')}
+  finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-check"></i> Create delivery'}
+};
+
+/* ---------- CSV ---------- */
+window.exportCSV=()=>{
+  const list=filtered();
+  if(!list.length){toast('No deliveries to export','err');return}
+  const rows=[['ID','Created','Customer','Phone','Pickup','Delivery','Package','Weight','Fare','Status','Driver']];
+  list.forEach(d=>{
+    rows.push([
+      d.id,new Date(d.createdAt||0).toISOString(),d.customerName||'',d.customerPhone||'',
+      d.pickup?.address||'',d.delivery?.address||'',d.package?.type||'',d.package?.weight||'',
+      d.fare?.total||0,statusOf(d),d.assignedName||d.assistant?.name||''
+    ]);
+  });
+  const csv=rows.map(r=>r.map(v=>{const s=String(v).replace(/"/g,'""');return /[",\n]/.test(s)?`"${s}"`:s}).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=`deliveries-${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a);a.click();a.remove();
+  toast('Exported '+list.length,'suc');
+};
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(document.getElementById('newOverlay').classList.contains('on'))closeNewDelivery();
+    else closeDrawer();
+  }
+});
+window.addEventListener('beforeunload',()=>{
+  try{deliveriesRef&&deliveriesRef.off()}catch(e){}
+  try{assistantsRef&&assistantsRef.off()}catch(e){}
+});
+</script>
+</body>
+</html>
