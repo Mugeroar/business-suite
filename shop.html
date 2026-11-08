@@ -666,10 +666,7 @@ const planName=p=>{if(!p)return'Basic';const m={basic:'Basic',standard:'Standard
 const genId=()=>'p_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const initials=n=>{if(!n)return'?';return String(n).trim().split(/\s+/).map(x=>x[0]).join('').toUpperCase().slice(0,2)};
 const toast=(msg,type='inf')=>{const ic={suc:'check-circle',err:'exclamation-circle',inf:'info-circle'};const el=document.createElement('div');el.className='tst '+type;el.innerHTML=`<i class="fas fa-${ic[type]}"></i><span>${esc(msg)}</span>`;document.getElementById('toasts').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},3500)};
-
-/* Strict boolean normalization for the visibility flag */
 const toBool=v=>v===true||v==='true'||v===1||v==='1';
-
 function hasPermission(perm){if(currentRole==='owner')return true;return currentPerms.includes(perm)}
 
 /* ═══ DESCRIPTION FORMATTER ═══ */
@@ -1047,7 +1044,6 @@ function attachProducts(){
 
     products=products.filter(p=>p&&(p.name||p.title||p.price!=null));
 
-    /* Normalize the active flag strictly to boolean so toggles behave predictably */
     products=products.map(p=>({
       ...p,
       active: toBool(p.active !== undefined ? p.active : p.visible)
@@ -1210,7 +1206,6 @@ function openProdModal(id){
   document.getElementById('catDropdown').classList.remove('on');
   switchDescTab('write');
 
-  /* Explicitly set the checkbox (never rely on reset defaults) */
   const activeBox=document.getElementById('pActive');
 
   if(editing){
@@ -1223,7 +1218,7 @@ function openProdModal(id){
     document.getElementById('pCategory').value=p.category||'';
     document.getElementById('pImg').value=p.img||p.image||p.imageUrl||'';
     document.getElementById('pDesc').value=p.desc||p.description||'';
-    activeBox.checked = p.active === true;   /* strict boolean */
+    activeBox.checked = p.active === true;
     previewImg();
   } else {
     document.getElementById('pId').value='';
@@ -1290,12 +1285,13 @@ function updateDescPreview(){
   out.innerHTML = html || '<div class="pd-empty">Nothing to preview yet — start typing in the Write tab.</div>';
 }
 
-/* SAVE */
+/* SAVE — writes to BOTH brandinn_users and brandinn_subdomains as a CHILD key */
 async function saveProduct(e){
   e.preventDefault();
   if(!hasPermission('shop') && currentRole!=='owner'){toast('You don\'t have permission to save products','err');return}
   const ownerUid=currentBusiness&&currentBusiness.uid;
-  if(!ownerUid){toast('No business resolved','err');return}
+  const slug=currentBusiness&&currentBusiness.slug;
+  if(!ownerUid||!slug){toast('No business resolved','err');return}
 
   const btn=document.getElementById('saveBtn');
   const id=document.getElementById('pId').value;
@@ -1305,7 +1301,7 @@ async function saveProduct(e){
   if(price===''||isNaN(Number(price))||Number(price)<0){toast('Enter a valid price','err');return}
 
   const productId=id||genId();
-  const isActive=document.getElementById('pActive').checked === true;
+  const isActive=document.getElementById('pActive').checked===true;
   const imgUrl=document.getElementById('pImg').value.trim();
   const descText=document.getElementById('pDesc').value.trim();
 
@@ -1326,12 +1322,14 @@ async function saveProduct(e){
   };
 
   const idx=products.findIndex(p=>p.id===productId);
-  if(idx>=0){products[idx]={...products[idx],...prod}}
-  else{prod.createdAt=Date.now();products.push(prod)}
+  if(idx<0) prod.createdAt=Date.now();
 
   btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Saving…';
   try{
-    await db.ref('brandinn_users/'+ownerUid+'/pageData/products').set(products);
+    await Promise.all([
+      db.ref(`brandinn_users/${ownerUid}/pageData/products/${productId}`).set(prod),
+      db.ref(`brandinn_subdomains/${slug}/pageData/products/${productId}`).set(prod)
+    ]);
     toast(idx>=0?'Product updated':'Product added','suc');
     closeProdModal();
   }catch(err){
@@ -1345,12 +1343,15 @@ async function saveProduct(e){
 async function deleteProduct(id){
   if(!hasPermission('shop') && currentRole!=='owner'){toast('You don\'t have permission to delete products','err');return}
   const ownerUid=currentBusiness&&currentBusiness.uid;
-  if(!ownerUid)return;
+  const slug=currentBusiness&&currentBusiness.slug;
+  if(!ownerUid||!slug)return;
   const p=products.find(x=>x.id===id);if(!p)return;
   if(!confirm(`Delete "${p.name||p.title||'this product'}"? This cannot be undone.`))return;
-  products=products.filter(x=>x.id!==id);
   try{
-    await db.ref('brandinn_users/'+ownerUid+'/pageData/products').set(products);
+    await Promise.all([
+      db.ref(`brandinn_users/${ownerUid}/pageData/products/${id}`).remove(),
+      db.ref(`brandinn_subdomains/${slug}/pageData/products/${id}`).remove()
+    ]);
     toast('Product deleted','suc');
   }catch(err){console.error(err);toast('Delete failed: '+(err.code||err.message),'err')}
 }
@@ -1362,7 +1363,7 @@ window.onFilter=onFilter;
 window.onCategoryInput=onCategoryInput;
 window.onCategoryFocus=onCategoryFocus;
 
-/* SETTINGS */
+/* SETTINGS — mirrors to brandinn_subdomains too */
 function loadSettings(){
   const shop=shopSettings||{};
   const pms=Array.isArray(shop.paymentMethods)?shop.paymentMethods:['mpesa','cod'];
@@ -1379,7 +1380,8 @@ function togglePM(el){el.classList.toggle('on')}
 async function saveSettings(){
   if(!hasPermission('shop') && currentRole!=='owner'){toast('You don\'t have permission to save settings','err');return}
   const ownerUid=currentBusiness&&currentBusiness.uid;
-  if(!ownerUid){toast('No business resolved','err');return}
+  const slug=currentBusiness&&currentBusiness.slug;
+  if(!ownerUid||!slug){toast('No business resolved','err');return}
 
   const btn=document.getElementById('setSave');
   const pms=[...document.querySelectorAll('#pmChips .chip.on')].map(c=>c.dataset.pm);
@@ -1400,7 +1402,10 @@ async function saveSettings(){
   };
   btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Saving…';
   try{
-    await db.ref('brandinn_users/'+ownerUid+'/pageData/shop').set(shop);
+    await Promise.all([
+      db.ref(`brandinn_users/${ownerUid}/pageData/shop`).set(shop),
+      db.ref(`brandinn_subdomains/${slug}/pageData/shop`).set(shop)
+    ]);
     shopSettings=shop;
     toast('Settings saved','suc');
   }catch(err){console.error(err);toast('Save failed: '+(err.code||err.message),'err')}
@@ -1421,7 +1426,6 @@ document.addEventListener('input',e=>{
   }
 });
 
-/* Keep the visibility label in sync with the checkbox */
 document.addEventListener('change',e=>{
   if(e.target && e.target.id==='pActive') updateActiveLabel();
 });
