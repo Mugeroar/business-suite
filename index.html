@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ca8a04">
-<title>Janta · Internal Operations</title>
-<meta name="description" content="Janta — internal operations platform. Apps, workspaces and brand pages for Janta staff.">
-<link rel="icon" type="image/x-icon" href="https://i.postimg.cc/rFfXDj3L/kazinni-removebg-preview-1.png">
-<link rel="apple-touch-icon" href="https://i.postimg.cc/rFfXDj3L/kazinni-removebg-preview-1.png">
+<meta name="theme-color" content="#5b21b6">
+<title>BrandInn Suite</title>
+<meta name="description" content="BrandInn Suite — internal business operations platform.">
+<link rel="icon" href="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@400;500;600;700;800;900&family=General+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
@@ -15,324 +15,274 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --gold:#ca8a04;
-  --gold-dark:#a16207;
-  --gold-soft:#fef3c7;
-  --gold-grad:linear-gradient(135deg,#ca8a04 0%,#eab308 50%,#fbbf24 100%);
-  --ink:#0f0f1e;
-  --ink-2:#1a1a2e;
-  --ink-3:#2d2d4a;
-  --t1:#0f0f1e;
-  --t2:#4a4a5e;
-  --t3:#6b7280;
-  --bl:#e9ecef;
-  --bl-2:#d1d5db;
-  --surface:#fff;
-  --surface-2:#faf9f7;
-  --surface-3:#f4f3f1;
+  /* Purple theme pulled from the BrandInn logo */
+  --p-900:#2e1065;
+  --p-800:#3b0764;
+  --p-700:#4c1d95;
+  --p-600:#5b21b6;
+  --p-500:#6d28d9;
+  --p-400:#7c3aed;
+  --p-300:#8b5cf6;
+  --p-200:#a855f7;
+  --p-100:#c084fc;
+  --p-050:#ede9fe;
+  --p-025:#f5f3ff;
+
+  --ink:#1a0f2e;
+  --t1:#2e1065;
+  --t2:#5b4a7a;
+  --t3:#8b7aa8;
+  --bl:rgba(124,58,237,.14);
   --suc:#10b981;
   --warn:#f59e0b;
   --dan:#ef4444;
-  --info:#3b82f6;
-  --purple:#8b5cf6;
-  --pink:#ec4899;
-  --cyan:#0891b2;
-  --H:60px;
-  --pad-x:clamp(1.25rem,4vw,5rem);
-  --m365-shadow:0 6.4px 14.4px 0 rgba(0,0,0,.132),0 1.2px 3.6px 0 rgba(0,0,0,.108);
+
+  --grad:linear-gradient(135deg,#5b21b6,#7c3aed 50%,#a855f7);
+  --grad-soft:linear-gradient(135deg,#ede9fe,#f5f3ff);
+  --H:68px;
+
+  --pad-x:clamp(1.5rem,4vw,5rem);
 }
+
 html{scroll-behavior:smooth}
-body{font-family:'General Sans',sans-serif;background:var(--surface-2);color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
+body{font-family:'General Sans',sans-serif;background:#faf8ff;color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes modalIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
-@keyframes bgFade{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 
-/* ============================================================
-   NAV
-   ============================================================ */
-.nav{position:sticky;top:0;z-index:100;height:var(--H);background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bl)}
+/* ============ NAV ============ */
+.nav{position:sticky;top:0;z-index:100;height:var(--H);background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bl)}
 .nav-in{height:100%;padding:0 var(--pad-x);display:flex;align-items:center;justify-content:space-between;gap:2rem}
 .logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
-.logo-img{width:34px;height:34px;object-fit:contain;flex-shrink:0}
+.logo-img{width:38px;height:38px;border-radius:10px;object-fit:cover;background:#fff;border:1px solid var(--bl);flex-shrink:0}
 .logo-t{display:flex;flex-direction:column;line-height:1}
-.logo-t .m{font-family:'Clash Display',sans-serif;font-size:1.15rem;font-weight:700;color:var(--ink);letter-spacing:-.045em;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.logo-t .s{font-size:.5rem;font-weight:800;color:var(--t3);letter-spacing:1.8px;text-transform:uppercase;margin-top:2px;font-family:'Satoshi',sans-serif}
+.logo-t .m{font-family:'Clash Display',sans-serif;font-size:1.08rem;font-weight:700;color:var(--p-700);letter-spacing:-.3px}
+.logo-t .s{font-size:.52rem;font-weight:800;color:var(--p-400);letter-spacing:1.8px;text-transform:uppercase;margin-top:2px;font-family:'Satoshi',sans-serif}
 .nav-right{display:flex;align-items:center;gap:.4rem}
-.nav-link{font-family:'Satoshi',sans-serif;font-size:.82rem;font-weight:600;color:var(--t2);text-decoration:none;padding:.5rem .85rem;border-radius:6px;transition:color .2s,background .2s;background:none;border:none;cursor:pointer}
-.nav-link:hover{color:var(--ink);background:var(--surface-3)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.6rem 1.25rem;border-radius:6px;font-family:'Satoshi',sans-serif;font-weight:700;font-size:.82rem;text-decoration:none;border:none;cursor:pointer;transition:all .2s;white-space:nowrap}
-.btn-pr{background:var(--ink);color:#fff;box-shadow:0 2px 8px rgba(15,15,30,.15)}
-.btn-pr:hover{background:var(--gold);box-shadow:0 4px 14px rgba(202,138,4,.3)}
-.btn-gh{background:transparent;color:var(--ink);border:1px solid var(--bl-2)}
-.btn-gh:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+.nav-link{font-family:'Satoshi',sans-serif;font-size:.82rem;font-weight:600;color:var(--t2);text-decoration:none;padding:.5rem .85rem;border-radius:8px;transition:color .2s,background .2s}
+.nav-link:hover{color:var(--p-600);background:var(--p-025)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.6rem 1.25rem;border-radius:8px;font-family:'Satoshi',sans-serif;font-weight:700;font-size:.82rem;text-decoration:none;border:none;cursor:pointer;transition:all .2s;white-space:nowrap}
+.btn-pr{background:var(--p-600);color:#fff}
+.btn-pr:hover{background:var(--p-700)}
+.btn-gh{background:transparent;color:var(--p-700);border:1px solid var(--bl)}
+.btn-gh:hover{border-color:var(--p-400);background:var(--p-025)}
 .btn-lg{padding:.85rem 1.7rem;font-size:.88rem}
-.btn-white{background:#fff;color:var(--ink)}
-.btn-white:hover{background:var(--surface-3)}
+.btn-white{background:#fff;color:var(--p-700)}
+.btn-white:hover{background:var(--p-050)}
 .btn-white-gh{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
 .btn-white-gh:hover{background:rgba(255,255,255,.1)}
 
-/* ============================================================
-   HERO
-   ============================================================ */
-.hero{position:relative;padding:4.5rem var(--pad-x) 5rem;background:linear-gradient(135deg,#0f0f1e 0%,#1a1a2e 50%,#2d2d4a 100%);color:#fff;overflow:hidden}
+/* ============ HERO ============ */
+.hero{position:relative;padding:5rem var(--pad-x) 5.5rem;background:linear-gradient(135deg,#2e1065 0%,#4c1d95 45%,#7c3aed 100%);color:#fff;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;background:
-  radial-gradient(circle at 15% 25%,rgba(234,179,8,.18),transparent 45%),
-  radial-gradient(circle at 85% 70%,rgba(251,191,36,.12),transparent 50%);pointer-events:none}
+  radial-gradient(circle at 15% 30%,rgba(192,132,252,.28),transparent 45%),
+  radial-gradient(circle at 85% 70%,rgba(139,92,246,.22),transparent 50%);
+  pointer-events:none}
 .hero::after{content:'';position:absolute;inset:0;
   background-image:
     linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
     linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
-  background-size:48px 48px;pointer-events:none;
+  background-size:48px 48px;
+  pointer-events:none;
   mask-image:radial-gradient(circle at center,black 40%,transparent 85%);
   -webkit-mask-image:radial-gradient(circle at center,black 40%,transparent 85%)}
 .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center;max-width:1560px;margin:0 auto}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:'Satoshi',sans-serif;font-size:.7rem;font-weight:800;color:rgba(255,255,255,.85);letter-spacing:1.8px;text-transform:uppercase;margin-bottom:1.2rem;padding:.35rem .85rem;border:1px solid rgba(255,255,255,.18);border-radius:100px;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
-.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
-.hero h1{font-family:'Clash Display',sans-serif;font-size:3.1rem;font-weight:700;letter-spacing:-.035em;line-height:1.06;color:#fff;margin-bottom:1.3rem;animation:up .5s ease both}
-.hero h1 .accent{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#c084fc;box-shadow:0 0 10px #c084fc}
+.hero h1{font-family:'Clash Display',sans-serif;font-size:3.2rem;font-weight:700;letter-spacing:-.035em;line-height:1.06;color:#fff;margin-bottom:1.3rem;animation:up .5s ease both}
+.hero h1 .accent{background:linear-gradient(135deg,#c084fc,#e9d5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .hero p.lede{font-size:1.02rem;line-height:1.7;color:rgba(255,255,255,.78);max-width:560px;margin-bottom:2rem;animation:up .5s ease .05s both}
 .hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;animation:up .5s ease .1s both}
 .hero-actions .btn-lg{padding:.9rem 1.8rem}
 .hero-note{margin-top:1.6rem;font-size:.78rem;color:rgba(255,255,255,.6);font-family:'Satoshi',sans-serif;display:flex;align-items:center;gap:.55rem;animation:up .5s ease .15s both}
-.hero-note i{color:var(--gold);font-size:.7rem}
+.hero-note i{color:rgba(255,255,255,.5);font-size:.7rem}
 
-/* Hero mockup */
+/* Hero mockup — solid white card, calm */
 .mockup{position:relative;animation:up .7s ease .15s both}
 .mockup-card{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 30px 80px rgba(0,0,0,.35);overflow:hidden}
-.mockup-bar{display:flex;align-items:center;gap:.4rem;padding:.7rem .9rem;background:var(--surface-2);border-bottom:1px solid var(--bl)}
-.mockup-bar .dot{width:9px;height:9px;border-radius:50%;background:#d1d5db}
+.mockup-bar{display:flex;align-items:center;gap:.4rem;padding:.7rem .9rem;background:#faf8ff;border-bottom:1px solid var(--bl)}
+.mockup-bar .dot{width:9px;height:9px;border-radius:50%;background:#d8b4fe}
 .mockup-bar .url{margin-left:.6rem;font-family:'Satoshi',sans-serif;font-size:.66rem;color:var(--t3);background:#fff;padding:.22rem .65rem;border-radius:5px;border:1px solid var(--bl)}
 .mockup-body{padding:1.1rem;background:#fff}
 .mk-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
 .mk-biz{display:flex;align-items:center;gap:.55rem}
-.mk-biz .av{width:30px;height:30px;border-radius:8px;background:var(--gold-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;font-family:'Satoshi',sans-serif}
-.mk-biz .nm{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.8rem;color:var(--ink)}
+.mk-biz .av{width:30px;height:30px;border-radius:8px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;font-family:'Satoshi',sans-serif}
+.mk-biz .nm{font-family:'Satoshi',sans-serif;font-weight:700;font-size:.8rem;color:var(--p-800)}
 .mk-biz .pl{font-size:.58rem;color:var(--t3);font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-top:1px}
 .mk-status{display:flex;align-items:center;gap:.35rem;font-size:.6rem;font-family:'Satoshi',sans-serif;font-weight:700;color:#047857;background:#ecfdf5;padding:.22rem .5rem;border-radius:5px;letter-spacing:.3px}
 .mk-status .d{width:5px;height:5px;border-radius:50%;background:#047857}
 .mk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.9rem}
-.mk-stat{background:var(--surface-2);border:1px solid var(--bl);border-radius:9px;padding:.65rem .7rem}
+.mk-stat{background:#faf8ff;border:1px solid var(--bl);border-radius:9px;padding:.65rem .7rem}
 .mk-stat .l{font-size:.55rem;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;font-family:'Satoshi',sans-serif;font-weight:700;margin-bottom:.25rem}
-.mk-stat .v{font-family:'Clash Display',sans-serif;font-size:1rem;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.mk-stat .v{font-family:'Clash Display',sans-serif;font-size:1rem;font-weight:700;color:var(--p-800);letter-spacing:-.02em}
 .mk-rows{background:#fff;border:1px solid var(--bl);border-radius:9px;padding:.3rem .7rem}
 .mk-row{display:flex;align-items:center;gap:.55rem;padding:.5rem 0;border-bottom:1px solid var(--bl)}
 .mk-row:last-child{border-bottom:none}
-.mk-row .ic{width:24px;height:24px;border-radius:6px;background:var(--gold-soft);color:var(--gold-dark);display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0}
-.mk-row .tx{flex:1;font-family:'Satoshi',sans-serif;font-size:.7rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-row .ic{width:24px;height:24px;border-radius:6px;background:var(--p-050);color:var(--p-600);display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0}
+.mk-row .tx{flex:1;font-family:'Satoshi',sans-serif;font-size:.7rem;font-weight:600;color:var(--p-800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mk-row .sp{font-size:.55rem;font-weight:700;padding:.12rem .45rem;border-radius:5px;text-transform:uppercase;letter-spacing:.3px;font-family:'Satoshi',sans-serif}
 .mk-row .sp.p{background:#fef3c7;color:#a16207}
-.mk-row .sp.s{background:var(--gold-soft);color:var(--gold-dark)}
+.mk-row .sp.s{background:var(--p-050);color:var(--p-600)}
 .mk-row .sp.d{background:#d1fae5;color:#047857}
 
-/* ============================================================
-   SECTIONS
-   ============================================================ */
-section{padding:5rem var(--pad-x)}
+/* ============ SECTIONS — full width ============ */
+section{padding:5.5rem var(--pad-x)}
 .sec-inner{max-width:1560px;margin:0 auto}
 .sec-head{max-width:720px;margin-bottom:3rem}
-.sec-eyebrow{display:inline-block;font-family:'Satoshi',sans-serif;font-size:.66rem;font-weight:800;color:var(--gold-dark);letter-spacing:1.8px;text-transform:uppercase;margin-bottom:.9rem;padding:.3rem .8rem;background:var(--gold-soft);border-radius:100px}
-.sec-head h2{font-family:'Clash Display',sans-serif;font-size:2.2rem;font-weight:700;letter-spacing:-.03em;line-height:1.18;color:var(--ink);margin-bottom:.9rem}
+.sec-eyebrow{display:inline-block;font-family:'Satoshi',sans-serif;font-size:.66rem;font-weight:800;color:var(--p-600);letter-spacing:1.8px;text-transform:uppercase;margin-bottom:.9rem;padding:.3rem .8rem;background:var(--p-050);border-radius:100px}
+.sec-head h2{font-family:'Clash Display',sans-serif;font-size:2.2rem;font-weight:700;letter-spacing:-.03em;line-height:1.18;color:var(--p-800);margin-bottom:.9rem}
 .sec-head p{font-size:.98rem;line-height:1.7;color:var(--t2)}
 
-/* ============================================================
-   APPS — primary content
-   ============================================================ */
-.sec-apps{background:#fff}
-.apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.app-card{background:#fff;border:1px solid var(--bl);border-radius:14px;padding:1.6rem 1.5rem 1.4rem;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:.85rem;transition:all .2s;position:relative;overflow:hidden}
-.app-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold-grad);transform:scaleX(0);transform-origin:left;transition:transform .3s}
-.app-card:hover::before{transform:scaleX(1)}
-.app-card:hover{transform:translateY(-3px);box-shadow:0 20px 45px rgba(15,15,30,.08);border-color:rgba(202,138,4,.25)}
-.app-ic{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;transition:transform .2s}
-.app-card:hover .app-ic{transform:scale(1.06) rotate(3deg)}
-.app-name{font-family:'Satoshi',sans-serif;font-size:1rem;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.25}
-.app-desc{font-size:.82rem;color:var(--t2);line-height:1.55;flex:1}
-.app-cta{display:inline-flex;align-items:center;gap:.35rem;font-family:'Satoshi',sans-serif;font-weight:700;font-size:.74rem;color:var(--gold-dark);margin-top:.15rem;letter-spacing:.02em;text-transform:uppercase}
-.app-badge{display:inline-block;font-family:'Satoshi',sans-serif;font-size:.55rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:2px 7px;border-radius:4px;background:var(--gold-soft);color:var(--gold-dark);margin-left:.4rem;vertical-align:middle}
-
-/* ============================================================
-   BRAND PAGES — below apps
-   ============================================================ */
-.sec-brands{background:linear-gradient(180deg,var(--surface-2),#f4f3f1)}
-.brands-intro{max-width:720px;margin-bottom:2.2rem}
-.brands-list{background:#fff;border:1px solid var(--bl);border-radius:14px;overflow:hidden}
-.brand-row{display:flex;align-items:center;gap:1rem;padding:1rem 1.3rem;border-bottom:1px solid var(--bl);transition:background .15s}
-.brand-row:last-child{border-bottom:none}
-.brand-row:hover{background:var(--surface-2)}
-.brand-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
-.brand-info{flex:1;min-width:0}
-.brand-name{font-family:'Satoshi',sans-serif;font-size:.92rem;font-weight:700;color:var(--ink);line-height:1.3}
-.brand-desc{font-size:.78rem;color:var(--t3);line-height:1.4;margin-top:1px}
-.brand-status{font-family:'Satoshi',sans-serif;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;padding:.2rem .6rem;border-radius:100px;background:var(--surface-3);color:var(--t3);flex-shrink:0;white-space:nowrap}
-.brand-row:hover .brand-status{background:var(--gold-soft);color:var(--gold-dark)}
-
-/* ============================================================
-   CAPABILITIES (kept from BrandInn structure)
-   ============================================================ */
+/* Section: Capabilities — purple-tinted surface */
 .sec-caps{background:#fff}
 .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bl);border:1px solid var(--bl);border-radius:16px;overflow:hidden}
 .cap{background:#fff;padding:2.2rem 2rem;transition:background .2s}
-.cap:hover{background:var(--surface-2)}
-.cap .cap-ic{width:44px;height:44px;border-radius:11px;background:var(--gold-soft);color:var(--gold-dark);display:flex;align-items:center;justify-content:center;font-size:1.05rem;margin-bottom:1.2rem}
-.cap h3{font-family:'Satoshi',sans-serif;font-size:1rem;font-weight:800;color:var(--ink);margin-bottom:.5rem;letter-spacing:-.01em}
+.cap:hover{background:var(--p-025)}
+.cap .cap-ic{width:44px;height:44px;border-radius:11px;background:var(--p-050);color:var(--p-600);display:flex;align-items:center;justify-content:center;font-size:1.05rem;margin-bottom:1.2rem}
+.cap h3{font-family:'Satoshi',sans-serif;font-size:1rem;font-weight:800;color:var(--p-800);margin-bottom:.5rem;letter-spacing:-.01em}
 .cap p{font-size:.85rem;line-height:1.65;color:var(--t2)}
 
-/* ============================================================
-   DETAIL — how it works
-   ============================================================ */
-.sec-detail{background:linear-gradient(180deg,#faf9f7,#f4f3f1)}
+/* Section: Detail — soft purple background */
+.sec-detail{background:linear-gradient(180deg,#faf8ff,#f5f3ff)}
 .detail{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:3rem 0}
 .detail + .detail{border-top:1px solid var(--bl)}
 .detail.rev .detail-txt{order:2}
 .detail.rev .detail-vis{order:1}
-.detail-txt .tag{font-family:'Satoshi',sans-serif;font-size:.64rem;font-weight:800;color:var(--gold-dark);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.8rem;display:block}
-.detail-txt h3{font-family:'Clash Display',sans-serif;font-size:1.7rem;font-weight:700;letter-spacing:-.025em;line-height:1.22;color:var(--ink);margin-bottom:.9rem}
+.detail-txt .tag{font-family:'Satoshi',sans-serif;font-size:.64rem;font-weight:800;color:var(--p-600);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.8rem;display:block}
+.detail-txt h3{font-family:'Clash Display',sans-serif;font-size:1.7rem;font-weight:700;letter-spacing:-.025em;line-height:1.22;color:var(--p-800);margin-bottom:.9rem}
 .detail-txt p{font-size:.92rem;line-height:1.7;color:var(--t2);margin-bottom:1.3rem}
 .detail-list{list-style:none;display:flex;flex-direction:column;gap:.6rem}
 .detail-list li{display:flex;align-items:flex-start;gap:.6rem;font-size:.85rem;color:var(--t2);line-height:1.55}
-.detail-list li i{color:var(--gold);font-size:.32rem;margin-top:.32rem;flex-shrink:0}
-.detail-vis{background:#fff;border:1px solid var(--bl);border-radius:16px;padding:1.4rem;box-shadow:0 20px 50px rgba(15,15,30,.06)}
+.detail-list li i{color:var(--p-400);font-size:.7rem;margin-top:.32rem;flex-shrink:0}
+.detail-vis{background:#fff;border:1px solid var(--bl);border-radius:16px;padding:1.4rem;box-shadow:0 20px 50px rgba(91,33,182,.08)}
 
-.ui-card{background:var(--surface-2);border:1px solid var(--bl);border-radius:10px;padding:.9rem 1rem;margin-bottom:.6rem}
+/* Mini UI cards inside detail */
+.ui-card{background:#faf8ff;border:1px solid var(--bl);border-radius:10px;padding:.9rem 1rem;margin-bottom:.6rem}
 .ui-card:last-child{margin-bottom:0}
 .ui-card .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem}
-.ui-card .ttl{font-family:'Satoshi',sans-serif;font-size:.75rem;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:.4rem}
-.ui-card .ttl i{color:var(--gold);font-size:.7rem}
+.ui-card .ttl{font-family:'Satoshi',sans-serif;font-size:.75rem;font-weight:700;color:var(--p-800);display:flex;align-items:center;gap:.4rem}
+.ui-card .ttl i{color:var(--p-500);font-size:.7rem}
 .ui-card .pill{font-size:.55rem;font-weight:700;padding:.15rem .45rem;border-radius:5px;font-family:'Satoshi',sans-serif;text-transform:uppercase;letter-spacing:.3px}
 .ui-card .pill.green{background:#d1fae5;color:#047857}
 .ui-card .pill.amber{background:#fef3c7;color:#a16207}
 .ui-card .pill.red{background:#fee2e2;color:#b91c1c}
+.bar-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.bar-row:last-child{margin-bottom:0}
+.bar-row .lb{font-family:'Satoshi',sans-serif;font-size:.68rem;font-weight:600;color:var(--t2);width:64px;flex-shrink:0}
+.bar-row .bar{flex:1;height:6px;background:#e9d5ff;border-radius:100px;overflow:hidden}
+.bar-row .bar span{display:block;height:100%;border-radius:100px;background:var(--p-500)}
+.bar-row .vl{font-family:'Satoshi',sans-serif;font-size:.68rem;font-weight:700;color:var(--p-800);width:34px;text-align:right;flex-shrink:0}
 
-/* ============================================================
-   ROLES
-   ============================================================ */
-.sec-roles{background:linear-gradient(135deg,#0f0f1e 0%,#1a1a2e 50%,#2d2d4a 100%);color:#fff;position:relative;overflow:hidden}
-.sec-roles::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(234,179,8,.15),transparent 50%);pointer-events:none}
+/* Section: Roles — deep purple background (bold contrast) */
+.sec-roles{background:linear-gradient(135deg,#2e1065 0%,#4c1d95 50%,#5b21b6 100%);color:#fff;position:relative;overflow:hidden}
+.sec-roles::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(192,132,252,.2),transparent 50%);pointer-events:none}
 .sec-roles .sec-inner{position:relative;z-index:2}
-.sec-roles .sec-eyebrow{background:rgba(255,255,255,.1);color:#fbbf24}
+.sec-roles .sec-eyebrow{background:rgba(255,255,255,.1);color:#e9d5ff}
 .sec-roles .sec-head h2{color:#fff}
 .sec-roles .sec-head p{color:rgba(255,255,255,.7)}
 .roles{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
 .role{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:1.6rem 1.4rem;transition:background .2s,border-color .2s}
-.role:hover{background:rgba(255,255,255,.09);border-color:rgba(234,179,8,.3)}
-.role .r-ic{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.1);color:#fbbf24;display:flex;align-items:center;justify-content:center;font-size:.95rem;margin-bottom:1rem}
+.role:hover{background:rgba(255,255,255,.09);border-color:rgba(192,132,252,.3)}
+.role .r-ic{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.1);color:#e9d5ff;display:flex;align-items:center;justify-content:center;font-size:.95rem;margin-bottom:1rem}
 .role h4{font-family:'Satoshi',sans-serif;font-size:.9rem;font-weight:800;color:#fff;margin-bottom:.4rem}
 .role p{font-size:.78rem;line-height:1.55;color:rgba(255,255,255,.65)}
 
-/* ============================================================
-   FOOTER
-   ============================================================ */
-footer{background:#0a0a14;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2rem}
+/* ============ FOOTER ============ */
+footer{background:#1e0b3d;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2rem}
 .foot-in{max-width:1560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 .foot-left{display:flex;align-items:center;gap:1rem;font-size:.78rem;color:rgba(255,255,255,.55);font-family:'Satoshi',sans-serif}
-.foot-left img{width:28px;height:28px;object-fit:contain;opacity:.9}
+.foot-left img{width:30px;height:30px;border-radius:7px;object-fit:cover;border:1px solid rgba(255,255,255,.1)}
 .foot-links{display:flex;gap:1.5rem;font-size:.78rem;font-family:'Satoshi',sans-serif}
 .foot-links a{color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s}
 .foot-links a:hover{color:#fff}
 
-/* ============================================================
-   SIGN-IN MODAL — centered fade, NOT slide-from-bottom
-   ============================================================ */
-.modal-bg{position:fixed;inset:0;z-index:1000;background:rgba(15,15,30,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:1.5rem;animation:bgFade .2s ease}
+/* ============ SIGN-IN MODAL ============ */
+.modal-bg{position:fixed;inset:0;z-index:1000;background:rgba(30,11,61,.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:1.5rem}
 .modal-bg.on{display:flex}
-.modal{background:#fff;border-radius:16px;padding:2.3rem 2.1rem;max-width:400px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:modalIn .25s cubic-bezier(.2,.8,.2,1);position:relative}
+.modal{background:#fff;border-radius:16px;padding:2.3rem 2.1rem;max-width:400px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:modalIn .25s ease;position:relative}
 .modal .close{position:absolute;top:1rem;right:1rem;width:32px;height:32px;border-radius:8px;background:transparent;border:none;color:var(--t3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:background .2s,color .2s}
-.modal .close:hover{background:var(--surface-3);color:var(--ink)}
+.modal .close:hover{background:var(--p-050);color:var(--p-700)}
 .modal-logo{display:flex;flex-direction:column;align-items:center;margin-bottom:1.5rem}
-.modal-logo .lg{width:56px;height:56px;border-radius:14px;background:var(--gold-grad);display:flex;align-items:center;justify-content:center;margin-bottom:.9rem;box-shadow:0 12px 30px rgba(202,138,4,.28)}
-.modal-logo .lg i{color:#fff;font-size:1.4rem}
-.modal-logo h2{font-family:'Clash Display',sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-align:center}
+.modal-logo img{width:56px;height:56px;border-radius:14px;object-fit:cover;border:1px solid var(--bl);margin-bottom:.9rem}
+.modal-logo h2{font-family:'Clash Display',sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:-.02em;color:var(--p-800);text-align:center}
 .modal-logo p{font-size:.78rem;color:var(--t3);text-align:center;margin-top:.25rem;font-family:'Satoshi',sans-serif}
-.modal label{display:block;font-size:.68rem;font-weight:800;color:var(--t2);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.4px;font-family:'Satoshi',sans-serif}
-.modal input{width:100%;padding:.8rem .95rem;border:1px solid var(--bl);border-radius:9px;font-size:.88rem;font-family:inherit;background:var(--surface-2);margin-bottom:1rem;transition:border-color .2s,background .2s;color:var(--ink)}
-.modal input:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(202,138,4,.12)}
-.modal button[type=submit]{width:100%;padding:.85rem;background:var(--ink);color:#fff;border:none;border-radius:9px;font-weight:700;font-size:.88rem;font-family:'Satoshi',sans-serif;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:.5rem;box-shadow:0 4px 12px rgba(15,15,30,.15)}
-.modal button[type=submit]:hover:not(:disabled){background:var(--gold);box-shadow:0 8px 20px rgba(202,138,4,.3)}
+.modal label{display:block;font-size:.68rem;font-weight:800;color:var(--p-700);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.4px;font-family:'Satoshi',sans-serif}
+.modal input{width:100%;padding:.8rem .95rem;border:1px solid var(--bl);border-radius:9px;font-size:.88rem;font-family:inherit;background:#faf8ff;margin-bottom:1rem;transition:border-color .2s,background .2s;color:var(--p-800)}
+.modal input:focus{outline:none;border-color:var(--p-500);background:#fff;box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.modal button[type=submit]{width:100%;padding:.85rem;background:var(--p-600);color:#fff;border:none;border-radius:9px;font-weight:700;font-size:.88rem;font-family:'Satoshi',sans-serif;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.modal button[type=submit]:hover:not(:disabled){background:var(--p-700)}
 .modal button[type=submit]:disabled{opacity:.6;cursor:not-allowed}
 .modal .foot{text-align:center;font-size:.72rem;color:var(--t3);margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--bl);line-height:1.6;font-family:'Satoshi',sans-serif}
-.modal .foot strong{color:var(--gold-dark);font-weight:700}
+.modal .foot strong{color:var(--p-700);font-weight:700}
 
-/* ============================================================
-   TOASTS
-   ============================================================ */
+/* ============ TOASTS ============ */
 #toasts{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:.5rem}
 .tst{background:#fff;border-radius:10px;padding:.75rem 1rem;box-shadow:0 8px 24px rgba(0,0,0,.1);display:flex;align-items:center;gap:.55rem;font-size:.78rem;font-family:'Satoshi',sans-serif;font-weight:500;max-width:360px;border:1px solid var(--bl);animation:up .2s ease}
 .tst.suc{border-left:3px solid var(--suc)}.tst.suc i{color:var(--suc)}
 .tst.err{border-left:3px solid var(--dan)}.tst.err i{color:var(--dan)}
-.tst.inf{border-left:3px solid var(--gold)}.tst.inf i{color:var(--gold)}
+.tst.inf{border-left:3px solid var(--p-500)}.tst.inf i{color:var(--p-500)}
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
+/* ============ RESPONSIVE ============ */
 @media(max-width:1100px){
   .hero-in{grid-template-columns:1fr;gap:3rem}
   .hero h1{font-size:2.5rem}
   .mockup{max-width:560px}
-  .apps-grid{grid-template-columns:repeat(2,1fr)}
   .caps{grid-template-columns:repeat(2,1fr)}
   .roles{grid-template-columns:repeat(2,1fr)}
   .detail{grid-template-columns:1fr;gap:2rem}
   .detail.rev .detail-txt{order:1}.detail.rev .detail-vis{order:2}
 }
 @media(max-width:680px){
-  :root{--H:58px;--pad-x:1.25rem}
+  :root{--H:62px;--pad-x:1.25rem}
   .nav-link{display:none}
   .hero{padding:3rem var(--pad-x) 3.5rem}
   .hero h1{font-size:1.9rem}
   .hero p.lede{font-size:.94rem}
   section{padding:3.5rem var(--pad-x)}
   .sec-head h2{font-size:1.55rem}
-  .apps-grid{grid-template-columns:1fr}
   .caps,.roles{grid-template-columns:1fr}
   .foot-in{flex-direction:column;align-items:flex-start}
-  .brand-row{flex-wrap:wrap;gap:.5rem}
-  .brand-status{margin-left:calc(10px + 1rem)}
 }
 </style>
 </head>
 <body>
 <div id="toasts"></div>
 
-<!-- ============================================================
-     NAV
-     ============================================================ -->
+<!-- ============ NAV ============ -->
 <nav class="nav">
   <div class="nav-in">
     <a href="/" class="logo">
-      <img src="https://i.postimg.cc/rFfXDj3L/kazinni-removebg-preview-1.png" alt="Janta" class="logo-img">
+      <img src="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp" alt="BrandInn Suite" class="logo-img">
       <div class="logo-t">
-        <span class="m">Janta</span>
-        <span class="s">Operations</span>
+        <span class="m">BrandInn</span>
+        <span class="s">Suite</span>
       </div>
     </a>
     <div class="nav-right">
-      <a href="#apps" class="nav-link">Apps</a>
-      <a href="#brands" class="nav-link">Brand pages</a>
-      <a href="#capabilities" class="nav-link">Platform</a>
+      <a href="#capabilities" class="nav-link">Capabilities</a>
+      <a href="#roles" class="nav-link">Access</a>
+      <a href="#about" class="nav-link">About</a>
       <button class="btn btn-pr" onclick="openSignIn()"><i class="fas fa-sign-in-alt"></i> Sign In</button>
     </div>
   </div>
 </nav>
 
-<!-- ============================================================
-     HERO
-     ============================================================ -->
+<!-- ============ HERO ============ -->
 <header class="hero">
   <div class="hero-in">
     <div>
       <div class="hero-eyebrow"><span class="dot"></span> Internal Operations Platform</div>
-      <h1>Every Janta app and <span class="accent">brand page</span>, one account.</h1>
+      <h1>One workspace for <span class="accent">orders, inventory,</span> and customer operations.</h1>
       <p class="lede">
-        Janta is the internal platform Janta staff use to run task boards, workspace apps, and client brand pages. Sign in once and switch between everything your account is permitted to access.
+        BrandInn Suite is the internal dashboard used to manage business operations across multiple locations — orders, stock, inquiries, staff access, and reporting in a single place.
       </p>
       <div class="hero-actions">
-        <button class="btn btn-white btn-lg" onclick="openSignIn()"><i class="fas fa-sign-in-alt"></i> Sign in</button>
-        <a href="mailto:ops@janta.co.ke" class="btn btn-white-gh btn-lg"><i class="fas fa-envelope"></i> Request access</a>
+        <button class="btn btn-white btn-lg" onclick="openSignIn()"><i class="fas fa-sign-in-alt"></i> Sign in to dashboard</button>
+        <a href="mailto:business.brandinn@gmail.com" class="btn btn-white-gh btn-lg"><i class="fas fa-envelope"></i> Request access</a>
       </div>
       <div class="hero-note">
         <i class="fas fa-lock"></i>
-        <span>Access is granted by Janta administrators. No self-registration.</span>
+        <span>Access is restricted to authorised staff and business owners.</span>
       </div>
     </div>
 
@@ -340,28 +290,28 @@ footer{background:#0a0a14;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2
       <div class="mockup-card">
         <div class="mockup-bar">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="url">janta.app/home</span>
+          <span class="url">dashboard.brandinn.app</span>
         </div>
         <div class="mockup-body">
           <div class="mk-header">
             <div class="mk-biz">
-              <div class="av">J</div>
+              <div class="av">K</div>
               <div>
-                <div class="nm">Janta Operations</div>
-                <div class="pl">Internal workspace</div>
+                <div class="nm">Kazinni Store</div>
+                <div class="pl">Complete Branding</div>
               </div>
             </div>
             <div class="mk-status"><span class="d"></span> Active</div>
           </div>
           <div class="mk-stats">
-            <div class="mk-stat"><div class="l">Apps</div><div class="v">6</div></div>
-            <div class="mk-stat"><div class="l">Brand pages</div><div class="v">5</div></div>
-            <div class="mk-stat"><div class="l">Open tasks</div><div class="v">—</div></div>
+            <div class="mk-stat"><div class="l">Orders Today</div><div class="v">—</div></div>
+            <div class="mk-stat"><div class="l">Revenue (Week)</div><div class="v">—</div></div>
+            <div class="mk-stat"><div class="l">Inquiries</div><div class="v">—</div></div>
           </div>
           <div class="mk-rows">
-            <div class="mk-row"><div class="ic"><i class="fas fa-list-check"></i></div><div class="tx">FlexiKazi</div><span class="sp s">Open</span></div>
-            <div class="mk-row"><div class="ic"><i class="fas fa-bullhorn"></i></div><div class="tx">Kasikazi</div><span class="sp p">Review</span></div>
-            <div class="mk-row"><div class="ic"><i class="fas fa-rocket"></i></div><div class="tx">Zindua Hub</div><span class="sp d">Active</span></div>
+            <div class="mk-row"><div class="ic"><i class="fas fa-shopping-bag"></i></div><div class="tx">Order #1042</div><span class="sp p">Pending</span></div>
+            <div class="mk-row"><div class="ic"><i class="fas fa-shopping-bag"></i></div><div class="tx">Order #1041</div><span class="sp s">Shipped</span></div>
+            <div class="mk-row"><div class="ic"><i class="fas fa-shopping-bag"></i></div><div class="tx">Order #1040</div><span class="sp d">Delivered</span></div>
           </div>
         </div>
       </div>
@@ -369,162 +319,142 @@ footer{background:#0a0a14;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2
   </div>
 </header>
 
-<!-- ============================================================
-     APPS — primary content
-     ============================================================ -->
-<section id="apps" class="sec-apps">
-  <div class="sec-inner">
-    <div class="sec-head">
-      <div class="sec-eyebrow">Apps</div>
-      <h2>Janta apps, all in one place</h2>
-      <p>Every task board, marketplace, and assistant inside the Janta platform. Apps your account can access appear here after sign-in.</p>
-    </div>
-
-    <div class="apps-grid" id="appsGrid"><!-- rendered by JS --></div>
-  </div>
-</section>
-
-<!-- ============================================================
-     BRAND PAGES — below apps
-     ============================================================ -->
-<section id="brands" class="sec-brands">
-  <div class="sec-inner">
-    <div class="sec-head">
-      <div class="sec-eyebrow">Brand pages</div>
-      <h2>Client brand pages</h2>
-      <p>Each brand page is a self-contained workspace for a Janta client — orders, catalogues, analytics, and team access scoped to that business.</p>
-    </div>
-
-    <div class="brands-list" id="brandsList"><!-- rendered by JS --></div>
-  </div>
-</section>
-
-<!-- ============================================================
-     CAPABILITIES — how the platform works
-     ============================================================ -->
+<!-- ============ CAPABILITIES ============ -->
 <section id="capabilities" class="sec-caps">
   <div class="sec-inner">
     <div class="sec-head">
-      <div class="sec-eyebrow">Platform</div>
-      <h2>How the platform works</h2>
-      <p>What Janta does, in plain operational terms.</p>
+      <div class="sec-eyebrow">Capabilities</div>
+      <h2>What the platform covers</h2>
+      <p>Each module is designed for day-to-day operations — no setup overhead, no unnecessary features.</p>
     </div>
     <div class="caps">
       <div class="cap">
-        <div class="cap-ic"><i class="fas fa-fingerprint"></i></div>
-        <h3>One account</h3>
-        <p>Sign in once. Every app and brand page your account is permitted to access appears in the rail. No separate passwords per tool.</p>
+        <div class="cap-ic"><i class="fas fa-receipt"></i></div>
+        <h3>Orders</h3>
+        <p>Track every order from placement to delivery. Update statuses, view customer details, and monitor revenue.</p>
       </div>
       <div class="cap">
-        <div class="cap-ic"><i class="fas fa-user-shield"></i></div>
-        <h3>Admin-issued access</h3>
-        <p>Accounts and permissions are set by Janta administrators. You only see what you've been assigned — no self-registration.</p>
+        <div class="cap-ic"><i class="fas fa-warehouse"></i></div>
+        <h3>Inventory</h3>
+        <p>Live stock levels with configurable reorder thresholds. Alerts surface automatically when items run low.</p>
       </div>
       <div class="cap">
-        <div class="cap-ic"><i class="fas fa-layer-group"></i></div>
-        <h3>Scoped workspaces</h3>
-        <p>Each app and brand page is its own scope with its own data and team. Cross-scope data sharing is off by default.</p>
+        <div class="cap-ic"><i class="fas fa-envelope"></i></div>
+        <h3>Inquiries</h3>
+        <p>Centralised customer messages. Respond from one queue without losing track of conversations.</p>
       </div>
       <div class="cap">
-        <div class="cap-ic"><i class="fas fa-list-check"></i></div>
-        <h3>Task tracking</h3>
-        <p>Tasks assigned to you appear on the Home panel. Status changes and submissions are logged per workspace.</p>
+        <div class="cap-ic"><i class="fas fa-users"></i></div>
+        <h3>Team & Access</h3>
+        <p>Role-based permissions for owners, managers, operators, staff, and accountants. Invite and revoke access at any time.</p>
       </div>
       <div class="cap">
-        <div class="cap-ic"><i class="fas fa-graduation-cap"></i></div>
-        <h3>Learning built in</h3>
-        <p>Staff courses, certificates, and mentorship live inside Janta — no separate LMS to log into.</p>
+        <div class="cap-ic"><i class="fas fa-briefcase"></i></div>
+        <h3>Multi-Business</h3>
+        <p>Manage several businesses from one account. Switch between them without signing out.</p>
       </div>
       <div class="cap">
-        <div class="cap-ic"><i class="fas fa-wave-square"></i></div>
-        <h3>Audit trail</h3>
-        <p>Sign-ins, permission changes, and task state changes are logged and visible in the Activity panel.</p>
+        <div class="cap-ic"><i class="fas fa-star"></i></div>
+        <h3>Reviews</h3>
+        <p>Read and respond to customer reviews from the same dashboard where you manage orders.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     DETAIL — how apps work in practice
-     ============================================================ -->
+<!-- ============ DETAILS ============ -->
 <section id="about" class="sec-detail">
   <div class="sec-inner">
     <div class="sec-head">
-      <div class="sec-eyebrow">In practice</div>
-      <h2>What working inside Janta looks like</h2>
-      <p>Each area of the platform mirrors a real Janta operating workflow.</p>
+      <div class="sec-eyebrow">How it works</div>
+      <h2>Built around real operating workflows</h2>
+      <p>Each area of the platform mirrors the way businesses actually operate day to day.</p>
     </div>
 
     <div class="detail">
       <div class="detail-txt">
-        <span class="tag">Apps</span>
-        <h3>Task boards without spreadsheet chaos</h3>
-        <p>Tasks posted by Janta staff land on the relevant board — FlexiKazi for internal tasks, Kasikazi for public listings, CraftiKazi for craft work, Zindua Hub for tech. Accept, submit, track, done.</p>
+        <span class="tag">Orders</span>
+        <h3>Order tracking without spreadsheets</h3>
+        <p>Orders arrive in the dashboard in real time with customer details, line items, and totals. Status changes are recorded so every order has a clear history.</p>
         <ul class="detail-list">
-          <li><i class="fas fa-circle"></i> Task state: Open → Claimed → Submitted → Approved</li>
-          <li><i class="fas fa-circle"></i> Payment tracking per task</li>
-          <li><i class="fas fa-circle"></i> Task history across boards</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Status flow: Pending → Processing → Shipped → Delivered</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Daily and weekly revenue totals</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Customer history alongside each order</li>
         </ul>
       </div>
       <div class="detail-vis">
         <div class="ui-card">
           <div class="top">
-            <div class="ttl"><i class="fas fa-list-check"></i> FlexiKazi — your tasks</div>
-            <span class="pill green">In progress</span>
+            <div class="ttl"><i class="fas fa-chart-line"></i> Weekly revenue</div>
+            <span class="pill green">Tracked</span>
           </div>
-          <div class="mk-row"><div class="ic"><i class="fas fa-keyboard"></i></div><div class="tx">Data entry batch #12</div><span class="sp p">Claimed</span></div>
-          <div class="mk-row"><div class="ic"><i class="fas fa-table-cells"></i></div><div class="tx">Sheet cleanup — Mugera</div><span class="sp s">Submitted</span></div>
-          <div class="mk-row"><div class="ic"><i class="fas fa-check"></i></div><div class="tx">Client onboarding docs</div><span class="sp d">Approved</span></div>
+          <div class="bar-row"><span class="lb">Mon</span><div class="bar"><span style="width:42%"></span></div><span class="vl">—</span></div>
+          <div class="bar-row"><span class="lb">Tue</span><div class="bar"><span style="width:58%"></span></div><span class="vl">—</span></div>
+          <div class="bar-row"><span class="lb">Wed</span><div class="bar"><span style="width:35%"></span></div><span class="vl">—</span></div>
+          <div class="bar-row"><span class="lb">Thu</span><div class="bar"><span style="width:78%"></span></div><span class="vl">—</span></div>
+          <div class="bar-row"><span class="lb">Fri</span><div class="bar"><span style="width:64%"></span></div><span class="vl">—</span></div>
         </div>
       </div>
     </div>
 
     <div class="detail rev">
       <div class="detail-txt">
-        <span class="tag">Brand pages</span>
-        <h3>Each brand page is its own workspace</h3>
-        <p>Brand pages like Fusion Foods, DSOG Fashion, or BrandInn are self-contained client workspaces with their own data and team. Access is per-brand, so a manager on one brand doesn't see another.</p>
+        <span class="tag">Inventory</span>
+        <h3>Stock visibility across every product</h3>
+        <p>Set reorder levels per product. The platform monitors stock continuously and surfaces alerts across the dashboard, sidebar, and inventory page when items need attention.</p>
         <ul class="detail-list">
-          <li><i class="fas fa-circle"></i> Per-brand order, catalogue, and analytics</li>
-          <li><i class="fas fa-circle"></i> Role-scoped access per brand</li>
-          <li><i class="fas fa-circle"></i> Brand context shown in the header</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Low-stock and out-of-stock alerts</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Custom reorder thresholds per item</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Stock state synced across all views</li>
         </ul>
       </div>
       <div class="detail-vis">
         <div class="ui-card">
           <div class="top">
-            <div class="ttl"><i class="fas fa-layer-group"></i> Brand pages you can access</div>
+            <div class="ttl"><i class="fas fa-exclamation-triangle"></i> Stock alerts</div>
+            <span class="pill red">Attention</span>
           </div>
-          <div style="font-size:.78rem;color:var(--t2);line-height:1.7">
-            <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem"><i class="fas fa-circle" style="font-size:.32rem;color:var(--gold)"></i> Fusion Foods</div>
-            <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem"><i class="fas fa-circle" style="font-size:.32rem;color:var(--gold)"></i> DSOG Fashion</div>
-            <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem"><i class="fas fa-circle" style="font-size:.32rem;color:var(--gold)"></i> BrandInn</div>
-            <div style="display:flex;align-items:center;gap:.5rem"><i class="fas fa-circle" style="font-size:.32rem;color:var(--gold)"></i> WorkFit</div>
+          <div class="bar-row"><span class="lb">Ankara</span><div class="bar"><span style="width:12%;background:#dc2626"></span></div><span class="vl">2</span></div>
+          <div class="bar-row"><span class="lb">Handbag</span><div class="bar"><span style="width:28%;background:#d97706"></span></div><span class="vl">3</span></div>
+          <div class="bar-row"><span class="lb">Necklace</span><div class="bar"><span style="width:25%;background:#d97706"></span></div><span class="vl">3</span></div>
+        </div>
+        <div class="ui-card">
+          <div class="top">
+            <div class="ttl"><i class="fas fa-check-circle"></i> Healthy stock</div>
+            <span class="pill green">Normal</span>
           </div>
+          <div style="font-size:.72rem;color:var(--t3);line-height:1.5">All other products are above reorder level.</div>
         </div>
       </div>
     </div>
 
     <div class="detail">
       <div class="detail-txt">
-        <span class="tag">Assistant</span>
-        <h3>The Janta Assistant, inside the platform</h3>
-        <p>The assistant answers questions about Janta operations — businesses, products, courses, resources. It runs against the same permissions as your account, so it never exposes data you can't see yourself.</p>
+        <span class="tag">Multi-business</span>
+        <h3>Multiple businesses, one account</h3>
+        <p>Owners and managers with responsibility across several businesses can access each one from a single login. The switcher in the header changes context instantly, and permissions update automatically.</p>
         <ul class="detail-list">
-          <li><i class="fas fa-circle"></i> Permission-aware answers</li>
-          <li><i class="fas fa-circle"></i> Cross-app context (tasks, brands, learning)</li>
-          <li><i class="fas fa-circle"></i> Every query logged for audit</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Single login for every business you're part of</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Role-aware dashboards per business</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Email invitations with scoped access</li>
         </ul>
       </div>
       <div class="detail-vis">
         <div class="ui-card">
           <div class="top">
-            <div class="ttl"><i class="fas fa-comments"></i> Janta Assistant</div>
-            <span class="pill amber">Preview</span>
+            <div class="ttl"><i class="fas fa-briefcase"></i> Businesses you own</div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:.5rem">
-            <div style="align-self:flex-end;background:var(--ink);color:#fff;padding:.55rem .8rem;border-radius:10px 10px 2px 10px;font-size:.75rem;max-width:88%">What tasks are open on FlexiKazi?</div>
-            <div style="align-self:flex-start;background:var(--surface-3);color:var(--ink);padding:.55rem .8rem;border-radius:10px 10px 10px 2px;font-size:.75rem;max-width:88%">3 tasks assigned to you, all claimed. 1 awaiting your submission.</div>
+          <div style="font-size:.78rem;color:var(--t2);line-height:1.6">
+            <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem"><i class="fas fa-circle" style="font-size:.32rem;color:var(--p-500)"></i> Kazinni Store</div>
+            <div style="display:flex;align-items:center;gap:.5rem"><i class="fas fa-circle" style="font-size:.32rem;color:var(--p-500)"></i> Mugera Crafts</div>
+          </div>
+        </div>
+        <div class="ui-card">
+          <div class="top">
+            <div class="ttl"><i class="fas fa-user-tie"></i> Businesses you manage</div>
+          </div>
+          <div style="font-size:.78rem;color:var(--t2);line-height:1.6;display:flex;align-items:center;gap:.5rem">
+            <i class="fas fa-circle" style="font-size:.32rem;color:var(--p-500)"></i> Nairobi Threads
           </div>
         </div>
       </div>
@@ -532,86 +462,81 @@ footer{background:#0a0a14;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2
   </div>
 </section>
 
-<!-- ============================================================
-     ROLES
-     ============================================================ -->
+<!-- ============ ROLES ============ -->
 <section id="roles" class="sec-roles">
   <div class="sec-inner">
     <div class="sec-head">
       <div class="sec-eyebrow">Access</div>
       <h2>Defined roles, scoped permissions</h2>
-      <p>Every Janta account is assigned a role that determines exactly what they can view and modify — per app and per brand page.</p>
+      <p>Every user is assigned a role that determines exactly what they can view and modify.</p>
     </div>
     <div class="roles">
       <div class="role">
         <div class="r-ic"><i class="fas fa-crown"></i></div>
-        <h4>Admin</h4>
-        <p>Full access. Creates accounts, assigns permissions, and audits activity across every app and brand.</p>
+        <h4>Owner</h4>
+        <p>Full access including billing, team management, and business settings.</p>
       </div>
       <div class="role">
         <div class="r-ic"><i class="fas fa-user-tie"></i></div>
         <h4>Manager</h4>
-        <p>Full access to assigned apps and brand pages. Can invite staff to their scope.</p>
+        <p>Orders, inventory, inquiries, reviews, and shop configuration.</p>
       </div>
       <div class="role">
         <div class="r-ic"><i class="fas fa-headset"></i></div>
         <h4>Operator</h4>
-        <p>Day-to-day task and order handling within assigned scopes. Cannot change permissions.</p>
+        <p>Order processing and customer inquiry handling.</p>
       </div>
       <div class="role">
         <div class="r-ic"><i class="fas fa-user"></i></div>
         <h4>Staff</h4>
-        <p>Task and order visibility within assigned scopes. Can update status and submit work.</p>
+        <p>Order status updates, inquiries, and review visibility.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     FOOTER
-     ============================================================ -->
+<!-- ============ FOOTER ============ -->
 <footer>
   <div class="foot-in">
     <div class="foot-left">
-      <img src="https://i.postimg.cc/rFfXDj3L/kazinni-removebg-preview-1.png" alt="Janta">
-      <span>© <span id="yr"></span> Janta Operations · Internal use only</span>
+      <img src="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp" alt="BrandInn Suite">
+      <span>© <span id="yr"></span> BrandInn Suite</span>
     </div>
     <div class="foot-links">
-      <a href="mailto:ops@janta.co.ke">Support</a>
+      <a href="mailto:business.brandinn@gmail.com">Support</a>
       <a href="#">Privacy</a>
       <a href="#">Terms</a>
     </div>
   </div>
 </footer>
 
-<!-- ============================================================
-     SIGN-IN MODAL — centered fade
-     ============================================================ -->
+<!-- ============ SIGN-IN MODAL ============ -->
 <div class="modal-bg" id="signin" onclick="if(event.target===this)closeSignIn()">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="signinTitle">
+  <div class="modal">
     <button class="close" onclick="closeSignIn()" aria-label="Close"><i class="fas fa-times"></i></button>
     <div class="modal-logo">
-      <div class="lg"><i class="fas fa-cube"></i></div>
-      <h2 id="signinTitle">Sign in to Janta</h2>
-      <p>Operations platform</p>
+      <img src="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp" alt="BrandInn Suite">
+      <h2>Sign in</h2>
+      <p>BrandInn Suite</p>
     </div>
     <form id="sform" onsubmit="doSignIn(event)">
       <label for="loginEmail">Email</label>
-      <input type="email" id="loginEmail" placeholder="you@janta.co.ke" required autocomplete="email">
+      <input type="email" id="loginEmail" placeholder="you@business.com" required autocomplete="email">
       <label for="loginPass">Password</label>
-      <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password" minlength="6">
+      <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password">
       <button type="submit" id="sBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
     </form>
     <div class="foot">
       <i class="fas fa-lock" style="color:var(--t3);font-size:.7rem"></i>
-      Access by invitation. Contact <strong>ops@janta.co.ke</strong>
+      Access by invitation. Contact <strong>business.brandinn@gmail.com</strong>
     </div>
   </div>
 </div>
 
 <script>
 /* ============================================================
-   FIREBASE
+   FIREBASE — auth only on this page
+   On successful sign-in, redirect to /dashboard.html
    ============================================================ */
 const firebaseConfig={
   apiKey:"AIzaSyC7kppUyHUaPzeLBV62NEZWuHiuz1Kz0mA",
@@ -620,79 +545,9 @@ const firebaseConfig={
 };
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth();
-auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 
-/* ============================================================
-   REGISTRY — apps first, then brand pages
-   ============================================================ */
-
-/* APPS — the platform's own tools */
-const APPS = [
-  {
-    key:'janta-assistant',
-    name:'Janta Assistant',
-    desc:'Ask operational questions across businesses, tasks, courses, and resources. Answers are scoped to your account permissions.',
-    icon:'fa-comments',
-    color:'#ca8a04',
-    link:'assistant.html',
-    badge:'Live'
-  },
-  {
-    key:'flexikazi',
-    name:'FlexiKazi',
-    desc:'Internal task board. Accept tasks, submit work, and track progress against deadlines.',
-    icon:'fa-list-check',
-    color:'#059669',
-    link:'apps/flexikazi/',
-    badge:'Core'
-  },
-  {
-    key:'kasikazi',
-    name:'Kasikazi',
-    desc:'Public task board. Browse, claim, and deliver open tasks posted by Janta brands.',
-    icon:'fa-bullhorn',
-    color:'#0891b2',
-    link:'apps/kasikazi/'
-  },
-  {
-    key:'craftikazi',
-    name:'CraftiKazi',
-    desc:'Craft-work marketplace for metal, wood, upholstery, and bespoke builds.',
-    icon:'fa-hammer',
-    color:'#b45309',
-    link:'apps/craftikazi/'
-  },
-  {
-    key:'zindua',
-    name:'Zindua Hub',
-    desc:'Tech-task marketplace — code, design, data, devops, and security work.',
-    icon:'fa-rocket',
-    color:'#4f46e5',
-    link:'apps/zindua-hub/'
-  },
-  {
-    key:'learning',
-    name:'Learning',
-    desc:'Staff courses, certificates, and mentorship. Progress is tracked per account.',
-    icon:'fa-graduation-cap',
-    color:'#f59e0b',
-    link:'https://kazinni-academy.vercel.app',
-    badge:'Signed-in'
-  }
-];
-
-/* BRAND PAGES — client workspaces reached through the platform */
-const BRANDS = [
-  { key:'fusion-foods', name:'Fusion Foods',   desc:'B2B produce supply — orders, products, suppliers, analytics.',           color:'#107c10', link:'workspace.html?b=fusion-foods' },
-  { key:'dsog',         name:'DSOG Fashion',   desc:'Apparel catalogue, franchise network, order analytics.',                 color:'#8b5cf6', link:'workspace.html?b=dsog' },
-  { key:'brandinn',     name:'BrandInn',       desc:'Branding, design and print work — projects and subscriptions.',          color:'#ca8a04', link:'workspace.html?b=brandinn' },
-  { key:'workfit',      name:'WorkFit',        desc:'Fitness clubs, members, attendance, library and shop analytics.',        color:'#ec4899', link:'workspace.html?b=workfit' },
-  { key:'e-huduma',     name:'E-Huduma',       desc:'Government applications, print jobs, digital service analytics.',        color:'#1e40af', link:'workspace.html?b=e-huduma' }
-];
-
-/* ============================================================
-   HELPERS
-   ============================================================ */
+/* ---------- helpers ---------- */
 const esc=t=>{if(t==null)return'';const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
 const toast=(msg,type='inf')=>{
   const ic={suc:'check-circle',err:'exclamation-circle',inf:'info-circle'};
@@ -703,47 +558,10 @@ const toast=(msg,type='inf')=>{
   setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},3500);
 };
 
+/* ---------- year ---------- */
 document.getElementById('yr').textContent=new Date().getFullYear();
 
-/* ============================================================
-   RENDER APPS + BRANDS
-   ============================================================ */
-function renderApps(){
-  const grid=document.getElementById('appsGrid');
-  if(!grid)return;
-  grid.innerHTML=APPS.map(a=>`
-    <a class="app-card" href="${esc(a.link)}">
-      <div class="app-ic" style="background:${esc(a.color)}"><i class="fas ${esc(a.icon)}"></i></div>
-      <div>
-        <div class="app-name">${esc(a.name)}${a.badge?`<span class="app-badge">${esc(a.badge)}</span>`:''}</div>
-        <p class="app-desc" style="margin-top:.4rem">${esc(a.desc)}</p>
-      </div>
-      <span class="app-cta">Open <i class="fas fa-arrow-right"></i></span>
-    </a>
-  `).join('');
-}
-
-function renderBrands(){
-  const list=document.getElementById('brandsList');
-  if(!list)return;
-  list.innerHTML=BRANDS.map(b=>`
-    <a class="brand-row" href="${esc(b.link)}" style="text-decoration:none;color:inherit">
-      <span class="brand-dot" style="background:${esc(b.color)}"></span>
-      <div class="brand-info">
-        <div class="brand-name">${esc(b.name)}</div>
-        <div class="brand-desc">${esc(b.desc)}</div>
-      </div>
-      <span class="brand-status">Sign in</span>
-    </a>
-  `).join('');
-}
-
-renderApps();
-renderBrands();
-
-/* ============================================================
-   SIGN-IN MODAL
-   ============================================================ */
+/* ---------- modal ---------- */
 window.openSignIn=()=>{
   document.getElementById('signin').classList.add('on');
   setTimeout(()=>document.getElementById('loginEmail').focus(),100);
@@ -751,6 +569,7 @@ window.openSignIn=()=>{
 window.closeSignIn=()=>document.getElementById('signin').classList.remove('on');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSignIn()});
 
+/* ---------- sign in ---------- */
 window.doSignIn=async e=>{
   e.preventDefault();
   const btn=document.getElementById('sBtn');
@@ -762,7 +581,7 @@ window.doSignIn=async e=>{
   try{
     await auth.signInWithEmailAndPassword(em,pw);
     toast('Signed in. Redirecting…','suc');
-    setTimeout(()=>{window.location.href='app.html'},500);
+    setTimeout(()=>{window.location.href='/dashboard.html'},500);
   }catch(err){
     let m=err.message.replace('Firebase: ','').replace(/\(auth\/.*\)\.?/,'').trim();
     if(err.code==='auth/user-not-found')m='No account found';
@@ -775,8 +594,12 @@ window.doSignIn=async e=>{
   }
 };
 
-/* Already signed in → go to app shell */
-auth.onAuthStateChanged(u=>{ if(u) window.location.href='app.html'; });
+/* ---------- auto-redirect if already signed in ---------- */
+auth.onAuthStateChanged(u=>{
+  if(u){
+    window.location.href='/dashboard.html';
+  }
+});
 </script>
 </body>
 </html>
