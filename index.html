@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#5b21b6">
-<title>BrandInn Suite</title>
-<meta name="description" content="BrandInn Suite — internal business operations platform.">
+<title>BrandInn Suite — Internal CRM</title>
+<meta name="description" content="BrandInn Suite — internal CRM for customer records, inquiries, orders and follow-ups. Staff access only.">
 <link rel="icon" href="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp">
 <link rel="apple-touch-icon" href="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -255,13 +255,13 @@ footer{background:#1e0b3d;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2
       <img src="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp" alt="BrandInn Suite" class="logo-img">
       <div class="logo-t">
         <span class="m">BrandInn</span>
-        <span class="s">Suite</span>
+        <span class="s">Suite · CRM</span>
       </div>
     </a>
     <div class="nav-right">
-      <a href="#capabilities" class="nav-link">Capabilities</a>
+      <a href="#capabilities" class="nav-link">CRM modules</a>
       <a href="#roles" class="nav-link">Access</a>
-      <a href="#about" class="nav-link">About</a>
+      <a href="#about" class="nav-link">Workflows</a>
       <button class="btn btn-pr" onclick="openSignIn()"><i class="fas fa-sign-in-alt"></i> Sign In</button>
     </div>
   </div>
@@ -271,13 +271,13 @@ footer{background:#1e0b3d;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2
 <header class="hero">
   <div class="hero-in">
     <div>
-      <div class="hero-eyebrow"><span class="dot"></span> Internal Operations Platform</div>
-      <h1>One workspace for <span class="accent">orders, inventory,</span> and customer operations.</h1>
+      <div class="hero-eyebrow"><span class="dot"></span> Internal CRM · Staff access only</div>
+      <h1>The internal CRM for <span class="accent">customers, orders,</span> and follow-ups.</h1>
       <p class="lede">
-        BrandInn Suite is the internal dashboard used to manage business operations across multiple locations — orders, stock, inquiries, staff access, and reporting in a single place.
+        BrandInn Suite is the CRM our team uses to keep every customer record, inquiry, order, and follow-up in one place across multiple businesses. Customer history, contact details, and open conversations are visible to the staff who need them — and no one else.
       </p>
       <div class="hero-actions">
-        <button class="btn btn-white btn-lg" onclick="openSignIn()"><i class="fas fa-sign-in-alt"></i> Sign in to dashboard</button>
+        <button class="btn btn-white btn-lg" onclick="openSignIn()"><i class="fas fa-sign-in-alt"></i> Sign in to CRM</button>
         <a href="mailto:business.brandinn@gmail.com" class="btn btn-white-gh btn-lg"><i class="fas fa-envelope"></i> Request access</a>
       </div>
       <div class="hero-note">
@@ -290,7 +290,7 @@ footer{background:#1e0b3d;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2
       <div class="mockup-card">
         <div class="mockup-bar">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="url">dashboard.brandinn.app</span>
+          <span class="url">crm.brandinn.app</span>
         </div>
         <div class="mockup-body">
           <div class="mk-header">
@@ -298,20 +298,20 @@ footer{background:#1e0b3d;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2
               <div class="av">K</div>
               <div>
                 <div class="nm">Kazinni Store</div>
-                <div class="pl">Complete Branding</div>
+                <div class="pl">CRM workspace</div>
               </div>
             </div>
             <div class="mk-status"><span class="d"></span> Active</div>
           </div>
           <div class="mk-stats">
-            <div class="mk-stat"><div class="l">Orders Today</div><div class="v">—</div></div>
-            <div class="mk-stat"><div class="l">Revenue (Week)</div><div class="v">—</div></div>
-            <div class="mk-stat"><div class="l">Inquiries</div><div class="v">—</div></div>
+            <div class="mk-stat"><div class="l">Customers</div><div class="v">—</div></div>
+            <div class="mk-stat"><div class="l">Open inquiries</div><div class="v">—</div></div>
+            <div class="mk-stat"><div class="l">Follow-ups</div><div class="v">—</div></div>
           </div>
           <div class="mk-rows">
-            <div class="mk-row"><div class="ic"><i class="fas fa-shopping-bag"></i></div><div class="tx">Order #1042</div><span class="sp p">Pending</span></div>
-            <div class="mk-row"><div class="ic"><i class="fas fa-shopping-bag"></i></div><div class="tx">Order #1041</div><span class="sp s">Shipped</span></div>
-            <div class="mk-row"><div class="ic"><i class="fas fa-shopping-bag"></i></div><div class="tx">Order #1040</div><span class="sp d">Delivered</span></div>
+            <div class="mk-row"><div class="ic"><i class="fas fa-user"></i></div><div class="tx">Amina K. — Order #1042</div><span class="sp p">Pending</span></div>
+            <div class="mk-row"><div class="ic"><i class="fas fa-user"></i></div><div class="tx">Daniel M. — Order #1041</div><span class="sp s">Shipped</span></div>
+            <div class="mk-row"><div class="ic"><i class="fas fa-user"></i></div><div class="tx">Grace W. — Order #1040</div><span class="sp d">Delivered</span></div>
           </div>
         </div>
       </div>
@@ -323,25 +323,30 @@ footer{background:#1e0b3d;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2
 <section id="capabilities" class="sec-caps">
   <div class="sec-inner">
     <div class="sec-head">
-      <div class="sec-eyebrow">Capabilities</div>
-      <h2>What the platform covers</h2>
-      <p>Each module is designed for day-to-day operations — no setup overhead, no unnecessary features.</p>
+      <div class="sec-eyebrow">CRM modules</div>
+      <h2>What the CRM covers</h2>
+      <p>Each module maps to a daily customer-operations task — customer records, inquiries, orders, and the follow-ups that connect them.</p>
     </div>
     <div class="caps">
       <div class="cap">
-        <div class="cap-ic"><i class="fas fa-receipt"></i></div>
-        <h3>Orders</h3>
-        <p>Track every order from placement to delivery. Update statuses, view customer details, and monitor revenue.</p>
-      </div>
-      <div class="cap">
-        <div class="cap-ic"><i class="fas fa-warehouse"></i></div>
-        <h3>Inventory</h3>
-        <p>Live stock levels with configurable reorder thresholds. Alerts surface automatically when items run low.</p>
+        <div class="cap-ic"><i class="fas fa-address-book"></i></div>
+        <h3>Customers</h3>
+        <p>A single record per customer: contact details, order history, open inquiries, and notes visible to the staff handling them.</p>
       </div>
       <div class="cap">
         <div class="cap-ic"><i class="fas fa-envelope"></i></div>
         <h3>Inquiries</h3>
-        <p>Centralised customer messages. Respond from one queue without losing track of conversations.</p>
+        <p>Customer messages land in one CRM inbox. Reply, assign, and keep each conversation tied to the customer's record.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-ic"><i class="fas fa-receipt"></i></div>
+        <h3>Orders</h3>
+        <p>Every order is linked to a customer. Track status from placement to delivery and see past orders on the same record.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-ic"><i class="fas fa-warehouse"></i></div>
+        <h3>Inventory</h3>
+        <p>Live stock levels with configurable reorder thresholds. Alerts surface automatically so you can follow up before an order is affected.</p>
       </div>
       <div class="cap">
         <div class="cap-ic"><i class="fas fa-users"></i></div>
@@ -351,12 +356,7 @@ footer{background:#1e0b3d;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2
       <div class="cap">
         <div class="cap-ic"><i class="fas fa-briefcase"></i></div>
         <h3>Multi-Business</h3>
-        <p>Manage several businesses from one account. Switch between them without signing out.</p>
-      </div>
-      <div class="cap">
-        <div class="cap-ic"><i class="fas fa-star"></i></div>
-        <h3>Reviews</h3>
-        <p>Read and respond to customer reviews from the same dashboard where you manage orders.</p>
+        <p>Manage several businesses from one CRM login. Customer records stay scoped to the business they belong to.</p>
       </div>
     </div>
   </div>
@@ -367,75 +367,83 @@ footer{background:#1e0b3d;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2
   <div class="sec-inner">
     <div class="sec-head">
       <div class="sec-eyebrow">How it works</div>
-      <h2>Built around real operating workflows</h2>
-      <p>Each area of the platform mirrors the way businesses actually operate day to day.</p>
+      <h2>Built around real customer workflows</h2>
+      <p>Each area of the CRM mirrors how the team actually handles customers day to day — from first inquiry to completed order and follow-up.</p>
     </div>
 
     <div class="detail">
       <div class="detail-txt">
-        <span class="tag">Orders</span>
-        <h3>Order tracking without spreadsheets</h3>
-        <p>Orders arrive in the dashboard in real time with customer details, line items, and totals. Status changes are recorded so every order has a clear history.</p>
+        <span class="tag">Customer records</span>
+        <h3>Every customer has a single record</h3>
+        <p>When a customer inquires or places an order, their record is created or updated automatically. Staff see contact details, order history, and previous conversations without switching between tools.</p>
         <ul class="detail-list">
-          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Status flow: Pending → Processing → Shipped → Delivered</li>
-          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Daily and weekly revenue totals</li>
-          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Customer history alongside each order</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Contact details, notes, and order history in one place</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Each order linked back to the customer who placed it</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Full history visible to the staff handling the record</li>
         </ul>
       </div>
       <div class="detail-vis">
         <div class="ui-card">
           <div class="top">
-            <div class="ttl"><i class="fas fa-chart-line"></i> Weekly revenue</div>
-            <span class="pill green">Tracked</span>
+            <div class="ttl"><i class="fas fa-user"></i> Customer record — Amina K.</div>
+            <span class="pill green">Active</span>
           </div>
-          <div class="bar-row"><span class="lb">Mon</span><div class="bar"><span style="width:42%"></span></div><span class="vl">—</span></div>
-          <div class="bar-row"><span class="lb">Tue</span><div class="bar"><span style="width:58%"></span></div><span class="vl">—</span></div>
-          <div class="bar-row"><span class="lb">Wed</span><div class="bar"><span style="width:35%"></span></div><span class="vl">—</span></div>
-          <div class="bar-row"><span class="lb">Thu</span><div class="bar"><span style="width:78%"></span></div><span class="vl">—</span></div>
-          <div class="bar-row"><span class="lb">Fri</span><div class="bar"><span style="width:64%"></span></div><span class="vl">—</span></div>
+          <div style="font-size:.78rem;color:var(--t2);line-height:1.6">
+            <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem"><i class="fas fa-circle" style="font-size:.32rem;color:var(--p-500)"></i> 3 orders in the last 90 days</div>
+            <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem"><i class="fas fa-circle" style="font-size:.32rem;color:var(--p-500)"></i> Last inquiry: 2 days ago</div>
+            <div style="display:flex;align-items:center;gap:.5rem"><i class="fas fa-circle" style="font-size:.32rem;color:var(--p-500)"></i> Follow-up open</div>
+          </div>
+        </div>
+        <div class="ui-card">
+          <div class="top">
+            <div class="ttl"><i class="fas fa-clock"></i> Recent activity</div>
+          </div>
+          <div class="bar-row"><span class="lb">Inquiry</span><div class="bar"><span style="width:58%"></span></div><span class="vl">—</span></div>
+          <div class="bar-row"><span class="lb">Order</span><div class="bar"><span style="width:42%"></span></div><span class="vl">—</span></div>
+          <div class="bar-row"><span class="lb">Reply</span><div class="bar"><span style="width:35%"></span></div><span class="vl">—</span></div>
         </div>
       </div>
     </div>
 
     <div class="detail rev">
       <div class="detail-txt">
-        <span class="tag">Inventory</span>
-        <h3>Stock visibility across every product</h3>
-        <p>Set reorder levels per product. The platform monitors stock continuously and surfaces alerts across the dashboard, sidebar, and inventory page when items need attention.</p>
+        <span class="tag">Inquiry pipeline</span>
+        <h3>Customer inquiries in one queue</h3>
+        <p>Inquiries from every channel are collected in the CRM inbox. Staff reply, mark as resolved, or leave a follow-up on the customer's record — so nothing is lost between conversations.</p>
         <ul class="detail-list">
-          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Low-stock and out-of-stock alerts</li>
-          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Custom reorder thresholds per item</li>
-          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Stock state synced across all views</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> One queue for all customer messages</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Assign conversations to the right staff member</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Follow-ups tracked per customer record</li>
         </ul>
       </div>
       <div class="detail-vis">
         <div class="ui-card">
           <div class="top">
-            <div class="ttl"><i class="fas fa-exclamation-triangle"></i> Stock alerts</div>
+            <div class="ttl"><i class="fas fa-inbox"></i> Open inquiries</div>
             <span class="pill red">Attention</span>
           </div>
-          <div class="bar-row"><span class="lb">Ankara</span><div class="bar"><span style="width:12%;background:#dc2626"></span></div><span class="vl">2</span></div>
-          <div class="bar-row"><span class="lb">Handbag</span><div class="bar"><span style="width:28%;background:#d97706"></span></div><span class="vl">3</span></div>
-          <div class="bar-row"><span class="lb">Necklace</span><div class="bar"><span style="width:25%;background:#d97706"></span></div><span class="vl">3</span></div>
+          <div class="bar-row"><span class="lb">Pricing</span><div class="bar"><span style="width:12%;background:#dc2626"></span></div><span class="vl">2</span></div>
+          <div class="bar-row"><span class="lb">Order status</span><div class="bar"><span style="width:28%;background:#d97706"></span></div><span class="vl">3</span></div>
+          <div class="bar-row"><span class="lb">Returns</span><div class="bar"><span style="width:25%;background:#d97706"></span></div><span class="vl">3</span></div>
         </div>
         <div class="ui-card">
           <div class="top">
-            <div class="ttl"><i class="fas fa-check-circle"></i> Healthy stock</div>
+            <div class="ttl"><i class="fas fa-check-circle"></i> Resolved today</div>
             <span class="pill green">Normal</span>
           </div>
-          <div style="font-size:.72rem;color:var(--t3);line-height:1.5">All other products are above reorder level.</div>
+          <div style="font-size:.72rem;color:var(--t3);line-height:1.5">All other conversations have been answered or marked as resolved.</div>
         </div>
       </div>
     </div>
 
     <div class="detail">
       <div class="detail-txt">
-        <span class="tag">Multi-business</span>
-        <h3>Multiple businesses, one account</h3>
-        <p>Owners and managers with responsibility across several businesses can access each one from a single login. The switcher in the header changes context instantly, and permissions update automatically.</p>
+        <span class="tag">Multi-business CRM</span>
+        <h3>Multiple businesses, one CRM login</h3>
+        <p>Owners and managers working across several businesses access each one's customer records from a single login. The switcher in the header changes context instantly, and customer data stays separated by business.</p>
         <ul class="detail-list">
           <li><i class="fas fa-circle" style="font-size:.32rem"></i> Single login for every business you're part of</li>
-          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Role-aware dashboards per business</li>
+          <li><i class="fas fa-circle" style="font-size:.32rem"></i> Customer data scoped per business</li>
           <li><i class="fas fa-circle" style="font-size:.32rem"></i> Email invitations with scoped access</li>
         </ul>
       </div>
@@ -468,28 +476,28 @@ footer{background:#1e0b3d;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2
     <div class="sec-head">
       <div class="sec-eyebrow">Access</div>
       <h2>Defined roles, scoped permissions</h2>
-      <p>Every user is assigned a role that determines exactly what they can view and modify.</p>
+      <p>Every user is assigned a role that determines exactly which customer records, orders, and inquiries they can view or modify.</p>
     </div>
     <div class="roles">
       <div class="role">
         <div class="r-ic"><i class="fas fa-crown"></i></div>
         <h4>Owner</h4>
-        <p>Full access including billing, team management, and business settings.</p>
+        <p>Full CRM access including billing, team management, and business settings.</p>
       </div>
       <div class="role">
         <div class="r-ic"><i class="fas fa-user-tie"></i></div>
         <h4>Manager</h4>
-        <p>Orders, inventory, inquiries, reviews, and shop configuration.</p>
+        <p>Customers, orders, inquiries, inventory, reviews, and shop configuration.</p>
       </div>
       <div class="role">
         <div class="r-ic"><i class="fas fa-headset"></i></div>
         <h4>Operator</h4>
-        <p>Order processing and customer inquiry handling.</p>
+        <p>Customer inquiry handling and order processing.</p>
       </div>
       <div class="role">
         <div class="r-ic"><i class="fas fa-user"></i></div>
         <h4>Staff</h4>
-        <p>Order status updates, inquiries, and review visibility.</p>
+        <p>Order status updates, inquiry replies, and customer record visibility.</p>
       </div>
     </div>
   </div>
@@ -500,7 +508,7 @@ footer{background:#1e0b3d;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2
   <div class="foot-in">
     <div class="foot-left">
       <img src="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp" alt="BrandInn Suite">
-      <span>© <span id="yr"></span> BrandInn Suite</span>
+      <span>© <span id="yr"></span> BrandInn Suite — Internal CRM</span>
     </div>
     <div class="foot-links">
       <a href="mailto:business.brandinn@gmail.com">Support</a>
@@ -516,8 +524,8 @@ footer{background:#1e0b3d;color:rgba(255,255,255,.7);padding:3rem var(--pad-x) 2
     <button class="close" onclick="closeSignIn()" aria-label="Close"><i class="fas fa-times"></i></button>
     <div class="modal-logo">
       <img src="https://i.postimg.cc/0Q3vdg21/BRANDINN-SUITE.webp" alt="BrandInn Suite">
-      <h2>Sign in</h2>
-      <p>BrandInn Suite</p>
+      <h2>Sign in to CRM</h2>
+      <p>BrandInn Suite · Internal</p>
     </div>
     <form id="sform" onsubmit="doSignIn(event)">
       <label for="loginEmail">Email</label>
